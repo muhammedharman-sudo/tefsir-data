@@ -488,7 +488,7 @@
   }
   function kayitliCikar(id) { kayitliTasi(id, ''); kumeSilId(id); }
   const kayitli = {
-    liste: () => kayitliKumeler().map((k) => ({ id: k.id, sure: k.sure, ayet: k.bas, konu: kayitliKlasor(k.id) })),
+    liste: () => kayitliKumeler().map((k) => ({ id: k.id, sure: k.sure, ayet: k.bas, konu: kayitliKlasor(k.id), ad: k.konu })),
     var: (s, a) => { const k = kayitliBul(s, a); return k ? { id: k.id, konu: kayitliKlasor(k.id) } : null; },
     ekle: kayitliEkle, cikar: kayitliCikar, tasi: kayitliTasi,
     konular: () => { kayitliKonuGaranti(); return konular().map((k) => ({ id: k.id, ad: k.ad, emoji: k.emoji || '📁' })); },
@@ -540,7 +540,8 @@
   }
   function aralikSil(id, idx) { const k = idAta().find((x) => x.id === id); if (!k) return false; const cur = araliklar(k).slice(); if (cur.length <= 1) return false; cur.splice(idx, 1); k.ayetler = cur; kumeKaydet(k); return true; }
   function aralikEtiket(id, idx, et) { const k = idAta().find((x) => x.id === id); if (!k) return; const cur = araliklar(k).map((r) => Object.assign({}, r)); if (!cur[idx]) return; if (et) cur[idx].etiket = et; else delete cur[idx].etiket; k.ayetler = cur; kumeKaydet(k); }
-  const kume = { liste: () => benimKumeler().map((k) => ({ id: k.id, ad: k.konu, say: toplamAyet(k), aralik: araliklar(k).length })), yeni: yeniKume, ad: kumeAdi, aralikEkle, aralikSil, aralikEtiket, aralik: (id) => { const k = idAta().find((x) => x.id === id); return k ? araliklar(k).map((r) => Object.assign({}, r)) : []; } };
+  function klasoreKoy(id, konuId) { const key = 'u:' + id; const h = D.konular.find((x) => x.id === konuId && !x.sil); if (h && !(h.uyeler || []).includes(key)) konuYaz(Object.assign({}, h, { uyeler: (h.uyeler || []).concat(key) })); try { yenile(); } catch (e) {} return !!h; }
+  const kume = { klasorAta: klasoreKoy, liste: () => benimKumeler().map((k) => ({ id: k.id, ad: k.konu, say: toplamAyet(k), aralik: araliklar(k).length })), yeni: yeniKume, ad: kumeAdi, aralikEkle, aralikSil, aralikEtiket, aralik: (id) => { const k = idAta().find((x) => x.id === id); return k ? araliklar(k).map((r) => Object.assign({}, r)) : []; } };
   window.KutKume = { meta, metaYaz, tumKumeler, senkron, duzenle, kayitli, tefsir, kume, _durum: () => D };
   yenile();
 })();
