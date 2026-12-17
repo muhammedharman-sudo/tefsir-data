@@ -1,4 +1,4 @@
-Kur'an Okurken Zihne Takılan Ayetler 
+#2 Kur'an Okurken Zihne Takılan Ayetler
  
 
 
@@ -361,14 +361,14 @@ BİBLİYOGRAFYA.. 26
 
  
  
-KUR'ÂN OKURKEN ZİHNE TAKILAN AYETLER (MÜŞKİLÜ'L-KUR'AN)
+#1 KUR'ÂN OKURKEN ZİHNE TAKILAN AYETLER (MÜŞKİLÜ'L-KUR'AN)
  
 
 “Kur'an'ı gerektiği gibi düşünmezler mi? Eğer o (Kur'an) Allah'tan başka birinin katından gelseydi onda birçok tutarsızlık bulacaklardı.” [1]
 
  
 
-ÖNSÖZ
+#1 ÖNSÖZ
  
 
 Hamd Allah'adır, O Allah ki kuluna ilahi kelamı inirdi ve onun anlaşılmasını güçleştirecek hiçbir çapraşıklığa yer ver­medi. Salat, selam onu beyan eden, öğreten son elçisi Hz. Muhammed'e, onun ashabına ve ona tabi olanlara.
@@ -393,9 +393,9 @@ Yrd.Doç. Dr. Abdulcelil CANDAN[2]
 
  
 
-GİRİŞ
+#1 GİRİŞ
  
-a-Konunun Önemi ve Amacı
+#2 a-Konunun Önemi ve Amacı
  
 
 Kur'an'ın her konuda İslâm'ın ilk ve en önemli temel kay­nağı olduğunda herhangi bir ihtilaf bilmiyoruz. O, her mezhep ve ekol için başvurulacak ilk kaynaktır. Müslüman'ın Kur'an'ı anlamasından daha olağan ve elzem bir uğraşı yoktur. Zira onu öğrenmek, insanın önce Rabbini, sonra kainatı ve kendisini, hayrı, güzelliği ve erdemi Öğrenmektir. Onu öğrenmek, şerrin, çirkinliğin kaynağım ve onlardan kurtuluş yöntemlerini öğren­mektir. Kur'an'ın anlaşılması iyinin kötünün, hak ve haklının anlaşılması demektir. 
@@ -420,7 +420,7 @@ Allah'ın muradını başka dile aktarmanın güçlüğü konu­sunda Kur'an'ı 
 
  
 
-b- Çalışma Metodumuz ve Bu Konuda Yapılan Çalışmalar
+#2 b- Çalışma Metodumuz ve Bu Konuda Yapılan Çalışmalar
  
 
 “Müşkilü'l-Kuran/Düşündüren Ayetler” üzerindeki çalış­malar, yeni olmayıp, Kur'an'ın inmeye başlamasından itibaren görülmüştür. Ashab, Kur'an dilini çok iyi bilmelerine rağmen, birçok âyet ve lafzın anlamını Hz.Peygamber'den sormuşlardır. Bu nedenle “Müşkül Âyetlerin Tefsiri” üzerindeki çalışmaları herhangi bir dönemle sınırlandırmak mümkün değildir. Her dö­nemde ortaya çıkan farklı akım ve problemler Kur'an'ın anla­şılmasında önemli etken olmuştur. Genel anlamda müfessirlerin büyük ekseriyeti, ilgili âyet bağlamında kısa veya detaylı olarak müşkül âyetler üzerinde durmuşlardır. Sözgelimi Arap dilinin inceliklerinin araştırıldığı bîr dönemde, Kur'an'a dil ile ilgili birçok itirazın geldiğini ve bunların ilk müfessir ve dilcilerden itibaren ele alındığını görmekteyiz. Bu bağlamda, îbn Abbas, (v.68/687) A'meş, (v.221/835) Sibeveyh, (v. 182/798) îbn Kuteybe, (v.276/889) Zamehşerî, (538/1143) Ebu Hayyan, (v.754/1353) îbn Atiyye, (v.546/1151) Ahfeş, (v.215/830) Zeccâc, (v311/923) Ferra', (v. 183/799) Rağib el-İsfehanî, (v.504/1110) el-Girnatî, (v.563/1167) Nisâburî, (v.850/1446) Zebidî, (v.893/1188) Ebu Suud Efendi, (v.896/1490) Cürcânî, (v.816/1413) zikredilebilir.
@@ -481,22 +481,22 @@ Ey Rabbimiz! Katından çalışmalarımızda bize bir rahmet ver, bize bir çık
 
  
 
-İŞKALIN TANIMI VE GİDERME YÖNTEMİ
+#1 İŞKALIN TANIMI VE GİDERME YÖNTEMİ
  
 
-MÜŞKÜLÜN TANIMI
+#1 MÜŞKÜLÜN TANIMI
  
 
  
 
-a-Lügat Olarak
+#2 a-Lügat Olarak
 Müşkül,  kökünden türetilmiş olup,  birinci baptaki formuyla, hayvanın ayağını kösteklemek anla­mına gelir. Aynı babın  mastarında, işlerin karışması,  biçimiyle gelen dördüncü bapta ise; renklerin ka­rışması, gözün beyazlığına kırmızılığın karışması anlamlarına gelmektedir.
 
 Buna göre  sözcüğünü sülâsî kökünden ele aldığımızda, karışıklık veya birşeyin yerinden kayması, renklerin karışması, iki şeyin benzemesi anlamlarına,  yani, if'al babında ise ka­rışmış iki şeyin benzemesi, heyet ve surette uygunluk, özdeşlik ve nitelikte ise benzeşmek anlamlarına gelir. [10] Bu nedenle karı­şık olan her şeye müşkil veya müşkül denilmektedir. [11]
 
  
 
-b-Kavram Olarak
+#2 b-Kavram Olarak
  
 
 Müşkül veya müşkil, benzeri anlamlarla girift olduğu için düşünmeden anlamı bilinmeyen lafızdır. [12] Müşkülün diğer bazı tanımları şöyledir: 
@@ -507,10 +507,10 @@ Müşkülün lügat ve kavram olarak yapılan tanımlarını de­ğerlendirirsek
 
  
 
-c-Tarifin Kur'an Metni Üzerinde Gösterilmesi 
+#2 c-Tarifin Kur'an Metni Üzerinde Gösterilmesi
  
 
- Örnek 1
+#2 Örnek 1
  
 
 “Ey iman edenler namaz kılmaya kalktığınız zaman yüzlerinizi, dirseklere kadar ellerinizi, başlarınızı meshedip topuklara ka­dar ayaklarınızı yıkayın. Eğer cünüp oldunuz ise, boy abdesti
@@ -523,7 +523,7 @@ alın.” [15]
 
  
 
-örnek 2
+#2 örnek 2
  
 
 “Kadınlarınız sizin için bir tarladır. Tarlanıza nasıl dilerseniz öyle varın.” [18]
@@ -536,7 +536,7 @@ b- Nerede. Edatın âyet içindeki anlamı olan nasıl'ı bulmak için düşünm
 
  
 
-MÜŞKÜLE YAKIN BAZI KAVRAMLAR
+#1 MÜŞKÜLE YAKIN BAZI KAVRAMLAR
  
 
 el-Hâfi: sözlükte, gizlemek, ketmetmek ve örtmek an­lamına gelmektedir. [20] Istılahta ise: kelimenin dışında bir engel ile manası kapalı olup araştırma ve gayret ile giderilebilen söz­dür. [21] Buna hırsız örneği verilebilir. Koruma altındaki bir malı Çalan birine hırsız denildiği halde, dolandırıcı birinin aynı kap­sama girip girmediği ise hafi dır. Yani net değildir. Hafi, müş­külden daha kapalıdır.
@@ -551,7 +551,7 @@ Müşkül için söylediğimizi, düşünme ve araştırma netice­sinde manalar
 
  
 
-MÜŞKÜL ÂYETLERİN ALANI
+#1 MÜŞKÜL ÂYETLERİN ALANI
  
 
 Müşkül, yani anlama problemi bulunan âyetlerin alanım, belirli bir konu ve saha İle sınırlandırmak mümkün değildir. Bazıları, zaman ve olayların beraberinde getirdiği problemler­dir, bazıları da, insanların düşünce yapısı ve anlama farklılıkla­rından kaynaklanmaktadır. Dün anlama problemi bulunmayan birçok âyet ve konu, bugün problem teşkil etmektedir.
@@ -560,7 +560,7 @@ Nüzulünden günümüze kadar Kur'an'ı anlayıp anlama­maktan doğan probleml
 
  
 
-a-Geçmişte
+#2 a-Geçmişte
  
 
 Kur'an'm indiği ilk günden itibaren, Müslümanlar onu an­lamaya ve hayata geçirmeye çalışmışlardır. Bu süreçte birçok problemle karşılaşmaları kaçınılmazdı. Hz. Peygamber hayatta iken problemleri gidermek gayet kolay ve mümkün idi. Ashab, basit problemleri bile ona götürür, onun yardımıyla çözerlerdi. İlerde de detaylarıyla ele alacağımız gibi, problemler dil, akide, ibadet, geçmiş peygamber ve toplumlarla ilgili konulardı. Ashab için problemleri çözmek, sonraki kuşaklara nispeten da­ha kolaydı. Zira onlar, Kur'an'ın nüzulünü yaşadıkları için Kur'an ile ilgili problemleri, birbirlerinden sormak suretiyle çözme fırsatını buluyorlardı. Tabiin döneminde, İslâm'ın deği­şik iklim ve bölgelere yayılmasıyla yeni problemler ortaya çıktı. Tabiinden yirminci asrın başlarına kadar görülen problemler pa­ralellik arz ederken, bazı konularda da tamamıyla değişiklik arz etti. Bu uzun dönem, tefsir ilminin oldukça yaygınlaştığı ve çok önemli tefsirlerin yazıldığı dönemdir.
@@ -571,7 +571,7 @@ görülür. Onlar, Kur'an âyetlerini kendi ekollerinin prensipleri ışığınd
 
  
 
-b-Günümüzde
+#2 b-Günümüzde
  
 
 XIX. asırla batıda başlayan ve sonra da İslam toplumla­rında görülen bilimsel ve teknolojik atılımlar birçok problemi de beraberinde getirmiştir. Batı, teknolojide üstünlük sağlamış­tır. İslâm toplumları ise onlara yetişemeyince bir aşağılık komp­leksine girdi. Batı'nın sahip olduğu bilim ve teknolojinin aslın­da Kur'an'da mevcut olduğunu söyleyerek bu eksikliği gi­dermeye çalıştı. Bunun aksine batının gerçekleştirdiği modern ilimlerin ve bunun sonunda ortaya çıkan teknolojinin İslâm alemine girişine karşı bir kesim daha vardı. Bu kesim söz ko­nusu karşı çıkışlarına İslâm dinini gerekçe olarak gösteriyor­lardı. Yani bu direniş dinî bir tavır olarak ortaya çıkmıştı. Batı'nın gerçekleştirdiği bu sonucun temellerini Kur'an da mevcu­diyetini ispatlamak, modern ilimleri tahsil etme ve bilim sonucu ortaya çıkan tekniği kullanmayı meşrulaştırdı.  [30]
@@ -582,7 +582,7 @@ Geçmişte ve günümüzde İslam toplumlarında görülen problemlerdeki ortak 
 
  
 
-İŞKÂLI GİDERMENİN HÜKMÜ
+#1 İŞKÂLI GİDERMENİN HÜKMÜ
  
 
 Müşkül, Kur'an'ı anlama ile ilgili bir konudur. Kur'an, dü­şünülmesi ve uyulması için gönderilmiştir. “Sana bu mübarek kitabı âyetlerini düşünsünler ve akıllı olanlar öğüt alsınlar diye indirdik.” [32] Kur'an'ı uygulamak için anlamak, anlamak için de düşünmek gerekmektedir. Bu da ancak Kur'an'da söz konusu olan müşkilâtın çözülmesiyle mümkündür. Vacip için gereken konuların bilinmesi ve yerine getirilmesi de vacip kapsamında olduğundan, işkâl giderilinceye kadar üzerinde düşünmek ve araştırmak farzdır, [33] 
@@ -590,7 +590,7 @@ Müşkül, Kur'an'ı anlama ile ilgili bir konudur. Kur'an, dü­şünülmesi ve
 “İndirdiğimiz açık delilleri ve kitapta in­sanlara apaçık gösterdiğimiz hidâyet yolunu gizleyenlere hem Allah hem de bütün lanet edenler lanet eder.” [34] Ayet, Kur'an'ı talim, tefsir ve beyan vacip olduğunu vurgulamakta­dır. [35] Bu görev öncelikle ulemaya düşmektedir. Zira onlar pey­gamberlerin varisleridir. Gerçek anlamda bir tefsirin olması müşkül âyetlerin çözülmesine bağlıdır. [36]
 
  
-KUR'AN'DA MÜŞKÜL etmenin VE MUTEŞABİH ÂYETLERİN BULUNMASININ HİKMETİ
+#2 KUR'AN'DA MÜŞKÜL etmenin VE MUTEŞABİH ÂYETLERİN BULUNMASININ HİKMETİ
  
 Asıl olan Kur'an'ın anlaşılır ve açık olmasıdır. Birçok âyette bunu rahatlıkla görmekteyiz. 
 
@@ -626,7 +626,7 @@ Müşkül ve müteşâbih âyetler sayesinde İslâmî düşüncenin ufukları g
 
  
 
-HERHANGİ BİR METNİ İZAHA DUYULAN İHTİYAÇ
+#1 HERHANGİ BİR METNİ İZAHA DUYULAN İHTİYAÇ
  
 
 Dinî, hukukî, siyasî, edebî bir metnin izah ve açıklanması insanların farklı ve değişik yapı ve kültür seviyesinden kay­naklanmaktadır. Metinlerin kapalı kalması, yanlış yorumlara ve hatta bölünme ve kavgalarla neticelenen ihtilaflara götürebil­mektedir. Allah Teâla, buna mahal bırakmamak ve ilahî metin­lerin izah ve beyanı için peygamberler ve ehliyetli kişileri gö­revlendirmiştir; öyle ki, metinlerin beyanı peygamberlerin en Önemli görevleri arasında yer almıştır. 
@@ -647,7 +647,7 @@ Konu ile ilgili olarak Lütfullah Cebeci’nin  mütalaalarını veriyoruz:
 
  
 
-KUR'AN'DA ANLAŞILMAYAN BİR ŞEY VAR MI?
+#1 KUR'AN'DA ANLAŞILMAYAN BİR ŞEY VAR MI?
  
 
 Kur'an’ın önemli özelliklerinden biri, onun insanlarca an­laşılır bir biçimde gönderilmiş olmasıdır. Zira Kur'an anlaşıl­maz olsaydı insanlara şöyle bir itiraz hakkı doğardı: Allah'ım! Bize anlaşılmayan muğlak ve çetin bir kitap göndermiştin, on­daki muradını anlayamadık, dolayısıyla ondan sorumlu olma­mız hikmetine muhaliftir. Birçok âyette, insanlar tarafından ko­layca anlaşılması için Kur'an'ın Arapça indirildiği vurgulan­mıştır. 
@@ -682,7 +682,7 @@ Kur'an'ı tefsir gayesiyle yapılan çalışmalar zaman-zaman Kur'an'ı anlama g
 
  
 
-TEFSİR YÖNÜNDEN AYETLERİN TASNİFİ
+#1 TEFSİR YÖNÜNDEN AYETLERİN TASNİFİ
  
 
 Kur'an'ın özelliklerinden birisi de, tüm âyetlerin anlaşıl­ması yönünden aynı derecede olmamasıdır. Arap dilinden ha­berdar mümeyyiz bir çocuğun bile anlayabileceği âyetler bu­lunduğu gibi, alimleri yıllarca düşünmeye sevk eden müşkül ve müteşâbih âyetler de mevcuttur. Tefsir ve anlam bakımından âyetleri şu şekilde tasnif etmek mümkündür.
@@ -723,10 +723,10 @@ Konuyu şöyle özetleyebiliriz:
 
  
 
-İŞKÂLI (PROBLEMİ) GİDERME YÖNTEMLERİ
+#1 İŞKÂLI (PROBLEMİ) GİDERME YÖNTEMLERİ
  
 
-1- Arapça'yı Kullanmak
+#3 1- Arapça'yı Kullanmak
  
 
 Kur'an en fasih Arapça ile inmiştir. 
@@ -759,7 +759,7 @@ Dilin, müşkül âyetleri çözmedeki önemini sahabe döne­minde yaşanan şu
 
  
 
-2-  Kur'an'ı Bir Bütün Olarak Ele Almak
+#3 2-  Kur'an'ı Bir Bütün Olarak Ele Almak
  
 
 Kur'an'ı en güzel tefsir eden yine Kur'an'ın kendisidir. Kur'an, inanç esaslarını, ahlakî prensipleri, şer'î hükümleri, kıs­saları, kâinatta Allah'ın varlık ve birliğini gösteren delilleri, da­vet ve öğütleri, ibretleri, inzar, emir ve yasakları, teşvik ve sa­kındırmaları beliğ ve veciz bir üslupla ele almaktadır. Kur'an bütünlüğü üzerine doktora yapan Halis Albayrak bu konuda şu­nu der: Kur'an'ın bütünlüğü, içinde birbiriyle bağlantılı bir yapı oluşturduğu gözlenir. Kur'an'ı herhangi bir aygıta benzetirsek sözünü ettiğimiz irili ufaklı parçaları aygıtı oluşturan a, b, c, ç gibi öğeler olarak düşünebiliriz. Bu parçalar tek başlarına mu­ayyen bir rol üstlenmekle beraber aygıtın tümünün ahenkli ça­lışmasını sağlayan fonksiyonları vardır. Dolayısıyla Kur'an'ın parçaları yerine göre birbirlerini tamamlayan, yerine göre bir­birlerini açıklayan nitelikleriyle ayrılmaz bir bütün oluş­tururlar. Çünkü bir yerde kapalı olan ifade başka bir yerde açık, bir yerde muhtasar olarak verilen bir fikir diğer bir tarafta taf­silatlı bir yerde mutlak olan başka bir yerde kayıtlanmış, bir yerde ifadeli bir husus diğer bir yerde tahsis edilmiş şekliyle geçebilir.” [96]
@@ -782,7 +782,7 @@ Bu ve benzeri âyetler tek başlarına ele alındığında, inkâr edenlerin kal
 
 işkâlin tanımı ve giderme yöntemi De ki ihtiyacınızdan arta kalanı.” [102] âyeti de infakın nasıl yapı­lacağını açıklamaktadır.
 
-3. Sünnet'e Başvurmak
+#3 3. Sünnet'e Başvurmak
 Sünnet'den kastımız, sağlam yollarla bize ulaşan, Resûlullah (s.a.v.)'ın söz, fiil ve takriratıdır. [103] Kur'an'ı en güzel tefsir eden kuşkusuz ki Hz. Peygamberdir. Kur'an kendisine nazil olmuş, insanlara tebliği ulaştırmış, emir ve yasaklarını herkesten önce yaşamış ve insanlara göstermiştir. İmam Şa­fiî'nin de belirttiği gibi Resûlullah'ın ortaya koyduğu ahkâm, Kur'an'ı anlayışından kaynaklanmaktadır. [104] Başka bir anlatımla sünnet, Kur'an'ın yaşanmış ve uygulanmış biçimidir. Resûlullah'tan gelen tefsirin önemi konusunda İbn Teymiye şunları der: Kur'an tefsiri konusunda Resûlullah'tan bir yorum gelirse ne dilci, ne de başkalarının görüşlerine başvurulur. Kur'an'ın sağlam sünnetle tefsiri konusunda fakihler şunu de­mişlerdir: Kur'an lafızları üç kategoride incelenir.
 
 a- Şer'-i şerifle bilinen lafızlar. Zekat, oruç gibi. 
@@ -815,7 +815,7 @@ Netice olarak, müşkül gelen birçok âyet, sağlam sünnete başvurmak sureti
 
  
 
-4- Taassup ve Taklitten Uzaklaşmak
+#3 4- Taassup ve Taklitten Uzaklaşmak
  
 Yanlışta ısrar etme anlamına gelen taassup ile delilsiz da­yanaksız başkasının söz ve hareketlerini kabul etme anlamına gelen taklide sarılmak, Kur' an' ı anlamanın önünde önemli iki engeldir. Taklit ve taassuptan sarfı nazar edip, tahkik ve delile sarılmak müşkilatı halletmede bizlere ışık tutacaktır. Birçok müfessirin karşılaştıkları problem ve sapma, taklit ve taassuptan kaynaklanmaktadır. Çünkü mukallitler akıl ve düşüncelerine pranga vururlar, başkalarının gözleriyle görmeye çalışırlar ve onların değnekleriyle yürümeye koyulurlar.
 
@@ -829,7 +829,7 @@ Râzî, hocasından kendi zamanında yaygın olan taklit ve mukallitlerin vardı
 
  
 
-5- Gaybî ve Gereksiz Ayrıntılara Dalmamak
+#3 5- Gaybî ve Gereksiz Ayrıntılara Dalmamak
  
 
 Herhangi bir yararı olmadığı için, bize bildirilmeyen birçok konuda detay ve gereksiz ayrıntılara dalmak suretiyle açık olan âyetler girift ve anlaşılmaz hale getirilmiştir. Hz. Peygamber'e bile bildirilmeyen konular, Kur'an'a müracaat edilerek araş­tırma yoluna gidilmiştir. Hz. Ömer gereksiz gaybî konulara da­lanlara birtakım cezai müeyyideler uygulamıştır. [118]
@@ -848,7 +848,7 @@ Dabbetü'l-Ard konusunda olduğu gibi yukarıdaki âyette geçen sekine hakkınd
 
  
 
-6- Zahirî Anlamı Esas Alıp, Gereksiz Yerde Batini Anlama Gitmemek
+#3 6- Zahirî Anlamı Esas Alıp, Gereksiz Yerde Batini Anlama Gitmemek
  
 
 Kur'an'da asıl olan zahirî manadır. Zahirden kastımız Arapça kurallarına göre ilk etapta anlaşılan anlamdır. Batinîliğe gidildiği için tefsirde birçok problem ve sapma meydana gelmiştir. Zebidî, (893/1488) bu konuda şunları der: Kur'an'da asıl olan zahirî manadır; ondan sarf-ı nazar etmek birçok hatayı be­raberinde getirmektedir. Kim zahirî anlamdan batinî anlama yö­nelirse kapıyı kullanmadan içeri girmeye çalışır.” [123] 
@@ -859,7 +859,7 @@ Kur'an'da asıl olan zahirî manadır. Zahirden kastımız Arapça kurallarına 
 
  
 
-7- Sibak ve Siyakı Göz Önünde Bulundurmak
+#3 7- Sibak ve Siyakı Göz Önünde Bulundurmak
  
 
 Sibak ve siyaktan gayemiz, sözün gelişi öncesi ve sonrasını göz önünde bulundurarak ona göre âyeti tefsir etmektir. Kur'an âyetleri ilahî hikmetle dizilmiş inciler mesabesindedir. Hepsi bir bütünlük arz eder. Muazzam bir cihaz gibi tüm parçaları birbir­leriyle bağlantılıdır. Araya yabancı maddenin girmesi cihazı et­kiler. Âyetlerin sibak ve siyakına dikkat edildiği taktirde birçok müşkülün çözüleceği muhakkaktır. [126]
@@ -874,7 +874,7 @@ Sibak ve siyaktan gayemiz, sözün gelişi öncesi ve sonrasını göz önünde 
 
  
 
-8- Âyetlerin Nüzul Sebeplerinden Yararlanmak
+#3 8- Âyetlerin Nüzul Sebeplerinden Yararlanmak
  
 
 Kur'an'ı anlamada nüzul sebeplerini bilmenin önemi bü­yüktür. Zira Kur'an bir topluma inmiş, insanların hayatlarını düzenlemiş ve onlara yepyeni bir hayat biçimi sunmuştur.Bunu bilmenin yolu, sebeb-i nüzulü bilmeye bağlıdır. Dolayısıyla da sebeb-i nüzulü bilmekle tefsirde karşılaşacağımız birçok müşkilât çözülmüş olacaktır.
@@ -891,7 +891,7 @@ Konuyla ilgili örnekler:
 
  
 
-9- İşkâlin Çözülmesi İçin Allah'tan Yardım Talep Etmek
+#3 9- İşkâlin Çözülmesi İçin Allah'tan Yardım Talep Etmek
  
 
 Dua, müminin elinde hazır bir silah konumundadır. Meşru her talep için dua etmemiz emrolunmuş ve duamıza cevap veri­leceği belirtilmiştir. 
@@ -906,7 +906,7 @@ Kur'an müşkülâtının çözümünü Allah'tan talep etmek en makul dua biçi
 
  
 
-10- Takvaya Sarılmak
+#3 10- Takvaya Sarılmak
  
 
 Takva, Allah'ın emirlerine sarılıp yasaklarından sakınmak­tır. [138] Takva, müminin ulaşabileceği yüce bir makamdır. 
@@ -925,7 +925,7 @@ c- Allah'tan gelenlere Allah'ın muradı istikametinde iman etmek.
 
  
 
-11. İşkâli Zamana Bırakmak
+#3 11. İşkâli Zamana Bırakmak
  
 
 Kur'an'ın önemli müfessirlerinden bir tanesi de zamandır. Özellikle Kur'an'ın fen, bilim ve teknolojiye işaret eden birçok âyet veya lafzını zaman tefsir edecektir. 
@@ -934,7 +934,7 @@ Kur'an'ın önemli müfessirlerinden bir tanesi de zamandır. Özellikle Kur'an'
 
  
 
-MÜŞKÜL ÂYETLERDE ÖNEMLİ FAKTÖR, ANLAYIŞ VE SEVİYE FARKLILIĞI
+#1 MÜŞKÜL ÂYETLERDE ÖNEMLİ FAKTÖR, ANLAYIŞ VE SEVİYE FARKLILIĞI
  
 
 Kur'an, her ilim sahibinin üstünde daha iyi bilen birisinin bulunduğundan haber vermektedir. [146] Durum bu olunca Kur'an'ı anlamada da farklı durum ve anlayışlar ortaya çıkmaktadır. Za­man olur insan defalarca bir âyeti okur, kendisine herhangi bir anlam vermez; aynı âyeti değişik bir zaman ve ortamda oku­yunca yeni manalarla karşılaşır.
@@ -997,7 +997,7 @@ b- İyi niyetle Kur'an'a eğilirler. Herhangi kötü niyet ve ar­zuları yoktur
 
  
 
-KUR'AN'I  ANLAMANIN ÖNÜNDEKİ ENGELLER
+#1 KUR'AN'I  ANLAMANIN ÖNÜNDEKİ ENGELLER
  
 
 Kur'an, Allah'ın insanlara gönderdiği en büyük nimettir. Kur'an'da, yeryüzüne sarkıtılmış ilahî bir ipe benzetilmiş ve in­sanların ona sarılmaları istenmiştir. [168]  Hz. Ali'ye nispet edilen Şu anlamlı mesaj, Kur'an'ın gönderiliş gayesini beyan etmekte­dir: “Kur'an, sizden öncekilerin ahvâlini, gelecek nesillerin ha­berlerini kapsar. Onda sizler için hükümler vardır. Ondan yüz çeviren zorbaları Allah zelil eder. Onun dışında hidâyet arayanı, Allah dalalete düşürür. O, Allah'ın kopmaz ipidir, Zikr-i hakim ve Sırat-ı müstakimdir. Onunla hareket eden hedefi şaşmaz, okuyan diller sürçmez, alimler ondan doymaz, okumakla eksil­mez, acayip yönleri bitmez, onunla konuşan doğruya isabet eder. Onunla hareket eden ecir alır, onunla hükmeden isabet eder. Ona davet eden doğruya çağırmış olur.” [169] Kur'an, Müslü­man'ın, en çok bilmesi ve okuması gereken kitaptır. Müslü­man'ın hayat programıdır. Bunca öneme haiz olan Kur'an'la in­sanlar arasına bazı engeller girmekte, bu nedenle ondan gereken paylarını alamamaktadırlar.
@@ -1006,7 +1006,7 @@ Bu bölümde, Kur'an'dan yararlanmanın Önüne geçen önemli engelleri özetle
 
  
 
-1- Taklit ve Taassup
+#3 1- Taklit ve Taassup
  
 
 Kur'an'la ilgili müşkilâtın giderilmesinde en önemli fak­törlerin başında taklit ve taassuptan uzaklaşmanın geldiğini kay­detmiştik. Kur'an'dan uzaklaşma ve ondan yararlanmanın önündeki en büyük iki engelin de taklit ve taassup olduğunu söyleyebiliriz. Zira taklit, başkaların beyin ve düşüncelerini kul­lanmak anlamına gelmektedir. Keza taklid, Allah'ın vermiş ol­duğu akıl nimetini kullanmamak ve başkalarının gözüyle gör­meye çalışmaktır. Taassup ise hatada ısrardır. Taklit ve taassup sahipleri kendilerinden asırlarca önce yazılan eserlerle ye­tinmeye çalışmaktadırlar. Gazzalî, Kur'an'ın önündeki engel­lere değinirken şöyle der: Mukallit, taklit yoluyla duyageldiği mezhebin görüşlerinde taassup edip kalmıştır. Böyle bir mukal­lidin basiret ve müşahede gücü körelmiştir. Ruhunu kaplayan taassuptur. Taassupla bağlandığı konular kendisini hareketsiz ve düşüncesiz bırakmıştır. Düşündüğü birşey varsa o da sadece duyageldiği konulardır. Kalbine bağlandığı şeyler dışında bir mana doğarsa taklit şeytanı hemen müdahale eder ve ona şöyle demeye başlar: Sen mukallitsin, nasıl olur da kalbine taklit ettiğin kişinin Kur'an'a verdiği mana dışında bir mana doğar? [170]
@@ -1015,21 +1015,21 @@ Taklit insanı o hale getirir ki; bağlandığı şahsın görüşün­den dolay
 
  
 
-2- Kur'an Okurken Tüm Cehd ve Gayreti Harflerin Çıkış Yerlerine Hasretmek
+#3 2- Kur'an Okurken Tüm Cehd ve Gayreti Harflerin Çıkış Yerlerine Hasretmek
  
 
 Bu durumda da Şeytan, insanı Kur'an'ın asıl manasından alıkoymaya çalışır. Şeytan Kur'an okuyucusunu habire harflerin çıkış yerleriyle oyalar durur. Artık böyle biri için ne zaman Kur'an'ın manası ortaya çıkar? Şeytan için bunlardan daha bü­yük bir oyuncak düşünülmez.” [171] Böyle biri, Kur'an'ı okumanın asıl gayesini tecvitte bilir. Onun için asıl hedef  Kur'an'ı anlama değil de, kıraat imamlarının İhtilaflarına riâyet etmek ve onları uygulamaya çalışmaktır.
 
  
 
-3- Günahlara Dalmak
+#3 3- Günahlara Dalmak
  
 
 Kur'an'ın hedefi, okuyucusuna Allah'ın rızasını kazandır­maktır. Günahlar ise, insanları Allah ile sohbet etme anlamına gelen Kur'an'ı okuyup anlamaktan alıkoymaktadır. Günahkarın kalbi kararmış, kalbini günah sisi örtmüş, Kur'an'ı anlamaktan alıkoymuştur. Kalbi şeffaf bir ayna veya cama benzetirsek, gü­nahlar ayna veya camın üzerini kaplayan toz gibidir. İnsanların melekût alemini görmelerini, Kur'an dünyasına dalmalarını güçleştirir. Kur'an'dan tam anlamıyla hem beden hem de kalp­leri pâk olanlar yararlanabilirler.
 
  
 
-4- Tekebbür (Büyüklenme)
+#3 4- Tekebbür (Büyüklenme)
  
 
 İnsanları Allah ve O'nun peygamberlerinden alıkoyan en büyük engellerden biri, kibirlenme olgusudur. Kibirli kişiler, hakkı kabul ettikleri taktirde makam ve mevkilerinden olacakla­rınıdüşünürler. Bu durum insanlara çok ağır gelmektedir. 
@@ -1046,7 +1046,7 @@ Tarih boyunca peygamberlere karşı çıkanların başında ki­birli zorbalar g
 
  
 
-5- Kur'an'ı Hedefinden Saptırmak
+#3 5- Kur'an'ı Hedefinden Saptırmak
  
 
 Kur'an'ı anlamanın önüne geçen engellerden birisi de, Kur'an'ı asıl hedefinden saptırmaktır. Kur'an, ne maksatla indi­rildiğini birçok yerde beyan etmektedir. 
@@ -1063,7 +1063,7 @@ Kur'an'ı esas hedefinden saptıran okuma biçimleri, Müs­lüman toplumlarda k
 
  
 
-6- Ahireti İnkâr Etme veya Dünyayı Ahirete Tercih Etme
+#3 6- Ahireti İnkâr Etme veya Dünyayı Ahirete Tercih Etme
  
 
 Ahirete hazırlık bilincini vermek Kur'an'ın en büyük he­deflerindendir. Tevhitten sonra Kur'an'ın en çok üzerinde dur­duğu konu ahiret inancıdır. Nerdeyse bunu tüm sûrelerde gör­mek mümkündür. Kur'an'da ahiretin meydana gelişi, orada ve­rilecek mükafatlar ve karşılaşılacak cezalar sık-sık işlenmiştir. Bu nedenle ahirette pay umanlar Kur'an'ı anlamak için gayret gösterirler. 
@@ -1074,7 +1074,7 @@ Ahirete hazırlık bilincini vermek Kur'an'ın en büyük he­deflerindendir. Te
 
  
 
-7- Okunanın Anlamını Bilmeme veya Ondan Habersiz Olma
+#3 7- Okunanın Anlamını Bilmeme veya Ondan Habersiz Olma
  
 
 Kur'an, “Ey Resulüm! Sana bu Mübarek Kitabı, âyetlerini düşünsünler ve aklı olanlar öğüt alsınlar diye indirdik” [183]  âyetiyle niçin indirildiğini beyan etmektedir. Manası bilinmeden okunan âyetler nasıl düşünülecek ve onlardan nasıl öğüt alına­caktır? Bu bakımdan Kur'an'ı anlamanın veya ondan yararlan­manın önemli nedenlerinden biri de onu bilmemektir, başka bir anlatımla cehalettir. 
@@ -1107,7 +1107,7 @@ Netice,Kur'an'ı anlamak, önündeki engellerin izale edilme­siyle mümkündür
 
  
 
-KUR'AN'IN EN MÜŞKÜL ÂYETİ HANGİSİDİR?
+#1 KUR'AN'IN EN MÜŞKÜL ÂYETİ HANGİSİDİR?
  
 
 Kur'an'ın indiği dönemden beri, Kur'an'ı anlama konu­sunda insanlar farklı durumlar ortaya koymuşlardır. Aşağıda ve­receğimiz örneklerden anlaşılacağı gibi, Kur'an'ı anlama konu­sunda insanlar, çok değişik durumlar ortaya koymuşlardır. Bu nedenle insanların zeka ve ilmi seviyelerine göre işkal durumu da değişebilmektedir. İnsanların değişik branş ve sahalarda ça­lışmaları da işkâl alanını değiştirebilmektedir. Bu nedenle dilci birine gayet açık gelen bir âyet, başka bir branş sahibine güç ge­lebilir.
@@ -1134,7 +1134,7 @@ Hulâsa; Kur'an'da en müşkül âyet, insanların konum, be­ceri ve ilim seviy
 
  
 
-HZ. PEYGAMBER'E MÜŞKÜL GELEN ÂYET VAR MIYDI?
+#1 HZ. PEYGAMBER'E MÜŞKÜL GELEN ÂYET VAR MIYDI?
  
 
 Kur'an'ın en büyük müfessiri kuşkusuz ki Hz. Peygamber­dir. Kur'an kendisine nazil olmuş, insanlara beyan ve açıklama görevi de kendisine verilmiştir. Ashabına müşkül gelen âyetleri tefsir etmiş ve yanlış anlaşılanları düzelterek doğrusunu kendi­lerine göstermiştir. Bununla beraber onun da ilmi sınırlıydı, va­hiy gelmeyen konularda bir beşer gibiydi. Kur'an, onu diğer in­sanlardan ayıran en büyük özelliğin, kendisine vahyin gelmesi olduğunu belirtmektedir. 
@@ -1149,7 +1149,7 @@ Hüseyin el-Ca'fî'nin, Şa'bi’den rivayet ettiğine göre, bu âyet nazil olu
 
  
 
- MÜŞKÜL ÂYETLER İÇİN YAPILAN SEYAHATLAR
+#1 MÜŞKÜL ÂYETLER İÇİN YAPILAN SEYAHATLAR
  
 
 Kuşkusuz ki yolculukların en güzeli, ilim yolunda yapıla­nıdır. Söz konusu ilim Kur'an'ı anlama uğrundaysa önem ve değeri daha da artar. Kur'an bize azimet sahibi bir Peygamber olmasına rağmen Hz. Musa'nın ilim için yaptığı seferden de­tayla bahsetmiştir. [214] Ashab, Hz. Peygamber'in vefatından sonra kendilerine müşkül gelen âyetler için uzun mesafeler kat etmiş­lerdir. Onlardan sonra gelen Tabiin kuşağı da Sahabe gibi müş­kül âyetleri çözmek için uzun seferler yapmış ve mesafeler katetmişlerdir. Onlar, ilim yolundaki cehd ve gayreti, 
@@ -1164,7 +1164,7 @@ Sahabeden sonra gelen kuşak da aynen onlar gibi, tek bir âyet öğrenmek için
 
  
 
-ASHABA MÜŞKÜL GELEN AYET ÖRNEKLERİ
+#1 ASHABA MÜŞKÜL GELEN AYET ÖRNEKLERİ
  
 
 Ashab, Hz. Peygambere en yakın olan nesildi. Herhangi bir konuda kendilerine ağır veya müşkül gelen bir konu veya âyeti hemen kendisinden sorarlardı. Bununla beraber kendilerine ula­şamadıkları zaman ve vefatından sonra ashabın ileri gelenlerin­den sormak suretiyle problemlerini çözerlerdi. Şimdi de konu ile ilgili bazı örnekleri inceleyelim.
@@ -1319,7 +1319,7 @@ Sahabe, müşkül gördükleri âyeti öncelikle Hz. Peygambere sormuşlar ona u
 
  
 
-ULEMAYI UZUN SÜRE DÜŞÜNDÜREN MÜŞKÜL ÂYETLERE ÖRNEKLER
+#1 ULEMAYI UZUN SÜRE DÜŞÜNDÜREN MÜŞKÜL ÂYETLERE ÖRNEKLER
  
 
 Cehd ve çalışmanın en kutsal ve hayırlısı Kur'an'a ayrıla­nıdır. Bu nedenle ulema mesailerinin çoğunu buna ayırmış, bu uğurda uzun seferler katedip, büyük zorluklara katlanmışlardır. Önceden aktardığımız gibi tek âyet, hatta tek kelime uğruna ay­larca çalışmışlar ve büyük çaba göstermişlerdir. Şimdi de bu konuyla ilgili örnekleri vereceğiz. Bu bölümde geçip de tefsiri verilmeyen âyetlerin tefsirini, ilgili süre bağlamında ele alaca­ğız.
@@ -1378,11 +1378,11 @@ Mevdudî, âyeti Kur'an'ın en müşkül âyeti olarak nitelemiş­tir. [294]
 
  
 
-2.  BÖLÜM
-ANLAŞILMASI GÜÇ AYETLERİN TEFSİRİ
+#1 2.  BÖLÜM
+#1 ANLAŞILMASI GÜÇ AYETLERİN TEFSİRİ
  
 
-(1) FATİHA SURESİ
+#1 (1) FATİHA SURESİ
  
 
 “Rahman ve Rahim olan Allah'ın adıyla.” [298]
@@ -1455,7 +1455,7 @@ Müslüman, âyette okuduğu duayla, mezkur şahsiyetler gibi sebat ister. O, hi
 
  
 
-(2) BAKARA SURESİ
+#1 (2) BAKARA SURESİ
  
 
 Soru: Neden “Bakara” ismi?
@@ -2104,7 +2104,7 @@ Kur'an ve sahih hadislerle bildirildiği kadarıyla, Hz. İsa ha­riç, hiçbir 
 
  
 
- (3) ÂLİ İMRÂN SÛRESİ
+#1 (3) ÂLİ İMRÂN SÛRESİ
  
 
 “Sana kitabı indiren odur. Onun bazı âyetleri muhkemdir ki onlar kitabın esasıdır. Diğerleri de müteşâbihtir.” [541] 
@@ -2351,7 +2351,7 @@ Netice, Müslümanlar arasında zaman zaman görülen mağ­lubiyet, İslâm'ın
 
  
 
-(4) NİSA SÛRESİ
+#1 (4) NİSA SÛRESİ
  
 
 “Ey insanlar sizi tek bir nefisten yaratan ve ondan da eşini yaratan ve ikisinden birçok erkekler ve kadınlar üretip yayan Rabbinizden sakının. O Allah'a karşı gelmekten korkun ki, siz O'nun ve rahimlerin (akrabalık) hürmetine birbirinizden istekte bulunursunuz. Şüphesiz ki Allah, üzerinizde gözcü bulunuyor.” [627] 
@@ -2374,7 +2374,7 @@ Diğer kesim de,
 
  
 
-Âyetteki Müşkilât:
+#2 Âyetteki Müşkilât:
  
 
 a- Âyetin baş kısmı yetimlerin haklarına riâyet etmekten bahsederken, sonraki bölümde evlilik konusu ele alınmıştır.
@@ -2595,7 +2595,7 @@ Cevap: Hz. İsa'nın hayatta olduğuna delil teşkil edebilecek herhangi sağlam
 
  
 
-(5) MAİDE SURESİ
+#1 (5) MAİDE SURESİ
  
 
 “Ey iman edenler.' Sözleşmelerinizi yerine getiriniz,. İhrama girdiğinizde, avlanmayı helal saymamanız şartıyla, size şu okunacak olanların dışındaki hayvanlar helal kılındı. Şüphesiz ki Allah istediği hükmü koyar.” [710]
@@ -2804,7 +2804,7 @@ Bitki ve tohumun yeşermesi için toprak altında kalma?', yok olma değil, yeni
 
  
 
-(6) EN'ÂM SÛRESİ
+#1 (6) EN'ÂM SÛRESİ
  
 
 “Hamd gökleri ve yeri yaratan karanlıkları ve aydınlığı var eden Allah 'a mahsustur. Yine de hakkı tanımayanlar bunları Rablerine denk tutuyorlar.”[782]
@@ -2901,7 +2901,7 @@ c- Âyette hemen ifa edilmesi gereken hak, şükür borcudur. Mahsulün şükür
 
  
 
-7- A'RAF SURESİ
+#1 7- A'RAF SURESİ
  
 
 “Böylece (şeytan) ikisini hile ile aldattı, ikisi ağacın (meyvesini) tattıklarında ayıp yerleri kendilerine göründü ve cennet yapraklarından üzerlerini örtmeye başladılar.” [817]
@@ -2984,7 +2984,7 @@ yücedir.” [843]
 
  
 
-8- ENFAL SURESİ
+#1 8- ENFAL SURESİ
  
 
 “(Onların bu hali) müminlerden bir grup kesinlikle istemediği halde Rabbinin seni evinden hak uğruna çıkardığı (zamanki halleri) gibidir. Hak ortaya çıktıktan sonra sanki gözleri göre göre ölüme sürükleniyorlarmış gibi seninle tartışıyorlardı.” [848]
@@ -3059,7 +3059,7 @@ Cevap: Resûlullah'ın kınanması, Kur'an'ın Allah'ın kelamı ol­duğuna dai
 
  
 
-(9) TEVBE SURESİ
+#1 (9) TEVBE SURESİ
 İşkâl: Diğer sûrelerin hilafına, bu sûrenin, Besmele ile baş­lamaması.
 
 Çözüm: Bu konuda birçok görüş belirtilmiştir. Âyetlerin tertibi, sûrelerin isimleri vs. konuların hepsi vahiyle olmuştur. Besmele bir âyet olduğuna göre, onun da vahiyle konulması ve­ya terk edilmesi gerekirdi. Sûrelerin tertibi vs. konular vahiyle olmasaydı Kur'an'a bazı ilave veya çıkarmalar söz konusu ola­caktı. Hz. Peygamber, Allah'ın emriyle Tevbe Sûresi'nin Enfâl Sûresi'nden sonra konulmasını emretti. Sûre'nin başına Besme­le 'nin konulmaması vahiyle olmuştur. [876] Yani Besmele'nin ya­zılmasına dair herhangi bir talimat verilmediği için yazılmadı. Bu konuda kendilerine vahiy gelseydi onlara yazdıracaktı.
@@ -3150,7 +3150,7 @@ Cevap: Ashab-ı Kiram, Kur'an'ın kayd ve muhafazası için yalnız yazma ile ye
 
  
 
-(10) YÛNUS SURESİ
+#1 (10) YÛNUS SURESİ
  
 
 “O dünya hayatının misali, ancak gökten indirdiğimiz bir su gibidir ki, onunla yeryüzündeki otlar, insan ve hayvanların yediği bitkiler birbirine karışmıştır. Nihayet yeryüzü ziynetini takınıp süslendiği ve sahipleri de onun üzerinde kendilerini güçlü sandığı bir sırada geceleyin veya gündüzün emrimiz gelivermiş, bir anda ona öyle bir tırpan atıvermişizdir ki, sanki dün orada hiçbir şenlik yokmuş gibi oluverir, işte düşü­nebilecek bir kavim için ayetlerimizi böyle açıklıyoruz.” [913]
@@ -3209,7 +3209,7 @@ Cevap: Geçmiş kavimleri helak eden azabın biçim ve za­manı değişik olmu�
 
  
 
- (11) HÛD SÛRESİ
+#1 (11) HÛD SÛRESİ
  
 
 “Yeryüzünde yürüyen her canlının rızkı Allah'a aittir.” [932]
@@ -3324,7 +3324,7 @@ Cevap: Allah dileseydi insanı, iradesiz, akılsız ve düşünce­siz yaratabil
 
  
 
- (12) YÛSUF SÛRESİ
+#1 (12) YÛSUF SÛRESİ
  
 
 Soru: Kur'an'da geçen birçok kıssanın hilafına, Yûsuf Kıssası'nın tek sûrede geçmesinin hikmeti nedir?
@@ -3333,7 +3333,7 @@ Cevap: Sûre'nin inişi, Resûlullah ve arkadaşlarının çok sı­kıntılı d
 
  
 
-Yûsuf Sûresi Bir Aşk Hikayesi midir?
+#2 Yûsuf Sûresi Bir Aşk Hikayesi midir?
  
 
 Kur'an'ın işlemek istediği temadan haberi olmayanlar, Yû­suf Sûresi'nin aşka müptela olmuş bir kadın ile güzellik ve ah­lakta eşsiz bir genç arasında meydana gelmiş bir aşk macerasın­dan ibaret olduğunu sanırlar. Öyle ki Haricilerin Meymuniye fırkası Sûre'nin Kur'an'da geçmesini bile uygun görmemişti. Diğer bir kesim de 'anlamı bilinmeyen Müteşâbih bir sûredir' demiştir. Oysa bu görüşlerin hiçbirisi isabetli değildir. Sûre'yi inanç ve tefekkürle okuyan birisi rahatlıkla Sûre'nin şu konuları işlediğini fark edecektir.
@@ -3450,7 +3450,7 @@ Cevap: Ayette geçen iman, lügat anlamında kullanılmıştır. Istılah anlam�
 
  
 
-(13) RA'D SÛRESİ
+#1 (13) RA'D SÛRESİ
  
 
 “Yine o, O'dur ki yeri bir uzattı.” [995]
@@ -3479,7 +3479,7 @@ Geçim sıkıntısının nedenini ilahî iradede değil, yeryüzünde görülen 
 
  
 
-(14) İBRAHİM SÛRESİ
+#1 (14) İBRAHİM SÛRESİ
  
 
 “Biz her peygamberi yalnız kendi kavminin lisanıyla gönderdik.” [1002]
@@ -3508,7 +3508,7 @@ b- Hz. İbra­him, babası için dua edeceğine söz vermişti. Ancak sonradan o
 
  
 
-(15) HİCR SÛRESİ
+#1 (15) HİCR SÛRESİ
  
 
  “Şüphesiz ki Kur'an'ı biz indirdik onun koruyucusu da biziz.” [1007]
@@ -3571,7 +3571,7 @@ Cevap: Şeytanın vesvese ve saptırmasılyla kötülüğün arta­cağı muhakk
 
  
 
- (16) NAHL SÛRESİ
+#1 (16) NAHL SÛRESİ
  
 
 “Allah'ın emri geldi. Artık onun acele gelmesini istemeyin.” [1028] 
@@ -3684,7 +3684,7 @@ Cevap: Hayır. Zira neshe medar olan ahkâm âyetleridir. Bu noktadan hareketle 
 
  
 
-(17) İSRA SÛRESİ
+#1 (17) İSRA SÛRESİ
  
 
  “Bir gece kendisine âyetlerimizden bir kısmını gösterelim diye kulunu Mescid-i Haram'dan çevresini mübarek kıldığımız Mescid-i Aksa 'ya götüren Allah noksan sıfatlardan münezzeh­tir. Gerçek şu ki O'dur işiten, gören.” [1064]
@@ -3805,7 +3805,7 @@ Kısacası; Allah, muarızların hevâ ve arzularına göre mu­cize gönderecek
 
  
 
- (18) KEHF SURESİ
+#1 (18) KEHF SURESİ
  
 
 “Bunun üzerine yıllarca mağarada kulakları üzerine vurduk (uyuttuk).” [1100]
@@ -3904,7 +3904,7 @@ Cevap: Miskin, her zaman fakir veya muhtaç anlamında kullanılmaz. Âyette, ge
 
  
 
-(19) MERYEM SÛRESİ
+#1 (19) MERYEM SÛRESİ
  
 
 “Ey Yahya Kitab'a (Tevrat'a) var gücünle sarıl ve henüz sabi iken ona ilim ve hikmet verdik.” [1141]
@@ -3959,7 +3959,7 @@ b- Müminlerin cehenneme uğramaları söz ko­nusu olsa bile, azap görmeleri i
 
  
 
-(20) TA-HA SURESİ
+#1 (20) TA-HA SURESİ
  
 
 “O, Rahman, Arş'a hakim oldu.” [1157]
@@ -4060,7 +4060,7 @@ Cevap: Sıkıntı ve ıstırapların yeri kalp ve ruhtur. Kur'an'dan yüz çevir
 
  
 
-(21) ENBİYA SURESİ
+#1 (21) ENBİYA SURESİ
  
 
 “Her canlı şeyi sudan yarattık.” [1193]
@@ -4141,7 +4141,7 @@ Cevap: Allah Teâla'nın onun vasıtasıyla gönderdiği din, yalnız Müslüman
 
  
 
- (22) HAC SÛRESİ
+#1 (22) HAC SÛRESİ
  
 
 “Onu göreceğiniz gün her emzikli kadın, emzirdiğinden geçer ve her hamile kadın çocuğunu düşürür.” [1215]
@@ -4194,7 +4194,7 @@ Hulâsa, Müslümanlara “Müslüman” ismini Hz. İbrahim de­ğil, Allah Te�
 
  
 
-(23) MÜMİNUN SURESİ
+#1 (23) MÜMİNUN SURESİ
  
 
 “Onlar ki namazlarında huşü içindedirler.” [1232]
@@ -4237,7 +4237,7 @@ Cevap: Şirkin birçok çeşidi vardır. En büyüğü, Allah'a or­tak koşmakt
 
  
 
- (24) NÛR SÛRESİ
+#1 (24) NÛR SÛRESİ
  
 
 “Zina yapan erkek ancak zina yapan bir kadınla birleşir. Zina yapan kadın da ancak zina yapan veya müşrik bir erkekle birleşir. Böylesi birleşme müminlere haram kılınmıştır.” [1243]
@@ -4316,7 +4316,7 @@ Gerek Asr-ı Saadette gerekse ondan sonra gelen dönem­lerde, geçen âyetin ba
 
  
 
-(25) FURKAN SURESİ
+#1 (25) FURKAN SURESİ
  
 
 “Zalimler, siz ancak büyüye tutulmuş bir adama uymaktasınız, dediler.” [1274] 
@@ -4341,7 +4341,7 @@ Cevap: Allah Teâla, en uygun olanı yapar. İnkarcıların be­lirgin özellikl
 
  
 
-(26) ŞUARA SURESİ
+#1 (26) ŞUARA SURESİ
  
 
 “Mûsâ şöyle dedi: Rabbim doğrusu beni yalancılıkla suçlamalarından korkuyorum.” [1283]
@@ -4394,7 +4394,7 @@ Kur'an, dalalette olan Âzer'in Hz. İbrahim'in babası oldu­ğunu sarahaten bi
 
  
 
-(27) NEML SURESİ
+#1 (27) NEML SURESİ
  
 
 “Şüphesiz, ki biz ahirete inanmayanların işlerini kendilerine süslü gösterdik, o yüzden bocalayıp dururlar.” [1302] 
@@ -4451,7 +4451,7 @@ Cevap: Âyette ilim sahibinin kim olduğu sarih olarak be­lirtilmemiştir. Hz. 
 
  
 
- (28) KASAS SÛRESİ
+#1 (28) KASAS SÛRESİ
  
 
 “Müsa'nın annesine, 'Onuemzir, kendisine zarar geleceğinden endişelendiğinde Onu denize (Nil'e) bırakıver, hiç korkup kaygılanma, çünkü biz Onu sana geri döndüreceğiz ve Onu peygamberlerden biri yapacağız' diye bildirdik.” [1319]
@@ -4520,7 +4520,7 @@ Cevap: Günahkarların, büyük günahlarından dolayı, sor­guya çekilmelerin
 
  
 
-(29) ANKEBUT SURESİ
+#1 (29) ANKEBUT SURESİ
  
 
  “Sana vahyedilen Kitabı oku ve namazı kıl. Muhakkak ki namaz hayasızlıktan ve kötülükten alıkor.” [1339]
@@ -4535,7 +4535,7 @@ Ayetin diğer bir anlamı da, namaz kılanların kötülük ve ha­yasızlıklar
 
  
 
-(30) RUM SURESİ
+#1 (30) RUM SURESİ
  
 
 “İlkin yaratmaya başlayan (Ölümden) sonra bunu (yaratması) tekrarlayan odur ki bu onun için pek kolaydır.”[1342] 
@@ -4566,7 +4566,7 @@ Cevap: Âyet, insanın yaratılış ve teşekkül dönemini anlat­maktadır. Ö
 
  
 
-(31) LOKMAN SURESİ
+#1 (31) LOKMAN SURESİ
  
 
 “Bununla beraber her ikisi de sana hakkında hiçbir bilgin olmayan birşeyi bana ortak koşman için uğraşırlarsa, o vakit onlara itaat etme; onlara dünyada maruf surette iyi ve nazik davran; bana yönelenin yolunu tut; sonra dönüşünüz, banadır; ben de size yaptıklarınızı haber vereceğim.” [1354] 
@@ -4601,7 +4601,7 @@ Cevap: Âyet, insanın yaratılış ve teşekkül dönemini anlat­maktadır. Ö
 
  
 
-(32) SECDE SÛRESİ
+#1 (32) SECDE SÛRESİ
  
 
 “Yoksa o uydurdu mu diyorlar? Hayır. O senden önce kendile­rine bir uyarıcı peygamber gelmemiş olan bir kavmi uyarasın diye Rabbin tarafından gelen bir gerçektir.”  [1364]
@@ -4634,7 +4634,7 @@ Meleku'l-Mevt, melekler arasında seçilmiş bir rehber ve emir konumundadır. H
 
  
 
-(33) AHZAB SURESİ
+#1 (33) AHZAB SURESİ
  
 
 “Ey peygamber Allah'tan kork. Kâfirlere ve münafıklara boyun eğme.” [1374]
@@ -4713,7 +4713,7 @@ Kadınların, saadet asrında hac, umre, bayram, cuma, eği­tim, çalışma, ha
 
  
 
-Ayetteki Müşkilât:
+#2 Ayetteki Müşkilât:
  
 
 a- Hz. Peygamber'in erkek çocukları olduğu hâlde, “Sizin erkeklerinizden hiçbirinin babası değildir.” denmesi,
@@ -4738,7 +4738,7 @@ d- Ayette “Resuller” yerine “Nebiler” ifadesinin tercih edilmesi şundan
 
 “Ey peygamber mihirlerini verdiğin hanımlarına Allah 'ın sana ganimet olarak verdiği ve elinin altında bulunan cariye/savaş esirleri, amcanın, halanın, dayının ve teyzenin seninle beraber hicret eden kızlarını sana helal kıldık.” [1402]
 
-Âyetteki Müşkilât:
+#2 Âyetteki Müşkilât:
  
 
 a- Amca, hala, dayı ve kendisiyle hicret eden teyze kızları­nın, âyetin başından anlaşıldıkları halde ayrı olarak da zikredil­meleri,
@@ -4785,7 +4785,7 @@ Hulâsa, âyette söz konusu edilen ve insan dışındaki mahlukatın taşımakt
 
  
 
-(34) SEBE' SÛRESİ
+#1 (34) SEBE' SÛRESİ
  
 
 “Onlar, ona kaleler (mimari) eserler, havuz büyüklüğünde çanaklar, yerinden sö'külemeyen kazanlar yaparlardı.” [1418]
@@ -4810,7 +4810,7 @@ Cevap: Muhatabımıza, “Biz hak yoldayız, sen bâtıldasın,” dediğimizde 
 
  
 
-(35) FÂTIR SÛRESİ
+#1 (35) FÂTIR SÛRESİ
  
 
 “Ne kör ile gören eşit olur.” [1426] 
@@ -4841,7 +4841,7 @@ Cevap: Allah bu dünyada günah işleyen herkesi cezalan­dırmış olsaydı, iy
 
  
 
- (36) YASİN SÛRESİ
+#1 (36) YASİN SÛRESİ
  
 
 “(Bu Kur'an) Ataları uyarılmamış bu yüzden kendileri de gaflet içinde kalmış bir toplumu uyarman için indirilmiştir.” [1435]
@@ -4890,7 +4890,7 @@ Cevap: Kur'an, insan ve cinleri uyarmak ve uyandırmak için gönderilmiştir. B
 
  
 
-(37) SAFFAT SURESİ
+#1 (37) SAFFAT SURESİ
  
 
 “Saf saf dizilmiş meleklere yemin olsun.” [1454] 
@@ -4947,7 +4947,7 @@ Cevap: Âyet ve sahih hadislerde konu ile ilgili sarih bir nass olmadığından,
 
  
 
-(38) SAD SURESİ
+#1 (38) SAD SURESİ
  
 
 “Davud andolsun ki, senin koyununu kendi koyunlarına katmak istemekle sana haksızlıkta bulunmuştur.” [1474]  
@@ -5004,7 +5004,7 @@ Cevap: Hz. Eyyub kendisine gelen bela ve musibetlere en güzel biçimde sabır g
 
  
 
-(39) ZÜMER SURESİ
+#1 (39) ZÜMER SURESİ
  
 
 “Allah yalancı ve inkarcı kimseyi doğru yola iletmez.” [1491] 
@@ -5049,7 +5049,7 @@ Cevap: Ayette geçen enzele ifadesi, 'yukarıdan birşeyi indirmek' anlamına ge
 
  
 
-(40) ĞAFİR (MÜMİN) SÛRESİ
+#1 (40) ĞAFİR (MÜMİN) SÛRESİ
  
 
 “Diyecekler ki: Ey Rabbimiz bizi iki kez öldürdün ve iki kez dirilttin.” [1506]
@@ -5084,7 +5084,7 @@ Cevap: Dua bir ibadettir. Her ibadetin kabul olma şartı bu­lunduğu gibi, dua
 
  
 
-(41) FUSSİLET SÛRESİ
+#1 (41) FUSSİLET SÛRESİ
  
 
 “De ki; siz yeri iki günde yaratanı mı inkâr ediyor ve O'na eş­ler koşuyorsunuz? O, âlemlerin Rabbidir. Yeryüzünde sabit dağlar yerleştirdi. Onu bereketli kıldı. Arayanlar için yeryü­zünde gıdalarını dört günde takdir etti. Sonra duman halinde olan göğe yöneldi. Ona ve yeryüzüne 'isteyerek veya istemeye­rek buyruğuma gelin' dedi. İkisi de 'isteyerek geldik' dediler. Allah bunun üzerine iki gün içinde yedi gök var etti. Ve her göğün işini kendisine bildirdi.” [1514]
@@ -5135,7 +5135,7 @@ Cevap: Göz, insanın iradesiyle hükmedebildiği bir duyu organıdır. Görebil
 
  
 
-(42) ŞURA SÛRESİ
+#1 (42) ŞURA SÛRESİ
  
 
 “Gökleri ve yeri ve bunların içine yayıp ürettiği canlıları ya­ratması da O 'nun delillerindendir. O dilediği zaman bunları bir araya toplamaya kadirdir.” [1523]
@@ -5160,7 +5160,7 @@ Cevap: Âyet, kadını uğursuz ve günahkâr algılayan cahiliye anlayışına 
 
  
 
-(43) ZUHRUF SÛRESİ
+#1 (43) ZUHRUF SÛRESİ
  
 
 “Rabbinin rahmetini onlar mı taksim ediyorlar? Onların dünya hayatındaki geçimlerini aralarında biz taksim ettik. Bir kısmını diğerinin üstüne çıkardık ki derecelerle bazısı bazı­sını tutsun, çalıştırsın.” [1532]
@@ -5199,7 +5199,7 @@ Cevap: Bütün ihtilafların kalkması sünnetullaha aykırıdır. Bundan dolay�
 
  
 
-(44) DUHÂN SÛRESİ
+#1 (44) DUHÂN SÛRESİ
  
 
 “Biz onu (Kur'an'ı) mübarek bir gecede indirdik.” [1544] 
@@ -5230,7 +5230,7 @@ Cevap: Âyette, geçen hayr ifadesi, inanç ve ameller için kullanılmamıştı
 
  
 
-(45) CASİYE SÜRESİ
+#1 (45) CASİYE SÜRESİ
  
 
 “(O gün) her ümmeti diz çökmüş bulursun.” [1553] 
@@ -5247,7 +5247,7 @@ Cevap: Âyette geçen unutma, mecazî anlamda olup, sürekli terk anlamında kul
 
  
 
-(46) AHKAF SURESİ
+#1 (46) AHKAF SURESİ
  
 
 “De ki ben peygamberlerden bir türedi değilim. Bana ve size ne yapılacağını bilmem.” [1558]
@@ -5278,7 +5278,7 @@ Cevap: Âyet, Hz. Peygamber'in gaybı bilmediğini belirt­mektedir. İnkarcıla
 
  
 
-(47) MUHAMMED SURESİ
+#1 (47) MUHAMMED SURESİ
  
 
 “İnkâr edenlerle karşılaştığınız zaman boyunlarını vurun.” [1567] 
@@ -5299,7 +5299,7 @@ Cevap: İnkarcıların birbirlerine yardım ettikleri inkâr edil­mez. Zaman za
 
  
 
-(48) FETİH SURESİ
+#1 (48) FETİH SURESİ
  
 
 “Böylece Allah senin geçmiş ve gelecek günahlarını bağışlar.” [1573]
@@ -5336,7 +5336,7 @@ Cevap: Kesinlikle hayır. “Kâfirlere karşı sert ve şiddetli­dir.” demek
 
  
 
-(49) HUCURAT SURESİ
+#1 (49) HUCURAT SURESİ
  
 
 “Müminler ancak kardeştirler.” [1581]
@@ -5349,7 +5349,7 @@ Cevap: Âyet, hasr/sınırlandırma edatını kullanarak kar­deşliğin gerçek
 
  
 
-(50) KAF SURESİ
+#1 (50) KAF SURESİ
  
 
 “Herkes yanında bir sürücü ve bir de şahitle beraber gelir.” [1583]
@@ -5374,7 +5374,7 @@ Cevap: Kalpten kasıt, hak ile batıl, hayır ile şer, yarar ile zararı birbir
 
  
 
-(51) ZÂRİYÂT SÛRESİ
+#1 (51) ZÂRİYÂT SÛRESİ
  
 
 “Göğün ve yerin Rabbine andolsun ki bu vaat sizin konuşmanız gibi kesin ve gerçektir.” [1590]
@@ -5405,7 +5405,7 @@ b- Müşriklerin cinlere ulûhiyet vasfını verip onlara ibadet etmeleridir. Al
 
  
 
-(52) TÛR SÛRESİ
+#1 (52) TÛR SÛRESİ
  
 
 “Biz onları ceylan gözlü hurilerle evlendirmişizdir.” [1601]
@@ -5424,7 +5424,7 @@ Cevap: Cennette kadınlara hurilerin verilmemesi kadının konumuyla ilgili bir 
 
  
 
-(53) NECM SURESİ
+#1 (53) NECM SURESİ
  
 
 “O, hevâ (arzusuna göre) söylemiyor. O, (Kur'an) sadece vahyolunan bir vahiydir.” [1606]
@@ -5499,7 +5499,7 @@ Ulema, hakkında nass bulunmayan ibadetlerde ihtilaf et­miştir. Örneğin, Hz.
 
  
 
-(54) KAMER SÛRESİ
+#1 (54) KAMER SÛRESİ
  
 
 “Kıyamet yaklaştı ve ay yarıldı.” [1636]
@@ -5522,7 +5522,7 @@ Netice olarak şunu diyebiliriz; âyet yoruma açık olduğu için birçok ihtil
 
  
 
- (55) RAHMAN SÛRESİ
+#1 (55) RAHMAN SÛRESİ
  
 
 “Kur'an'ı öğretti.” [1647] “İnsanı yarattı.” [1648]
@@ -5627,7 +5627,7 @@ Buna göre âyette zikredilen İki Cennet, çokluğu ifade eder. Ahirette verile
 
  
 
-(56) VAKIA SURESİ
+#1 (56) VAKIA SURESİ
  
 
 “Ve sizler üç sınıf oluvermişsiniz. Uğur ve saadet ehli. Ne mutludur onlara. Uğursuzluk ve ıstırap ehli ne de huzursuzdurlar.” [1677]
@@ -5668,7 +5668,7 @@ Netice itibariyle âyet, Kur'an'ın muhkem bir yerde olduğu için ona ancak pâ
 
  
 
-(57) HADİD SÛRESİ
+#1 (57) HADİD SÛRESİ
  
 
 “Göklerde ve yerde ne varsa Allah'ı tesbih etmektedir.” [1695]
@@ -5728,7 +5728,7 @@ Cevap: Tarihin başından beri insanlar demirden yararlan­maktadırlar. Savaş,
 Demir, altın ve gümüşten daha etkili ve kullanışlıdır. [1717] Âyette geçen inzal kelimesinde boyun eğdirme, kullanmaya elverişli hale getirme, zelil kılma anlamları bulunmaktadır. [1718] Buna göre âyetin anlamı şöyledir: Demiri insanların kullanabilecekleri, gerektiği ve istedikleri şekillere sokabilecekleri, hatta eritebile­cekleri bir halde yarattık ve insanların istifadesine sunduk. On­da hem çetin bir sertlik hem de insanlar için birçok faydalar vardır. [1719]
 
  
-(58) MÜCADELE SURESİ
+#1 (58) MÜCADELE SURESİ
  
 
 “Ey iman edenler, peygambere gizli birşey danışacağınız zaman, konuşmanızdan önce bir sadaka verin. Bu sizin için hem bir hayır hem de daha ziyade bir temizliktir. Fakat gücünüz yetmezse şüphe yok ki Allah bağışlayıcıdır. Esirgeyicidir,” [1720]
@@ -5753,7 +5753,7 @@ Hulâsa, Allah ve Peygamberi inkâr edenlerin gerçek an­lamda mutlu olmaları 
 
  
 
-(59) HAŞR SURESİ
+#1 (59) HAŞR SURESİ
  
 
 “Daha Önceden yöreyi (Medine'yi) yurt edinmiş ve gönüllerine imanı yerleştirmiş olanlar, kendilerine göç edip gelenleri se­verler ve onlara verilenlerden dolayı içlerinde bir rahatsızlık hissetmezler.” [1729] 
@@ -5772,7 +5772,7 @@ Cevap: Âyetin sonundaki “Biz o misalleri düşünsünler diye insanlara veriy
 
  
 
- (60) MUMTEHİNE SÛRESİ
+#1 (60) MUMTEHİNE SÛRESİ
  
 
 “Ey Rabbimiz bizi, o inkarcıların fitnesi kılma.” [1735]  
@@ -5791,7 +5791,7 @@ Soru: Aynı hüküm neden tekrarlanmıştır?
 
 Cevap: Aradaki hürmeti ifade etmek için bu cümlelerder birisi de kâfi olabilirdi. Ancak hürmetin yalnız bir taraftan değil, iki taraftan da sübutunu tasrih için tekrar olunmuştur. Yar birincisi firkatin husulüne, ikincisi de yeniden nikahın menin tembih içindir. [1738]
 
-(61) SÂF SÛRESİ
+#1 (61) SÂF SÛRESİ
  
 
 “Hani bir zaman Mûsâ kavmine 'ey kavmim benim, size (gönderilmiş) Allah'ın peygamberi olduğumu bildiğiniz halde niçin bana eziyet ediyorsunuz demişti.” [1739]
@@ -5816,7 +5816,7 @@ Soru 4: Kur'an'da Meryem oğlu İsa anılınca, İbn keli­mesi hep (!) hemze il
 
 Cevap: Bunun hikmeti, Hz. İsa’nın babasız dünyaya geldi­ğini hatırlatmak ve erkeğe değil annesi Meryem'e nispet edil­mesinden dolayıdır. [1746]
 
- (62) CUMA SURESİ
+#1 (62) CUMA SURESİ
  
 
 “Ey iman edenler! Cuma günü namaz için çağrı yapıldığında hemen Allah'ın zikrine gidin.” [1747]
@@ -5833,7 +5833,7 @@ Soru: Birçok âyet ve hadisle övülen Sahabe, neden Hz. Peygamber hutbe okurke
 
 Cevap: Hutbede hazır bulunanlar, İslâm'a yeni girmiş ol­duklarından, gerçek anlamda henüz İslâm ahlakını öğrenme­mişlerdi. Bununla beraber Medine'de çok şiddetli bir kıtlık da hüküm sürüyordu. Dışarı çıkanlar erzakın biteceğinden korkmuşlardı. Nitekim Kur'an da, onları ateşle korkutmamış sadece kınamış ve nasihatte bulunmuştur. [1751]
 
-(63) MÜNAFİKUN SURESİ
+#1 (63) MÜNAFİKUN SURESİ
  
 
 “Münafıklar sana geldiklerinde 'şahadet ederiz gerçekten sen Allah 'ın Resulüsün' dediler. Allah da biliyor ki sen şüphesiz Allah'ın Resulüsün. Bununla beraber Allah şahitlik ediyor ki; doğrusu münafıklar katiyen yalancıdırlar.” [1752]
@@ -5848,7 +5848,7 @@ Soru: Münafıkların kütüklere benzetilmelerinin manası ne­dir?
 
 Cevap: Kütükler, görünürde insanlara hoş gelir. İçleri ise, boş ve bozuk ceviz gibidir. Çocuklar dış görünüme aldanıp on­larla oynarlar. [1755] Münafıkların da içi boştur. Onlara güven ol­maz. Kütükler önemli işlerde kullanılmazlar. Zira içleri bozul­muş ve çürümüştür. Münafıklar, İslâm toplumunda önemli mevkilere getirilmezler. Kütükler tek başlarına duramamaktadır. Münafıklar da öyledir. Akıllarını kullanmazlar. Başkalarının emir ve komutasıyla hareket ederler. Destekleri taklit ve gösteriştir. [1756]
 
-(64) TEĞÂBUN SÛRESİ
+#1 (64) TEĞÂBUN SÛRESİ
  
 
 “Gökleri ve yeri hak ile yarattı. Sizi şekillendirdi ve şeklinizi de güzel yaptı.” [1757]
@@ -5865,7 +5865,7 @@ Cevap: Hz. Peygamber (s.a.s.)'in muhatapları, kendi tecrü­be ve bilgileriyle 
 
  
 
- (65) TALAK SÛRESİ
+#1 (65) TALAK SÛRESİ
  
 
 “Ey peygamber, kadınları boşayacağınız zaman, onları iddetlerine doğru boşayın ve iddeti de sayın; Rabbiniz Allah'tan korkun; açık bir terbiyesizlik yapmaları durumu dışında onları evlerinden çıkarmayın, kendileri de çıkmasınlar! Bunlar Al­lah 'ın belirlediği sınırlardır. Her kim Allah 'ın sınırlarını aşar­sa, kendisine zulmetmiş olur. Bilmezsin, belki Allah, onun arka­sından bir iş çıkarır,” [1761] 
@@ -5894,7 +5894,7 @@ Netice olarak şunu diyebiliriz: Dünya, yapı ve yaratılış ba­kımından g�
 
  
 
-(66) TAHRİM SURESİ
+#1 (66) TAHRİM SURESİ
  
 
 “Ey peygamber! Allah'ın sana helal ettiğini niçin haram ediyorsun?” [1770]
@@ -5923,7 +5923,7 @@ Cevap: Hz. İbrahim'in babasıyla, Hz. Nuh'un da oğluyla olan mücadeleleri Kur
 
  
 
-(67) MÜLK SÛRESİ
+#1 (67) MÜLK SÛRESİ
  
 
 “O, ki ölümü ve dirimi yarattı.” [1777]
@@ -5952,7 +5952,7 @@ Gereksiz ve anlamsız görülen ölüm, canlılar için büyük ni­mettir. Şö
 
  
 
-(68) KALEM SURESİ
+#1 (68) KALEM SURESİ
  
 
 “Yakında biz onu burnunun üzerinden damgalayacağız.” [1783]
@@ -5987,7 +5987,7 @@ Cevap: Âyette geçen davet, teklif için değildir. Dünyada yaptıklarının k
 
  
 
- (69) HAKKA SURESİ
+#1 (69) HAKKA SURESİ
  
 
 “Melek de kenarları üzerindedir. O gün Rabbinin Arşını, sekiz melek taşır.” [1795]
@@ -6032,7 +6032,7 @@ Kur'an'ın meleğin değil, Allah'ın sözü olduğunu gösteren diğer bir deli
 
  
 
- (70) MEÂRİC SURESİ
+#1 (70) MEÂRİC SURESİ
  
 
 “Sorup araştırmak isteyen biri (öteki dünyada) olacak azabı sordu, inkarcılar için onu engelleyecek (biri) yok. (Çünkü O'nun) katına yükselmenin birçok yolu olan Allah'tan(dır). Bütün melekler ve Ruh (Cibril) O'na (bir günde) yükselir. Uzunluğu elli bin yıl (gibi) süren bir günde.” [1809]
@@ -6069,7 +6069,7 @@ Cevap: Bu ve benzeri diğer bazı âyetler, insan fıtratına iyi­liklerle bera
 
  
 
-(71) NUH SURESİ
+#1 (71) NUH SURESİ
  
 
 “Günahlarınızı bağışlasın ve sizi belirlemiş bir vakte ertelesin. Kuşkusuz Allah'ın takdir ettiği vakit gelince ertelenmez.” [1821]
@@ -6102,7 +6102,7 @@ Hz. Muhammed de münkirlerin azgınlık, zulüm ve taşkınlıklarını görünc
 
  
 
-(72) CİN SÛRESİ
+#1 (72) CİN SÛRESİ
  
 
 “O bütün gaybı bilir, fakat gaybına kimseyi apaçık vakıf kılmaz. Seçtiği bir elçiden başka; çünkü onun önünden ve arkasından gözetleyiciler dizer.” [1830]
@@ -6173,7 +6173,7 @@ Hulâsa, Allah'ın bildirmesi dışında kimse gaybı bilemez. Allah Teâla baz�
 
  
 
-(73) MÜZZEMMİL SURESİ
+#1 (73) MÜZZEMMİL SURESİ
  
 
 “Gece kalk, pek azı hariç, yarısı, yahut ondan biraz eksilt veya artır.” [1861]
@@ -6206,7 +6206,7 @@ Cevap: İslâm, topluma yarar sağlayacak her faaliyeti ibadet kapsamında değe
 
  
 
-(74) MÜDDESİR SURESİ
+#1 (74) MÜDDESİR SURESİ
  
 
 “Öz benliğini temiz tut.” [1867]
@@ -6245,7 +6245,7 @@ Allah Teâlâ'nın insanı inkâra zorlaması adaletiyle bağdaş­maz. Allah Te
 
  
 
-(75) KIYAMET SURESİ
+#1 (75) KIYAMET SURESİ
  
 
 “Doğrusu insan kendine karşı keskin görüşlüdür, (kendisinin ne yaptığını iyi bilir.) Mazeretlerini ortaya sayıp dökse de. Resul'üm onu (vahyi) çarçabuk almak için dilini kımıldatma. Şüphesiz onu toplamak ve onu okutmak bize aittir.” [1880]
@@ -6272,7 +6272,7 @@ b- Nefyeden âyet, ru'yet'i değil idrâk'i nefyetmektedir. Yani, gözler Allah'
 
  
 
-(76) İNSAN SÛRESİ
+#1 (76) İNSAN SÛRESİ
  
 
 “Onları biz yarattık. Onların yaratılışını biz sağlam yaptık.” [1889]
@@ -6289,7 +6289,7 @@ Dünyada olan cinayet ve suçların çoğu irade zafiyetinden kaynaklandığın�
 
  
 
-(77) MÜRSELÂT SÛRESİ
+#1 (77) MÜRSELÂT SÛRESİ
  
 
 “O gün (hakikati) yalanlayanların vay haline” [1892]
@@ -6322,7 +6322,7 @@ Cevap: Mazeret ve yalvarmanın fayda vermeyeceği gün, âyette de belirtildiği
 
  
 
-(78) NEBE' SÛRESİ
+#1 (78) NEBE' SÛRESİ
  
 
 “İçinde devirlerce kalacaklar.” [1901]
@@ -6341,7 +6341,7 @@ Cevap: Âyetin baş tarafı, Allah Teâlâ'nın izni olmadan, korkudan dolayı h
 
  
 
- (79) NAZİAT SURESİ
+#1 (79) NAZİAT SURESİ
  
 
 “Allah da onu ahiret ve dünyada ibret olmak üzere bir cezaya çarptırdı.” [1908]
@@ -6366,7 +6366,7 @@ Cevap: Dünya cezası, ahiret cezasına nisbeten çok hafiftir. Asıl ve büyük
 
  
 
- (80) ABESE SÛRESİ
+#1 (80) ABESE SÛRESİ
  
 
 “Âmâ'nın kendisine gelmesinden ötürü yüzünü ekşitti ve geri döndü.” [1915]
@@ -6391,7 +6391,7 @@ Cevap: Âyette geçen kardeş sözcüğü hem kan kardeşi, hem de fikir, dava v
 
  
 
-(81) TEKVİR SÛRESİ
+#1 (81) TEKVİR SÛRESİ
  
 
 “Vahşi hayvanlar bir araya toplandığında...” [1925]
@@ -6404,7 +6404,7 @@ Cevap: Hayvanlar mükellef değildir. Haşr olmaları söz ko­nusu olsa da ceza
 
  
 
-(82) İNFİTÂR SÛRESİ
+#1 (82) İNFİTÂR SÛRESİ
  
 
 “O gün ki kimse kimse için hiç bir yardım yapma gücüne sahip olamaz. O gün buyruk Allah'ındır.” [1929]
@@ -6421,7 +6421,7 @@ Dünyada insanlar haklı-haksız birbirlerine yardımcı ola­bilmekte ve birbir
 
  
 
-(83) MUTAFFİFİN SURESİ
+#1 (83) MUTAFFİFİN SURESİ
  
 
 “Veyl ölçü ve tartıda hile yapanlara” [1934]
@@ -6446,7 +6446,7 @@ Kısacası, yerilen gülme, gafletten kaynaklanan ve mümin­lerle alay etme bi�
 
  
 
-(84) İNŞİKAK SURESİ
+#1 (84) İNŞİKAK SURESİ
  
 
 “Ama kitabı arkasından verilen ise, 'helak' diye çağırır.” [1941]
@@ -6459,7 +6459,7 @@ Cevap: Bazı müfessirler, kıyamette günahkârların sol ta­raflarının arka
 
  
 
- (85) BÜRÛC SÛRESİ
+#1 (85) BÜRÛC SÛRESİ
  
 
 “İnanan erkeklere ve inanan kadınlara eziyet edip de sonra tövbe etmeyenlere cehennem azabı vardır. Ve de yanma azabı.” [1946]
@@ -6476,7 +6476,7 @@ Cevap: Âyet, her çağda müminler ile inkarcılar arasındaki mücadelenin de�
 
  
 
-(86) TÂRIK SÛRESİ
+#1 (86) TÂRIK SÛRESİ
  
 
 “And olsun o dönüşümlü göğe.” [1950]
@@ -6495,7 +6495,7 @@ Cevap: Yüce Allah, bu âyette Kur'an'ın inişinden yüzlerce sene sonra kullar
 
  
 
-(87) A'LÂ SÜRESİ
+#1 (87) A'LÂ SÜRESİ
  
 
 “Bundan sonra sana Kur'an'ı okutacağız, unutmayacaksın. Yalnız Allah 'ın dilediği başka.” [1957]
@@ -6532,7 +6532,7 @@ c- Kıyamet gününde, insanlar bize da­vet gelmedi tarzında yapabilecekleri i
 
  
 
-(88) ĞÂŞİYE SÛRESİ
+#1 (88) ĞÂŞİYE SÛRESİ
  
 
 “Onlar için kuru dikenden başka yemek yoktur. O ise ne besler ne de açlığı giderir.” [1969]
@@ -6551,7 +6551,7 @@ c- Kıyamet gününde, insanlar bize da­vet gelmedi tarzında yapabilecekleri i
 
  
 
-(89) FECR SÛRESİ
+#1 (89) FECR SÛRESİ
  
 
 “Şafak vaktine and olsun.” [1976]
@@ -6593,7 +6593,7 @@ Kur'an, Arapça nazil olduğundan Arapça kurallarını uygu­lamaktadır. Söz 
  
 
  
-(90) BELED SÛRESİ
+#1 (90) BELED SÛRESİ
  
 
 “Yo... Yemin ederim bu beldeye, senin serbestçe yaşadığın bu beldeye, anne, baba ve çocuklara...” [1988]
@@ -6628,7 +6628,7 @@ Kısacası, insanı cehennem azabından kurtarmaya yönelik her amel, esaretten 
 
  
 
-(91) ŞEMS SÛRESİ
+#1 (91) ŞEMS SÛRESİ
  
 
 “Sonra da ona bozukluğunu ve korunmasını ilham etti.” [1996]
@@ -6663,7 +6663,7 @@ Cevap: bozukluk lafzı iki nedenden dolayı öne geçmiş­tir.
 
  
 
-(92) LEYL SURESİ
+#1 (92) LEYL SURESİ
  
 
 “And olsun ki bürüyen geceye, ağardığı zaman gündüze.” [2005]
@@ -6694,7 +6694,7 @@ Cevap: İlk âyette Allah Teâla, insanların sapmamaları için, kendilerine hi
 
  
 
-(93) DUHA SURESİ
+#1 (93) DUHA SURESİ
  
 
 “And olsun kuşluk vaktine ve dindiği zaman o geceye ki Rabbin sana veda etmedi ve darılmadı.” [2015]
@@ -6725,7 +6725,7 @@ Kısacası, ayette geçen “Dall” kelimesi, 'hakkın zıttı', yani 'bâtıl'
 
  
 
-(94) İNŞİRAH SURESİ
+#1 (94) İNŞİRAH SURESİ
  
 
 “Belini büken yükünü senden alıp atmadık mı?” [2028]
@@ -6746,7 +6746,7 @@ Cevap: Kesinlikle hayır. Zira âyet genel bir kaide getirmiş­tir. Her genel k
 
  
 
-(95) TİN SURESİ
+#1 (95) TİN SURESİ
  
 
 “And olsun, incire, zeytine.” [2034]
@@ -6769,7 +6769,7 @@ Cevap: Bu konuda İmam Suyutî şunları der:
 
  
 
-(96) ALAK SURESİ
+#1 (96) ALAK SURESİ
  
 
 “Yaratan Rabbinin adına oku.” [2040]
@@ -6804,7 +6804,7 @@ Kısacası, alâka kan pıhtısı anlamına geldiği gibi, yumurta hücresi anla
 
  
 
-(97) KADİR SURESİ
+#1 (97) KADİR SURESİ
  
 
 “Doğrusu biz onu (Kur'an 'ı) kadir gecesinde indirdik.” [2051]
@@ -6829,7 +6829,7 @@ Kur'an'ın bir defada Levh-i Mahfuz'dan en yakın sema ve­ya Beyt'l îzze'ye in
 
  
 
-(98) BEYYİNE SURESİ
+#1 (98) BEYYİNE SURESİ
  
 
 “Kitap verilmiş olanlardan ve müşriklerden o küfre düşenler, kendilerine apaçık delil gelinceye kadar ayrılacak değillerdir.” [2060]
@@ -6878,7 +6878,7 @@ Netice olarak; Ehl-i Kitap, Allah'a Peygamber'e ve ahirete inanmakla beraber, ş
 
  
 
-(99) ZİLZAL SURESİ
+#1 (99) ZİLZAL SURESİ
  
 
 “Her kim zerre kadar bir hayır işlerse onu görecek ve her kim zerre kadar kötülük işlerse onu görecektir” [2075]
@@ -6893,7 +6893,7 @@ Hulasa, cennete girmek için iman şarttır. Zerre kadar iyilik edenlerin yaptı
 
  
 
-(100) ADİYAT SÛRESİ
+#1 (100) ADİYAT SÛRESİ
  
 
 “Nefes nefese taarruz edenlere (tetik vs. basıp) ateş saçanlara...” [2084]
@@ -6924,7 +6924,7 @@ Cevap: Tüm organlar kalbe bağlıdır. Kalbin irade ve dür­tüleri olmazsa di
 
  
 
-(101) KARİA SURESİ
+#1 (101) KARİA SURESİ
  
 
 “İşte o zaman tartıları ağır basan kimse artık hoşnut olacağı bir hayat içindedir.” [2094]
@@ -6943,7 +6943,7 @@ Kısaca belirtmek gerekirse, ahirette amel için kurulacak olan terazi için det
 
  
 
- (102) TEKÂSÜR SÛRESİ
+#1 (102) TEKÂSÜR SÛRESİ
  
 
 “Öyle değil ileride bileceksiniz, sonra yine öyle değil ileride bileceksiniz.” [2102]
@@ -6970,7 +6970,7 @@ b- Müminlerin sorgulanmaları ise, onurlandırma sorgusudur. [2109]
 
  
 
-(103) ASR SURESİ
+#1 (103) ASR SURESİ
  
 
 “Asra and olsun ki insan mutlaka ziyandadır. Ancak iman edip iyi işler yapanlar, birbirlerine hep hakkı tavsiye edenler ve sab­rı tavsiye edenler başka.” [2111]
@@ -6993,7 +6993,7 @@ Cevap: İman edip birtakım hayırlı amel işleyenler, “Artık yapacağımız
 
  
 
-(104) HÜMEZE SURESİ
+#1 (104) HÜMEZE SURESİ
  
 
 “Veyl, o insanları çekiştirip kaş göz işaretleriyle alay edenlerin hepsine” [2120]
@@ -7010,7 +7010,7 @@ Cevap: Gönül, bedende en hassas ve nazik organdır. Ateş­ten en fazla etkile
 
  
 
-(105) FİL SURESİ
+#1 (105) FİL SURESİ
  
 
 “Görmedin mi Rabbin ne yaptı fil yaranlarına” [2125]
@@ -7047,7 +7047,7 @@ Cevap: Ebrehe, Kabe'yi yıkmaya yöneldiği zaman yeryü­zündeki Müslümanlar
 
  
 
-(106) KUREYŞ SÛRESİ
+#1 (106) KUREYŞ SÛRESİ
  
 
 “Kureyş'in emniyeti sağlansın diye.” [2137]
@@ -7064,7 +7064,7 @@ Cevap: Âyet'in kastı, başa kakmak veya minnet göstermek değildir. Onlara m�
 
  
 
-(107) MÂÛN SÛRESİ
+#1 (107) MÂÛN SÛRESİ
  
 
 “İşte yetimi itip kakan odur. Yoksulu doyurmaya teşvik etmez.” [2141]
@@ -7085,7 +7085,7 @@ Cevap: Bu konuda İbn Abbas’tan şu beyan nakledilir: Aye­ti fi salatihim de�
 
  
 
-(108) KEVSER SURESİ
+#1 (108) KEVSER SURESİ
  
 
 “Rabbin için namaz kıl ve kurban kes.” [2150]
@@ -7140,7 +7140,7 @@ Cevap: Hayır. Sûre, tevhidi emredip şirk ve inkârı tekit ve ısrarla reddet
 
  
 
-(110) NASR SÛRESİ
+#1 (110) NASR SÛRESİ
  
 
 “Allah 'ın yardım ve fethi geldiğinde insanları bölük bölük Allah'ın dinine girerlerken gördüğünde.” [2166]
@@ -7163,7 +7163,7 @@ Cevap: Allah'ın yardımı, zafer ve insanların bölük bölük İslâm dinine 
 
  
 
- (111) TEBBET SÛRESİ
+#1 (111) TEBBET SÛRESİ
  
 
 “Ebu Leheb'in iki eli kurusun. Kurudu da.” [2172]
@@ -7178,7 +7178,7 @@ Cevap: Ebu Leheb ve Karısı'nın düşmanlık ve komploları hepsini geçmişti
 
  
 
- (112) İHLAS SURESİ
+#1 (112) İHLAS SURESİ
  
 
 “Deki: 'O Allah tek birdir. Allah, O, Sameddir. (her şey O'na muhtaçtır.) Doğurmadı ve doğrulmadı. O'na bir küfüv (denk) olmadı.” [2174]
@@ -7207,7 +7207,7 @@ Cevap: Allah'a çocuk isnat eden, baba da isnat edebilir. Ayette bunun nefyedilm
 
  
 
-(113) FELAK SÛRESİ
+#1 (113) FELAK SÛRESİ
  
 
 “De ki: 'Sığınırım o sabahın Rabbine. Yarattığı şeylerin şerrinden. Karanlığı çöküp bastırdığında gecenin şerrinden. O düğümlere üfleyen üfürükçülerin şerrinden. Ve kıskançlık gösterdiğinde kıskancın şerrinden.” [2179]
@@ -7274,7 +7274,7 @@ Cevap: Başkasına zarar vermede ikisi müşterektir. Hasetçi­nin zararı; hed
 
  
 
- (114) NÂS SÛRESİ
+#1 (114) NÂS SÛRESİ
  
 
 “De ki sığınının insanların Rabbine, insanların hükümdarına insanların ilâhına. O sinsi vesvesecinin şerrinden ki insanların sinelerine vesvese verir, durur. Gerek cinlerden gerekse insanlardan olsun.” [2208]
@@ -7293,7 +7293,7 @@ Soru 3: Sûrede insanlar lafzının beş defa tekrarlanmasının hikmeti nedir?
 
 Cevap: İlk âyetten sonra insanlar sözcüğünün zamir yerine zahir lafızla tekrarlanması, Allah Teâla'nın Rab, Melik ve İlâh sıfatlarına izafe edilmesi, insanın Allah katında sahip olduğu şe­ref ve değerinden dolayıdır. [2212]
 
-SONUÇ
+#1 SONUÇ
 Bu çalışmamızda, Kur'an'ın nüzulünden beri ulemayı meş­gul eden ayetleri anlamaya ve tefsir etmeye çalıştık. İşkâl prob­leminin, Hz. Peygamber'in döneminden itibaren görüldüğünü açıkça öğrendik. Ashap tarafından, kendilerine birçok ayetin an­lamı sorulmuş, Hz. Peygamber'in kendilerine bile müşkül gelen ayeti Cibril'den, onun da Allah Teâla'dan öğrendiğini gördük. Bu vecibeyi tamamladıktan sonra ahirete intikal etmiştir.
 
 Kur'an'ın hedefi, bilim ve teknolojinin formül ve denk­lemlerini göstermek değil, insana rehberliktir. Bu nedenle fert ve dolayısıyla da topluma yön vermek en önemli gayesidir. Kur'an, bilimsel ve fenni bazı gerçeklere işaret etmiş ise de ki etmiştir bu onun astronomi, coğrafya veya fen ilimlerini öğret­mesi için değildir. Bunlardan bahsetmesinin gayesi, kainatın Yaratıcısını ve O'nun gücünü tanıtmak ve insanı inkâr ve yara­tıklara boyun eğmekten kurtarmaktır. Bu nedenle Nâtık Kitap (Kur'an) ile Sâkit Kitap (Evren) arasında herhangi bir konuda çelişki ve tutarsızlığın bulunması mümkün değildir. Birçok Müslüman düşünürün de belirttiği gibi, sağlam naklin sağlam akıl ile çelişmesi mümkün değildir. Görünürde böyle bir iddia varsa, ya nakli anlama veya onu tahlilde sorun var demektir. Vahiyle akıl ve bilim arasında tezat gören bir akılda sorun var demektir.
@@ -7312,7 +7312,7 @@ Kur'an'ı anlamadaki müşkilât, dünya durduğu ve insanlar arasmda anlayış 
 
 Allah sözün en doğrusunu söyler. [2214]
 
-BİBLİYOGRAFYA
+#1 BİBLİYOGRAFYA
  
 
 1- Abduh, Mumammed, Tefsiru Cüzü Amme, Beyrut, 1989.
