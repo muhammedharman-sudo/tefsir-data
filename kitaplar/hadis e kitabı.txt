@@ -144,7 +144,7 @@ Sözlük........................................................................
 
  
 
-GİRİŞ
+#2 GİRİŞ
 
  
 
@@ -166,7 +166,7 @@ Emelim, şu fani âlemden bâkiye bir yol bulmak ve buldurmaktır, vesselâm!
 
  
 
-HADİS
+#2 HADİS
 
 Hadîs, Peygamber sallallahu aleyhi ve sellemin akvali, etvarı ve ahvalidir. Akvali, yani bir mesele üzerine söylediği sözleri ki, mânâsı Allah teâlâdan, lafzı Peygamberimiz aleyhissalâtü vesselâmdandır. Etvarı, yani kendine özgü ve bize örnek davranışları. Ahvali, yani işittikleri ve gördükleri karşısındaki durumları. Zira, onun susması da hikmet dolu bir dildir, uygun bulma ve kabul etme mânâsına gelir.
 
@@ -182,7 +182,7 @@ O, Allah tarafından, âlemlere rahmet olarak gönderilen son peygamber Hazreti 
 
  
 
-SÜNNET
+#2 SÜNNET
 
 Ayrılmaz ikililer: Allah ve peygamber, âyet ve hadîs, kitap ve sünnet... Sünnet, Kurân güneşinden dünyaya yansıyan nurlu aydınlık!
 
@@ -196,7 +196,7 @@ Bu mukaddes yolun sonu ise, cennet!
 
  
 
-HADİS DERLEME
+#2 HADİS DERLEME
 
 Kurân, kendi ifadesiyle "lâ reybe fîh"dir, yani "kendisinde şüphe olmayan" kesin bir kaynaktır. Hadîs ise, belki de hemen kaleme alınmadığı için, sayısı, güvenilirliği ve taşıyıcıları bakımından farklı bir manzara arzetmektedir. 
 
@@ -208,7 +208,7 @@ Hadîsler, başta Buhârî ve Müslim olmak üzere, pekçok büyük bilgin taraf
 
  
 
-HADiS KAYNAKLARI 
+#2 HADiS KAYNAKLARI
 
 Yüzlerce hadîs kitabı yazılmış, ama bunların ancak bir düzine kadarı daha öncelik kazanmıştır. Bu ünlü kaynakların yazarlarının adlarını sıralayalım: Buhârî, Müslim, Mâlik, Dârimî, Ahmed bin Hanbel, Ebû Dâvud, Tirmizî, Nesêî, İbn Mâce, Bezzâr, Rezîn, Taberânî...  
 
@@ -226,7 +226,7 @@ Kitabın hazırlanışında, düzenlenişinde ve basımında düşünülen önem
 
     
 
-TASNİF 
+#2 TASNİF
 
 Hadîsleri alışılmışın dışında bir yöntemle sınıflandırdım. iktibas ettiğim "bin tane" hadîsi "elli bölüm" hâlinde yerleştirdim. Bölümlere, mânâları birbirine yakın hadîsleri aldım. Ancak, bir konu ile ilgili hadîsler, sadece adı konan bölümde bulunmamakta, başka bölümlerdeki bazı hadîslerde de aynı konu farklı yönlerden ele alınmaktadır. 
 
@@ -240,7 +240,7 @@ Kitaba, hadîslerin arabî ibarelerini almadım. Buna gerek de yoktu. Böyle yap
 
  
 
-TEŞRİH 
+#2 TEŞRİH
 
 Kitapta, bu önsözden başka bana ait olan tek cümle yoktur! Okuyucuyu, Peygamberimiz sallallahu aleyhi ve sellemin o harikulâde veciz ve anlamlı sözleriyle başbaşa bırakmaktı niyetim. Okuyanın zihnini kendime göre yönlendirmek istemedim. 
 
@@ -256,7 +256,7 @@ Sözlükte 474 tane kelimenin açıklaması yapılmıştır.
 
  
 
-HADİSİ ANLAMAK
+#2 HADİSİ ANLAMAK
 
 Hadîse yüzeysel bakan biri, bazı çelişkiler bulunduğu vehmine kapılabilir. Peygamber aleyhissalatü vesselam, aynı soruya bazen birbirinden farklı cevaplar verebilmiştir. Mesela, "En üstün ibadet hangisidir?" diye soran birine, "Vaktinde kılınan namaz" derken, bir başkasına, "Anne babaya itaat" demiştir. Dikkatli bir inceleme sonucunda anlarız ki, birinin namaz konusunda, öbürünün de itaat meselesinde özel bir durumu vardır ve Efendimiz, "ilacı yaraya damlatmak" ilkesini uygulamıştır. 
 
@@ -268,7 +268,7 @@ Allah Resûlü sallallahu aleyhi ve sellem, yaşı, cinsiyeti, işi, mizacı, bi
 
  
 
-ÖRTÜLÜ GERÇEKLER
+#2 ÖRTÜLÜ GERÇEKLER
 
 Hemen kavranması kolay olmayan bir kısım hadîsler de, gelecekte olacaklarla ilgili hadîslerdir. Bunlarda, kapalı bir dil ve anlatım biçimi kullanılmıştır.
 
@@ -280,7 +280,7 @@ işte bu gibi sebeplerle, o türden hadîsleri, ancak örtülü anlatımlarla s�
 
  
 
-HADİSE SAYGIYLA YAKLAŞMAK
+#2 HADİSE SAYGIYLA YAKLAŞMAK
 
 Bazı hadîslerde ise, akla aykırı gibi görünen ifadeler olabilir. Bu durumda, hemen o hadîsi inkâr etmek, yahut reddetmek veya şüpheye düşmek hatalı bir davranış olur. "Bu hadîstir," denilen her sözü hemen hadîs olarak kabul edelim demiyorum. Kaynaklarına bakılır, sahih olduğu senediyle kanıtlanmışsa, ona hürmetle yaklaşılır.
 
@@ -298,33 +298,13 @@ isteklendirme ve sakındırma, ümitlendirme ve korkutma sadedinde söylenen sö
 
  
 
-ÇALIŞMADA TİTİZLİK
-
-Bu çalışmayı yaparken bazı hadîsler rehberim oldu. "Kolaylaştırınız, güçleştirmeyiniz, sevdiriniz, tiksindirmeyiniz!" hadîsini devamlı hatırladım. 
-
-Allah Resulü sallallahu aleyhi ve sellemin, "Bizden işitip de başkalarına aynen bildiren kişinin yüzünü Allah ak etsin!" duası beni hep isteklendirdi. 
-
-"Benim adıma yalan söylemeyin! Kim benim adıma yalan söylerse, ateşe girer!" tehdidini hiç unutmadım ve bu uyarı benim titiz davranmama sebep oldu. 
-
-"insanların durumlarına göre söz söylemek," önemli bir sünnet ilkesiydi, ben de buradan hareketle günümüz insanının durumunu hep göz önünde bulundurdum. 
-
-Efendimiz ile ümmetini aydınlık bir zeminde buluşturmak ve onu onlara tanıtmak için elimden gelen çabayı gösterdim.   
-
-Konunun hassasiyetinin farkındayım. Kitabı hazırlarken azami  oranda titizlik gösterdim. Yine de bir hata ettiysem Gafûr ve Rahîm olan Rabbimden mağfiret diliyorum. 
-
-Kitapta kusurlar varsa, bendendir. Üstünlükler ve güzellikler ise, her meselede rehberimiz olan Hazreti Muhammed aleyhissalâtü vesselâmdandır.
-
-Niyetim, en fazla sayıda insana, ruha huzur, kalbe sürur ve akla nur verip gönülleri aydınlatan Muhammedî kaynaktan bengisular sunmaktır. Talebim, Allahın rızası ve ihsanıdır. 
-
-Emelim ise, şu fani âlemden bâkiye bir yol bulmak ve buldurmaktır, vesselâm!
+ 
 
  
 
-Ömer Sevinçgül
+ 
 
-Ramazan'98, 
-
-Sakarya.
+ 
 
  
 
@@ -338,31 +318,13 @@ Sakarya.
 
  
 
-Bismillâhirrahmanirrahîm.
-
-Ehamdülillahi Rabbil âlemîn.
-
-Vessalâtü vesselâmü âlâ seyyidinâ Muhammedin ve âlâ âlihi ve sahbihi ecmaîn.
-
- 
-
- 
-
- 
-
-HADİS, RAVİ, NAKİL, YAZI... 
+#3 HADİS, RAVİ, NAKİL, YAZI...
 
  
 
 1. Allah Resûlü sallallahu aleyhi ve sellem buyurdu: 
 
-"Dikkat edin! Bana "Kitâb" verildi. Onunla beraber, "bir o kadar daha" verildi. 
-
-Dikkat edin! Karnı tok bir adamın, sedirinin üstüne oturup, şöyle demesi yakındır: 
-
-"Aramızda Allahın kitabı vardır. Onun içinde helâl olarak bulduğumuzu helâl sayar, haram olarak gördüğümüzü de haram sayarız." 
-
-Oysa, Allah Resûlünün haram kıldığı şey de, Allahın haram kıldığı şey gibidir." 
+"Dikkat edin! Bana "Kitâb" verildi. Onunla beraber, "bir o kadar daha" verildi. Dikkat edin! Karnı tok bir adamın, sedirinin üstüne oturup, şöyle demesi yakındır: "Aramızda Allahın kitabı vardır. Onun içinde helâl olarak bulduğumuzu helâl sayar, haram olarak gördüğümüzü de haram sayarız." Oysa, Allah Resûlünün haram kıldığı şey de, Allahın haram kıldığı şey gibidir."
 
 Mikdam radıyallahu anh. Ebû Dâvud.
 
@@ -370,9 +332,7 @@ Mikdam radıyallahu anh. Ebû Dâvud.
 
 2. İbn Abdülazîz, İbn Hazma bir mektup yazıp dedi ki: 
 
-Allah Resûlü sallallahu aleyhi ve sellemin hadîslerini araştır ve bir kitapta topla. Kitabına hadîsten başka hiçbir şey alma.  
-
-Böylece, onu okuyanlar ilmi yaysınlar ki, bilmeyenler de öğrensinler. Alimlerin ölmesiyle ilmin yok olup sönmesinden korkuyorum. Zira, ilim sır olmadığı sürece asla yok olmaz. 
+Allah Resûlü sallallahu aleyhi ve sellemin hadîslerini araştır ve bir kitapta topla. Kitabına hadîsten başka hiçbir şey alma. Böylece, onu okuyanlar ilmi yaysınlar ki, bilmeyenler de öğrensinler. Alimlerin ölmesiyle ilmin yok olup sönmesinden korkuyorum. Zira, ilim sır olmadığı sürece asla yok olmaz.
 
 İbn Abdülazîz radıyallahu anh. Buhârî.
 
@@ -380,9 +340,7 @@ Böylece, onu okuyanlar ilmi yaysınlar ki, bilmeyenler de öğrensinler. Alimle
 
 3. Allah Resûlü sallallahu aleyhi ve sellem buyurdu: 
 
-"Eğer benden, kalbinizce tanınan, tenlerinizi yatıştıran bir hadîsi duyarsanız ve onun size yakın olduğunu görürseniz, ben o sözü söylemeye sizden daha yakınım. 
-
-Kalblerinize yabani gelen, tenlerinizin nefret ettiği bir söz duyarsanız ve onun sizden uzak olduğunu görürseniz, bilin ki, ben ondan sizden daha uzağım!" 
+"Eğer benden, kalbinizce tanınan, tenlerinizi yatıştıran bir hadîsi duyarsanız ve onun size yakın olduğunu görürseniz, ben o sözü söylemeye sizden daha yakınım. Kalblerinize yabani gelen, tenlerinizin nefret ettiği bir söz duyarsanız ve onun sizden uzak olduğunu görürseniz, bilin ki, ben ondan sizden daha uzağım!"
 
 Ebû Humeyd radıyallahu anh. Ahmed.
 
@@ -406,15 +364,7 @@ Ali radıyallahu anh. Buhârî.
 
 6. insanlar derler ki: "Ebû Hureyre çok hadîs rivâyet ediyor." 
 
-Bir adama tesadüf ettim ve sordum: "Dün gece yatsı namazında Allah Resûlü sallallahu aleyhi ve sellem ne okudu?" 
-
-"Bilmiyorum" dedi. 
-
-"Demekki sen orada bulunmadın" dedim. 
-
-Israrla: "Bulundum," dedi. 
-
-Ben de dedim ki: "Ben bulundum, falan falan sûreleri okudu." 
+Bir adama tesadüf ettim ve sordum: "Dün gece yatsı namazında Allah Resûlü sallallahu aleyhi ve sellem ne okudu?" "Bilmiyorum" dedi. "Demekki sen orada bulunmadın" dedim. Israrla: "Bulundum," dedi. Ben de dedim ki: "Ben bulundum, falan falan sûreleri okudu."
 
 Ebû Hureyre radıyallahu anh. Buhârî.
 
@@ -478,7 +428,7 @@ Ali radıyallahu anh. Dârimî.
 
  
 
-SÜNNET, BİDAT, ÖRNEK, NECAT...
+#3 SÜNNET, BİDAT, ÖRNEK, NECAT...
 
  
 
@@ -564,7 +514,7 @@ Ebû Hureyre radıyallahu anh. Buhârî.
 
  
 
-İMAN, MÜMİN, YAKİN...
+#3 İMAN, MÜMİN, YAKİN...
 
  
 
@@ -734,7 +684,7 @@ Cerîr radıyallahu anh. Taberânî.
 
  
 
-İSLAM, iBADET, AMEL, FELAH...
+#3 İSLAM, iBADET, AMEL, FELAH...
 
  
 
@@ -910,7 +860,7 @@ Ebû Hureyre radıyallahu anh. Müslim.
 
  
 
-İLİM, ALİM, DERS, ABİD...
+#3 İLİM, ALİM, DERS, ABİD...
 
  
 
@@ -1118,7 +1068,7 @@ Allah önce aklı yarattı ve ona dedi ki: "Öne dön!" Döndü. "Arkaya dön!" 
 
  
 
-KURAN, TİLAVET, TEFSİR, FELAH...
+#3 KURAN, TİLAVET, TEFSİR, FELAH...
 
  
 
@@ -1374,7 +1324,7 @@ Aişe radıyallahu anha. Buhârî.
 
  
 
-İHLAS, NİYET, RİYA, İHSAN, İTİDAL...
+#3 İHLAS, NİYET, RİYA, İHSAN, İTİDAL...
 
  
 
@@ -1564,7 +1514,7 @@ Sehl radıyallahu anh. Taberânî.
 
  
 
-TEMİZLİK, ABDEST, GUSÜL, TEYEMMÜM...
+#3 TEMİZLİK, ABDEST, GUSÜL, TEYEMMÜM...
 
  
 
@@ -1786,7 +1736,7 @@ Ebû Hureyre radıyallahu anh. Tirmizî.
 
  
 
-SALAT, ÖNEMİ, VAKTİ, İTİNA... 
+#3 SALAT, ÖNEMİ, VAKTİ, İTİNA...
 
  
 
@@ -1936,7 +1886,7 @@ Yahya radıyallahu anh. Tirmizî.
 
  
 
-EZAN, KAMET, VESİLE, MESCİD...
+#3 EZAN, KAMET, VESİLE, MESCİD...
 
  
 
@@ -2082,7 +2032,7 @@ Muaz radıyallahu anh. Tirmizî.
 
  
 
-NAMAZ, İKAME, RÜKÜNLER...
+#3 NAMAZ, İKAME, RÜKÜNLER...
 
  
 
@@ -2360,7 +2310,7 @@ Selâm verirken, yanağının beyaz yeri arkadan görünürdü.
 
  
 
-TESBİH, DUA, CEMAAT, İMAMET...
+#3 TESBİH, DUA, CEMAAT, İMAMET...
 
  
 
@@ -2536,7 +2486,7 @@ Ebû Cüheym radıyallahu anh. Buhârî.
 
  
 
-CUMA, BAYRAM, HUTBE...
+#3 CUMA, BAYRAM, HUTBE...
 
  
 
@@ -2772,7 +2722,7 @@ Hureys radıyallahu anh. Tirmizî.
 
  
 
-HASTALIK, TEDAVİ, BELA, ZİYARET...
+#3 HASTALIK, TEDAVİ, BELA, ZİYARET...
 
  
 
@@ -3004,7 +2954,7 @@ Câbir radıyallahu anh. Buhârî.
 
  
 
-ÖLÜM, CENAZE, KABİR, TAZİYE, VASİYET... 
+#3 ÖLÜM, CENAZE, KABİR, TAZİYE, VASİYET...
 
  
 
@@ -3262,7 +3212,7 @@ Ebû Saîd radıyallahu anh. Rezîn.
 
  
 
-ZEKAT, SADAKA, FAKİR, ZENGİN...
+#3 ZEKAT, SADAKA, FAKİR, ZENGİN...
 
  
 
@@ -3698,7 +3648,7 @@ Ebû Hureyre radıyallahu anh. Müslim.
 
  
 
-KAZANÇ, TİCARET, ORTAKLIK, FİYAT...
+#3 KAZANÇ, TİCARET, ORTAKLIK, FİYAT...
 
  
 
@@ -3922,7 +3872,7 @@ Ebû Hureyre radıyallahu anh. Ebû Dâvud.
 
  
 
-YARDIM, MESULİYET, GÖREV, VAKIF...
+#3 YARDIM, MESULİYET, GÖREV, VAKIF...
 
  
 
@@ -4036,7 +3986,7 @@ Abdullah radıyallahu anh. Mâlik.
 
  
 
-AHLAK, HAYA, MERHAMET, SEVGİ...
+#3 AHLAK, HAYA, MERHAMET, SEVGİ...
 
  
 
@@ -4280,7 +4230,7 @@ Sonra şu âyeti okudu: "Haberiniz olsun. Allahın velîleri var ya, onlar için
 
  
 
-ÖFKE, KİBİR, HASET, KORKAKLIK, ZAN...
+#3 ÖFKE, KİBİR, HASET, KORKAKLIK, ZAN...
 
  
 
@@ -4448,7 +4398,7 @@ Iyad radıyallahu anh. Ebû Dâvud.
 
  
 
-HARCAMA, CİMRİ, CÖMERT, SERVET...
+#3 HARCAMA, CİMRİ, CÖMERT, SERVET...
 
  
 
@@ -4566,7 +4516,7 @@ Ebû Saîd radıyallahu anh. Tirmizî.
 
  
 
-BORÇ, HEDİYE, EMANET, BULUNTU...
+#3 BORÇ, HEDİYE, EMANET, BULUNTU...
 
  
 
@@ -4738,7 +4688,7 @@ Câbir radıyallahu anh. Taberânî.
 
  
 
-EVLİLİK, KADIN, DÜĞÜN, MAHREM...
+#3 EVLİLİK, KADIN, DÜĞÜN, MAHREM...
 
  
 
@@ -5072,7 +5022,7 @@ Büreyde radıyallahu anh. Tirmizî.
 
  
 
-SOFRA, YEME, İÇME, GIDA...
+#3 SOFRA, YEME, İÇME, GIDA...
 
  
 
@@ -5252,7 +5202,7 @@ Sahabeden biri radıyallahu anh. Nesêî.
 
  
 
-GİYİM, EŞYA, TAKI, BOYA, KOKU...
+#3 GİYİM, EŞYA, TAKI, BOYA, KOKU...
 
  
 
@@ -5476,7 +5426,7 @@ Aişe radıyallahu anha. Rezîn.
 
  
 
-BEDEN, SAÇ, BIYIK, TIRAŞ, BAKIM...
+#3 BEDEN, SAÇ, BIYIK, TIRAŞ, BAKIM...
 
  
 
@@ -5598,7 +5548,7 @@ Aişe radıyallahu anha. Taberânî.
 
  
 
-SELAM, MUSAFAHA, SOHBET, SAYGI...
+#3 SELAM, MUSAFAHA, SOHBET, SAYGI...
 
  
 
@@ -5728,7 +5678,7 @@ Muaviye radıyallahu anh. Ebû Dâvud.
 
  
 
-OTURMA, YATMA, MECLİS...
+#3 OTURMA, YATMA, MECLİS...
 
  
 
@@ -5798,7 +5748,7 @@ Yaîş radıyallahu anh. Ebû Dâvud.
 
  
 
-ARKADAŞ, DAVRANIŞ, DARGINLIK, İSTİŞARE...
+#3 ARKADAŞ, DAVRANIŞ, DARGINLIK, İSTİŞARE...
 
  
 
@@ -5970,7 +5920,7 @@ Ebû Hureyre radıyallahu anh. Ebû Dâvud.
 
  
 
-KADER, RÜYA, FAL, BÜYÜ ...
+#3 KADER, RÜYA, FAL, BÜYÜ ...
 
  
 
@@ -6038,11 +5988,7 @@ Ebû Mûsa radıyallahu anh. İbn Mâce.
 
 608. Sahabiler sordu: 
 
-"Madem her şey yazılmış, niye çalışalım?" 
-
-Peygamber sallallahu aleyhi ve sellem şöyle buyurdu: 
-
-"Siz uygulamalarınızda doğruyu ve uygun olanı arayın!" 
+"Madem her şey yazılmış, niye çalışalım?" Peygamber sallallahu aleyhi ve sellem şöyle buyurdu: "Siz uygulamalarınızda doğruyu ve uygun olanı arayın!"
 
 İbn Amr radıyallahu anh. Tirmizî. 
 
@@ -6050,15 +5996,7 @@ Peygamber sallallahu aleyhi ve sellem şöyle buyurdu:
 
 609. Allah Resûlü sallallahu aleyhi ve sellem buyurdu: 
 
-"Güçlü mümin, Allah katında güçsüz müminden daha sevimli ve hayırlıdır. Aslında her ikisinde de hayır vardır. 
-
-Sana faydalı olacak şeye karşı hırslı ol! Allahtan yardım dile ve acze düşme! 
-
-Başına bir şey gelirse, sakın şöyle deme: "Eğer şunu yapsaydım şöyle olurdu." 
-
-Fakat şöyle de: "Allah takdir etti ve dilediğini yaptı." 
-
-Çünkü, "Keşke" türünden sözler şeytan işidir." 
+"Güçlü mümin, Allah katında güçsüz müminden daha sevimli ve hayırlıdır. Aslında her ikisinde de hayır vardır. Sana faydalı olacak şeye karşı hırslı ol! Allahtan yardım dile ve acze düşme! Başına bir şey gelirse, sakın şöyle deme: "Eğer şunu yapsaydım şöyle olurdu." Fakat şöyle de: "Allah takdir etti ve dilediğini yaptı." Çünkü, "Keşke" türünden sözler şeytan işidir."
 
 Ebû Hureyre radıyallahu anh. Müslim.
 
@@ -6190,7 +6128,7 @@ Büreyde radıyallahu anh. Ebû Dâvud.
 
  
 
-DÜNYA, AHİRET, ZÜHD, KANAAT...
+#3 DÜNYA, AHİRET, ZÜHD, KANAAT...
 
  
 
@@ -6388,7 +6326,7 @@ Ebû Zer radıyallahu anh. Tirmizî.
 
  
 
-ÖĞÜT, TAKVA, HAYIR, MURAKABE...
+#3 ÖĞÜT, TAKVA, HAYIR, MURAKABE...
 
  
 
@@ -6574,7 +6512,7 @@ Mâlik radıyallahu anh. Rezîn.
 
  
 
-KONUŞMA, YALAN, GIYBET, TARTIŞMA...
+#3 KONUŞMA, YALAN, GIYBET, TARTIŞMA...
 
  
 
@@ -6882,7 +6820,7 @@ Ebû Hureyre radıyallahu anh. Buhârî.
 
  
 
-ŞİİR, HİCİV, ŞARKI, OYUN...
+#3 ŞİİR, HİCİV, ŞARKI, OYUN...
 
  
 
@@ -7064,7 +7002,7 @@ Aişe radıyallahu anha. İbn Mâce.
 
  
 
-ANNE, BABA, ÇOCUK, İSİM, YETİM, DUL...
+#3 ANNE, BABA, ÇOCUK, İSİM, YETİM, DUL...
 
  
 
@@ -7284,7 +7222,7 @@ Ebû Hureyre radıyallahu anh. Buhârî.
 
  
 
-AKRABA, KOMŞU, MİSAFİR, GÖRÜŞME...
+#3 AKRABA, KOMŞU, MİSAFİR, GÖRÜŞME...
 
  
 
@@ -7434,7 +7372,7 @@ Ebû Hureyre radıyallahu anh. Buhârî.
 
  
 
-NEBİ, RESUL, VAHİY, MUCİZE...
+#3 NEBİ, RESUL, VAHİY, MUCİZE...
 
  
 
@@ -7710,7 +7648,7 @@ Enes radıyallahu anh. Buhârî.
 
  
 
-PEYGAMBERİMİZ, ÖZELLİKLERİ, GÖRÜNÜŞÜ... 
+#3 PEYGAMBERİMİZ, ÖZELLİKLERİ, GÖRÜNÜŞÜ...
 
  
 
@@ -7872,7 +7810,7 @@ Ali radıyallahu anh. Tirmizî.
 
  
 
-SAHABİLER, AİLESİ, TORUNLARI...
+#3 SAHABİLER, AİLESİ, TORUNLARI...
 
  
 
@@ -8114,7 +8052,7 @@ Urve radıyallahu anh. Taberânî.
 
  
 
-DUA, UBUDİYET, DUALAR, SALAVAT...
+#3 DUA, UBUDİYET, DUALAR, SALAVAT...
 
  
 
@@ -8518,7 +8456,7 @@ Zeyd radıyallahu anh. Müslim.
 
  
 
-TEZKİR, TESBİH, VİRD, DUA...
+#3 TEZKİR, TESBİH, VİRD, DUA...
 
  
 
@@ -8754,7 +8692,7 @@ Bilâl radıyallahu anh. Tirmizî.
 
  
 
-GÜNAH, TEVBE, PİŞMANLIK, ÜMİT, AF...
+#3 GÜNAH, TEVBE, PİŞMANLIK, ÜMİT, AF...
 
  
 
@@ -8980,7 +8918,7 @@ Haris radıyallahu anh. Buhârî.
 
  
 
-SORUMLULUK, TEBLİĞ, REHBERLİK...
+#3 SORUMLULUK, TEBLİĞ, REHBERLİK...
 
  
 
@@ -9114,7 +9052,7 @@ Enes radıyallahu anh. Taberânî.
 
  
 
-HÜKÜM, ADALET, ŞAHİT, CEZA...
+#3 HÜKÜM, ADALET, ŞAHİT, CEZA...
 
  
 
@@ -9256,7 +9194,7 @@ Ali radıyallahu anh. Ebû Dâvud.
 
  
 
-YÖNETİM, ZULÜM, İTAAT, İSYAN...
+#3 YÖNETİM, ZULÜM, İTAAT, İSYAN...
 
  
 
@@ -9446,7 +9384,7 @@ Zeyd radıyallahu anh. Tirmizî.
 
  
 
-İSTİKBAL, DECCAL, MEHDİ, İSA...
+#3 İSTİKBAL, DECCAL, MEHDİ, İSA...
 
  
 
@@ -9678,7 +9616,7 @@ Enes radıyallahu anh. Tirmizî.
 
  
 
-BARIŞ, CİHAD, ŞEHİD, GAZA...
+#3 BARIŞ, CİHAD, ŞEHİD, GAZA...
 
  
 
@@ -9868,7 +9806,7 @@ Ukbe radıyallahu anh. Tirmizî.
 
  
 
-KIYAMET, DİRİLİŞ, HESAP, EBED...
+#3 KIYAMET, DİRİLİŞ, HESAP, EBED...
 
  
 
@@ -10047,7 +9985,7 @@ Amin.
 
  
 
-SÖZLÜK
+#2 SÖZLÜK
 
  
 
