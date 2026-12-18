@@ -53,10 +53,10 @@ E — İSRÂÎLİYYATI RÎVÂYET EDENLERDEN BAZILARI 26
 F — KUR'ÂNDAKÎ KISSALARDAN MAKSAD NEDİR?. 35
 
  
-TEFSİRDE İSRÂILİYYAT (HİCRÎ 6. ASRIN BAŞINA KADAR)
+#1 TEFSİRDE İSRÂILİYYAT (HİCRÎ 6. ASRIN BAŞINA KADAR)
  
 
-Önsöz
+#2 Önsöz
  
 
 Mîlâdî yedinci asrın birinci çeyreğinde Mekke'de doğan İslâm güneşi müzminlere yepyeni bir rûh ve aşk zerketti. Bu aşkla her tehlikeyi fütursuzca göğüsleyen bu yeni îmânın sahipleri az zaman­da o günün eğilmez zannedilen nice başlarını eğdiler ve îran ile Bi­zans gibi iki büyük imparatorluğa kendilerini kabul ettirdiler. Sulh zamanında, insanlık, fazilet ve feragat dolu ilk müslümanlar îmân nurundan mahrum ve karanlıkta kalmış ülkelere bu îmânın ışığını, aydınlığını götürmek için gaza ruhuyla doluydular. Meydâna atıldı­ğı zaman Allah yolunda, vatan ve dîn uğrunda şehâdetten daha bü­yük mertebe tanımayan bu inanmışlar ordusu, dünyanın önemli bir bölümünü kısa zamanda hükümleri altına aldılar, islâm'a karşı olan gruplar, bütün kuvvet ve kudretlerinin bu yeni dîn önünde kırıldı­ğını esef ve korkuyla müşahede ettiler ve kuvvetle karşı koyamıyacaklannı anladıktan sonra, hîle ve desise yoluna sapmaktan başka çıkar yol göremediler.
@@ -124,9 +124,9 @@ Bu çalışmayı yönetme lütuf ve nezâketini gösteren muhterem Doç. Dr. Cer
 Erzurum, 1974[7]
 
  
-Gîrîş
+#2 Gîrîş
  
-A- KUR'ÂN-I KERİM’İN DİĞER MUKADDES KİTAPLAR ARASINDAKİ YERİ
+#1 A- KUR'ÂN-I KERİM’İN DİĞER MUKADDES KİTAPLAR ARASINDAKİ YERİ
  
 
 İslâm inancına göre ilk insan ve ilk peygamber olan Hz. Âdem'­den itibaren, Allah yolunun da'vetçileri olan peygamberler, insan­lığı tek bir istikamete sevk için gayret göstermişlerdir: Allah'a îman ve kulluk. Bu, bütün ilâhî dinlerde müşterek olan bir hususiyettir. Bu müşterek gaye Kur'ân'da "islâm" kelimesiyle ifâde edilmiştir. Her peygamber ümmetine ve yakınlarına bu yolu öğütlemiştir. Hz. Nûh (a.s.) kavmine şöyle söylemiştir:
@@ -192,10 +192,10 @@ Yalnız şu kadarını söylemek gerekir ki Kur'ân-ı Kerîm, hiç bir hususta 
 İleride görüleceği gibi, bilhassa Kur'ân tefsiri hususunda elde mevcut ve mahfuz îslâmî rivayetlerle yetinilmediği; Tevrat'a, încîl'e ve bunların şerhlerine müracaat edildiği; yazılı veya şifahî olan Ehl-i Kitap bilgilerine başvurulduğu için kitaplarımız yer yer "isrâîliyyat" denilen menkûlâtin deryası hâline gelmiş, bu hurafeler arasında, îs-lâm'ın malı olan nice eşsiz güzellikler gölgelenmiştir[31].
 
  
-B- ÎSRÂİLİYYAT NEDÎR
+#1 B- ÎSRÂİLİYYAT NEDÎR
  
 
-1- İsraîlîyyatın Manâsı:
+#3 1- İsraîlîyyatın Manâsı:
  
 
 "İsrâîliyyat" isrâîliyye kelimesinin çoğuludur. Kelime İsrâîli bir kaynaktan aktarılan kıssa veya hâdise manasınadır. îsrâîl, rivayet­lere göre Hz. Ya'kûb (a.s.)'un ismi veya lâkabıdır.[32] Ya'kûb (a.s.) da, Kur'ân'da zikredilen meşhur on iki yahûdî boyunun (esbât) ata-sıdır[33]. Kur'ân-ı Kerîm yahûdîlerden ekseriyya "Benû îsrâîl" (îsrâîl Oğullan) şeklinde bahseder[34]. îbranîce olan isrâîl kelimesi, "kul" manâsına gelen (isrâ) ile, "Allah" manâsına gelen ('îl)'den mürek­keptir ve (Allah kulu) anlamındadır[35].
@@ -206,21 +206,21 @@ Isrâîliyyattan maksadın ne olduğu ve kelimenin ıstılahı manâsı­na geli
 
  
 
-2- İSRÂÎLİYYATIN KISIMLARI:   
+#1 2- İSRÂÎLİYYATIN KISIMLARI:
  
 
 İsrâîliyyatı   çeşitli   yönlerden kısımlara   ayırıp taksîm etmek mümkindir. Sened yönünden durum şöyledir:
 
  
 
-a- Sened Ve Metin Bakımından Sahîh Ve Sağlam Olan İsrâîliyyat:
+#2 a- Sened Ve Metin Bakımından Sahîh Ve Sağlam Olan İsrâîliyyat:
  
 
 Buna misâl olarak, hadîs kitaplarında yer almış olan haberleri gösterebiliriz. "Ey Peygamber, biz seni hakîkaten bir şâhid, bir müjdeci ve bir korkutucu... olarak gönderdik" me'âlinde olan âye­tin[37] tefsiri münâsebetiyle el-Buharî'nin Sahîh'inde yer alan Abdul­lah îbn 'Amr Ibn el-'Âs'a ait bir Tevrat rivayeti bu cümledendir[38]. [39]
 
  
 
-b- Sened Veya Metin Bakımından Zayıf Olan İsrâîliyyat:
+#2 b- Sened Veya Metin Bakımından Zayıf Olan İsrâîliyyat:
  
 Senedi Zayıf Olanlara Örnek: îbnü Cerîr.et-Taberl'nin rivayet ettiği ve 'Arş'ı taşıyan meleklerin tavsifi ile ilgili olan haberdir. Ri­vayete göre bu meleklerden her birinin insan, öküz ve aslan yüzü­ne benzer yüzü vardır. Melekler kanatlarını hareket ettirdikleri za­man §imşek husule gelir [40].
 
@@ -252,13 +252,13 @@ Bu haber tamamiyle uydurma olan bir isrâîliyyattıf; zira Hz. Peygamberin böy
 
  
 
-İSLÂM'A UYUP UYMAMASI BAKIMINDAN ÎSRÂİLİYYAT
+#1 İSLÂM'A UYUP UYMAMASI BAKIMINDAN ÎSRÂİLİYYAT
  
 
 İsrâiliyât bu bakımdan da üçe ayrılır:
 
  
-1 — İSLÂM'A UYGUN OLAN ÎSRÂÎLÎYYAT:
+#1 1 — İSLÂM'A UYGUN OLAN ÎSRÂÎLÎYYAT:
  
 
 islâm'a uygun olan isrâîliyyattan maksat, sahîh sened ve me­tinlerle mu'teber hadîs kitaplarımızda yer almış olan haberlerdir. Yani, Hz. Peygamberin veya sahabenin veyahut da onlardan sonra gelen nesillerin eski milletlerin-yahûdî ve hıristiyanlar başta olmak üzere —daha ziyâde dînî kültürlerine ait olarak haber verdikleri ve anlattıkları şeylerdir. Yani daha açık bir ifâde ile bunlar hadîs­tir. Normal olarak Kur'ân-ı Kerîm'de çeşitli hallerinden bahsedi­len eski mület ve kavimlere dâir gerek Hz. Peygamberin ve gerek­se O'ndan duyarak sahabenin nakletmiş oldukları tefsîr ve açıkla­malar bu kısmın içine girer. Bu çeşit haberler hadîs mecmu'aların-da bir hayli yer tutar[48]. Bunlara bir iki Örnek verelim:
@@ -377,7 +377,7 @@ Ebû Sa'îyd dedi ki: Bu sırada yahûdîlerden biri geldi ve;
 
  
 
-2 — ÎSLÂM'A ZIT OLAN ÎSRÂÎLÎYYAT:
+#1 2 — ÎSLÂM'A ZIT OLAN ÎSRÂÎLÎYYAT:
  
 
 Bu kısma giren isrâîliyyat, —hangi konuya ait olursa olsun— islâmın esasları (inanç ve ibâdetleri ile) tenakuz halindedir. Bun= lan aklen ve naklen tasvibe imkân yoktur. Malesef bu tür isrâîliyyat da tefsirlerimize girme fırsatı bulmuştur. Bu haberler, bir şahıs ve­ya kaynaktan alınırken üzerinde ekseriya düşünülmemiş, tenkidci bir zihniyyetle gözden geçirilmemiştir. Buna da bir iki misalle işa­ret edelim:
@@ -412,7 +412,7 @@ Masallara konu olacak çapta tarif ve tasvir edilen 'Avc İbn 'Unuk isimli dev (
 
  
 
-3 — TASDİK VEYA TEKZÎB EDİLEMEYEN İSRAÎLIYYAT (Meskutuncanh)
+#2 3 — TASDİK VEYA TEKZÎB EDİLEMEYEN İSRAÎLIYYAT (Meskutuncanh)
  
 
 Bu tür isrâîliyyat —belki de tasdik veya tekzîb edilemeyişinden dolayı— îslâmî olan eserlerde ve özellikle tefsirlerde geniş yer tut­muştur. Hemen şunu belirtelim ki, tasdik veya tekzîb edilemeyen bu tür isrâîliyyata da asla müslümanların ihtiyacı yoktur. Hemen baş­tan sona, lüzumsuz söz kalabalığından, hayal mahsûlü efsâneler­den ibarettir. Üstelik kitaplarımızda bu haberlerin isrâîliyyat oldu­ğu, yani yahûdî veya hıristiyan çevrelerden veya onların mukaddes kitaplarından aktarıldığı da çoğu defa belirtilmemiştir. Bunun çok kötü bir netîcesi olarak, Îslâmî olan pek çok şey ve meselâ, bu ara­da İslâm'ın ikinci kaynağı durumunda olan —isterse muttefekun 'aleyh olsun— hadîsler bir tarafa atılmış ve kitapları doldurmuş olan bu hurafeler İslâm nâmına asırlardan beri yazılmış, okunmuş, okutulmuş ve kürsîlerden bir hakatmiş gibi müslüman cami'aya anlatılmış; cemaatler bunlarla ağlatılmış ve coşturulmuştur.
@@ -439,14 +439,14 @@ Yukarıdan beri misallerle îzah etmeğe çalıştığımız isrâüiyyatı kıs
 
  
 
-C- İSRAÎLİYYAT BİVÂYET ETMENİN HÜKMÜ
+#1 C- İSRAÎLİYYAT BİVÂYET ETMENİN HÜKMÜ
  
 
 Îsrâîliyyatı nakletmenin hükmü ile ilgili olarak bize ulaşan Hz. Peygamber (s.a.v.)'in ve O'nun muasırları olan sahabenin sözleri muhteliftir. Bazı sözleri isrâîliyattın naklini tecvîz eder gibi görü­nürken, diğer bazıları da şiddetle yasak etmektedir. Biz Önce men eden rivayetleri, sonra da tecvîz eder gibi görünenleri ele alıp in­celeyeceğiz. Bazı özel durumlara da temas ettikten sonra, leh ve aleyhtekilerle ilgili bir neticeye varmaya çalışacağız[66].
 
  
 
-1- İSRÂÎLÎYYAT'IN NAKLÎNl YASAK EDEN HADÎSLER
+#3 1- İSRÂÎLÎYYAT'IN NAKLÎNl YASAK EDEN HADÎSLER
  
 
 a- Ebû Hüreyrenin nakline göre, Hz. Peygamber zamanın­da Ehl-i Kitaptan olan yahûdîler, Tevrat'ı ibranîce okurlar ve onu müslümanlar anlasınlar diye arapça olarak tefsîr ederlerdi. Durum­dan haberdâr olan Hz. Peygamber: "Ehl-i Kitabı tasdik de, tekzîb de etmeyin; sizler: (—Biz Allah'a ve O'nun tarafından indirilene inandık—)[67] deyiniz" buyurdu[68]:
@@ -487,7 +487,7 @@ Vaziyet bu iken, elbette Hz. Peygamber ve O*nun sâdık arka­daşları Tevrat v
 
  
 
-2 — ÎSRÂÎLÎYYATIN NAKLÎNÎ TECVİZ EDEN HABERLER
+#1 2 — ÎSRÂÎLÎYYATIN NAKLÎNÎ TECVİZ EDEN HABERLER
  
 
 Bazı hadîs mecmu'alarmda yer alan, Abdullah îbn cAmr îbn el-rÂs'a ait rivayetten öğrendiğimize göre Hz. Peygamber şöyle bu­yurmuştur:
@@ -532,7 +532,7 @@ En-Necm süresindeki âyet (53/3)'den ve bu hadislerden[107] an­lıyoruz ki Hz,
 
  
 
-3 — BAZI ÖZEL DURUMLAR
+#1 3 — BAZI ÖZEL DURUMLAR
  
 
 Hz. Peygamberin arkadaşlarından bazısına has olan durumlar da, isrâîliyyatm nakli için delîl olarak kullanılmak istenmiştir[109]. Şim­di bu haberleri görelim:
@@ -624,9 +624,9 @@ Kitaplara aktarılmış olan bu isrâîliyyatın, "isrâîliyyat" olduğu­nun b
 İslâm dînini gerçek manâda bilen insanların diğer mukades ki­tapları tetkikine manî, olunmaman. Bunun sayısız faydaları olabilir. Hiç değilse insan, onların. Vahyedüdiği tarzda asli hüriyetini koru-vanıadığını anlar. Kur'ân ve Sünnet'e kargı alâkası artar ve îmanı kuvvet kazanır. Ama," Kur'ân ve hadisçe te'yîd edümediği takdirde herhangi bir hukukî mes'ele ve hüküm için onlara asla başvurula­maz. Cünüp olanların onlara dokunmaması bir edeb anlayışıdır. Bu­na riâyet etmekte ben şahsen fayda mülâhaza ederim[134]. [135]
 
  
-Ç — TARİHTE ARAB ve EHLİ KİTAB MÜNÂSEBETLERİ
+#2 Ç — TARİHTE ARAB ve EHLİ KİTAB MÜNÂSEBETLERİ
  
-1 — ARAB-YAHUDİ MÜNÂSEBETLERİ:
+#1 1 — ARAB-YAHUDİ MÜNÂSEBETLERİ:
  
 
 a — İslâm'dan önce Arab-Yahûdî Münâsebetleri,
@@ -689,7 +689,7 @@ Hz. Peygambere yahûdîlerden bir cemaat gelip, "Ya muhammed, mahlûkatı yarata
 
  
 
-2 — TARİHTE ARAB-HRİSTtYAN MÜNÂSEBETIERİ:
+#2 2 — TARİHTE ARAB-HRİSTtYAN MÜNÂSEBETIERİ:
  
 
 Bilindiği gibi İslâm'ın beşiği olan Mekke'nin sakinleri putpe­rest idi. Orada çok az sayıda hrıstiyan vardı. Tahsilini papazların yanında, muhtemelen Suriye'de yapmış bulunan ve hatta incil'in el yazmalarına sahib olduğu samlan Varaka Ibn Nevfel hâriç hris-tiyanların hemen hepsi köle idi.
@@ -713,9 +713,9 @@ K. Kerîm’de Hz. ‘Îsâ (a,s), anası Hz. Merem ve İncîl ile hristiyanlard
 Hrıstiyanlar vasıtasıyla tefsire girmiş haberler ve isrâîliyat-tan yeri geldikçe bazı nakiller yapılacak ve lüzumlu - izahat verile­cektir. Konuyu burada keserek, bahsi değiştirelim[154].
 
  
-D — ÎSRAÎUYYATIN İSLAM KÜLTÜRÜYLE KAKIŞMASI VE TEFSİRLERE GEÇÎŞt
+#2 D — ÎSRAÎUYYATIN İSLAM KÜLTÜRÜYLE KAKIŞMASI VE TEFSİRLERE GEÇÎŞt
  
-1 — UMUMÎ OLARAK:
+#1 1 — UMUMÎ OLARAK:
  
 
 Yukarda bahis konusu ettiğimiz çok yönlü münasebetler ne­ticesinde, îsrâîliyyat dediğimiz haberler yahûdî ve hristiyanlar kanalıyla müslümanlara geçmiştir. Araplar ekseriyet itibariyle ümmî bir milletdi. Bunun Kur'ân ve hadîste müteaddid ifadelerini bulmak mümkindir:
@@ -749,7 +749,7 @@ Ayrıca îsrâîliyyatm İslâmî muhitlerde yayılıp gelişmesinde kassas*Iann
 îşte bu yolla da pek çok şey tefsirlere girme fırsatı bulmuş­tur[166]. [167]
 
  
-2 •— ÎSRÂÎLİYYATIN SİRAYETİNİ KOLAYLAŞTIRAN MÜHÎM BAZI FAKTÖRLER
+#1 2 •— ÎSRÂÎLİYYATIN SİRAYETİNİ KOLAYLAŞTIRAN MÜHÎM BAZI FAKTÖRLER
  
 
 a — Kur'ân'ın Ehl-i Kitâb'a Karşı Tutumu:
@@ -828,13 +828,13 @@ Burada, yahûdîler başta olmak üzere hrıstiyanların ve diğer din mensuplar
 
  
 
-E — İSRÂÎLİYYATI RÎVÂYET EDENLERDEN BAZILARI
+#1 E — İSRÂÎLİYYATI RÎVÂYET EDENLERDEN BAZILARI
  
 
 Tedvin devrinden önceki zamanlarda Isrâîlî rivayetler bazı isimler etrafında dönmüş durmuştur. Bunlar sahabeden, tabi'îlerden ve onlardan sonra gelen nesillerden olmak üzere bir kaç kısma ay­rılabilir.
 
  
-1 — SAHABEDEN OLANLAR:
+#1 1 — SAHABEDEN OLANLAR:
  
 
 Tarîhen sâbittirki sahabe, ilim öğrenmeye ve Raaûlüllah'tan duyduklarını zabta büyük önem vermişlerdir. Kur'ân'm tefsirine taalluk eden hususlarda şayet Rasûlüllah'tan bir açıklama mevcut değilse sahabeden bazısı mühtedî yahûdî ve hnstiyanlara başvur­muştur. Daha önce de temas ettiğimiz gibi bunlar daha ziyâde cüz'î mes'elelere ve Kur'ân'm îcaz ve icmalen temas ettiği konulara aitti. Böylece Tevrat ve İncil'den veya onların şerhlerinden aktarılan şey­ler yavaş yavaş müslümanlar arasında yayıldı.
@@ -847,7 +847,7 @@ Ehl-i Kitap mühtedîlerinden her duyulanın benimsenmediği hakkında elde mevc
 
  
 
-a — Abdullah İbn Abbas (r.a.):
+#2 a — Abdullah İbn Abbas (r.a.):
 
  
 
@@ -859,13 +859,13 @@ Kendisinden 1660 hadîs rivayet edilen İbnü Abbas'a Hz. Pey­gamberin bazı du
 
 îbnü Abbas'a nisbet edilen ve bol miktarda yazmaları yanında epeyce hacimli muhtelif basmaları da olan "Tenvîru'l-Mikbas" isim­li eserin ona ait olduğu kabul edilmemiştir[207]. Konu herhalde çok ciddî bir tetkiki gerektirmektedir.
 
-. îbnü Abbas mühtedî yahûdî ve hristiyanlara bazı konularda sualler sormuş ve onlara müracaat etmiştir[208]. Yukarıda bahis ko­nusu ettiğimiz: "Ehl-i Kitaba nasıl sorabiliyor sunuz?." sözü de ona aittir. Bu, herhalde Ehl-i Kitaptan aldığı cevâpları lâyıkıyla değer-lendiremiyenler hakkındadır veya müslüman olmamış Ehl-i Kitaba sorma ile ilgilidir[209].
+îbnü Abbas mühtedî yahûdî ve hristiyanlara bazı konularda sualler sormuş ve onlara müracaat etmiştir[208]. Yukarıda bahis ko­nusu ettiğimiz: "Ehl-i Kitaba nasıl sorabiliyor sunuz?." sözü de ona aittir. Bu, herhalde Ehl-i Kitaptan aldığı cevâpları lâyıkıyla değerlendiremiyenler hakkındadır veya müslüman olmamış Ehl-i Kitaba sorma ile ilgilidir[209].
 
 îbnü Abbas Hicrî 68 tarihinde Taif'te vefat etmiştir[210].
 
  
 
-b — Ebû Höreyre (r.a.):
+#2 b — Ebû Hureyre (r.a.):
 
  
 
@@ -891,7 +891,7 @@ Sonra Ebu Hüreyreyi itham edenler zandan hareket ediyorlar ve konuyu mutlaka me
 
  
 
-c — Abdullah îbn 'Arar Îbnü'1-As (r.a):
+#2 c — Abdullah îbn Amr Îbnü'1-As (r.a):
 
  
 
@@ -903,7 +903,7 @@ Abdullah İnb 'Amr geniş kültüre sahip bir sahâbî idi. Bildi­ği lisanlar 
 
  
 
-ç — Abdullah îbn Selâm (r.a):
+#2 ç — Abdullah îbn Selâm (r.a):
 
  
 
@@ -913,7 +913,9 @@ Aslen Benû Kaynüka'U bir mûsevîdir. Asıl adı "el-Husyn"dıi[239]. Hz. Peyg
 
 (2)  — Cennet ehlinin yiyeceği ilk ta'am nedir?
 
-(3) — Çocuk niçin  annesine  veya babasına  benzer?   Abdul­lah'ın, ancak nebî olan kişinin cevâp vereceğine inandığı bu sual­lere Hz. Peygamber (s.a.v.) sırasıyla su karşılıkları vermiştir:
+(3) — Çocuk niçin annesine veya babasına benzer?
+
+Abdul­lah'ın, ancak nebî olan kişinin cevâp vereceğine inandığı bu sual­lere Hz. Peygamber (s.a.v.) sırasıyla su karşılıkları vermiştir:
 
 (1)  — Kıyametin ilk  alâmeti bir  ateştir ki,  insanları doğu­dan batıya doğru götürür.
 
@@ -931,7 +933,7 @@ Abdullah îbn Selâm bütün müelliflere "sıka" ve itimada şa­yan bir isimdi
 
  
 
-d — Temim ed-Dârî (r.a):
+#2 d — Temim ed-Dârî (r.a):
 
  
 
@@ -945,7 +947,7 @@ Güzel kıssa anlatan ve zekî bir adam olan Temîm'den, müs­lüman cami'aya b
 
  
 
-2 — TABİÎLERDEN OLANLAR        
+#1 2 — TABİÎLERDEN OLANLAR
 
  
 
@@ -1026,7 +1028,7 @@ Sahabe asrında başladığını ifâde ettiğimiz İsrâîlî rivayetler, tâ-b
 Yalnız, tefsirdeki isrâîliyyatm bütün vebalini yukarıda hayat hikâyeleri yazılan ve isimleri sayılan belli şahıslara yüklemek büyük haksızlık olur. Bu arada îslâm'a çeşitli vesilelerle düşman olanları, müslüman göründüğü halde İslâm'a diş bileyen unsurları, siyâsî olayları ve bilhassa itikadı mezhebleri ve bunları teşvik eden, bun­lara fikren destek olan hasım grupları da hesaba katmak zorunda­yız. Bütün bunlardan sonra; Ehl-i Kitab mühtedîsi olsun veya ol­masın, ilmiyle ün yapmış islâm büyüklerinin isimlerinin istismar edildiğini ve söylemedikleri pek çok şeyin onlara nisbet edildiğini hatırdan çıkarmamalıyız[316].
 
  
-F — KUR'ÂNDAKÎ KISSALARDAN MAKSAD NEDİR?
+#1 F — KUR'ÂNDAKÎ KISSALARDAN MAKSAD NEDİR?
  
 
 Kur'ân-ı Kerîm, insanların gördükleri ve görmedikleri, bildikleri ve bilmedikleri bir çok şeylerden bahseder. Geşmiş peygamberler ve onların ümmetlerinin çeşitli durumlarını dile getirir. Kur'ân baştan sona tedkîk edildiği zaman insan, "Ne yaş, ne de kuru hiç bir şey yoktur ki, herhalde hepsi (Allah katında) apaçık bir Kitapta bulun­masın[317]" âyetinin manâsını daha iyi kavrar.
