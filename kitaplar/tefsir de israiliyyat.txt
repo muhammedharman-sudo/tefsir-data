@@ -957,7 +957,7 @@ Bu devrin, isrâîîiyyatı nakil hususunda birkaç sıması bilhassa ün almı�
 
  
 
-a — Ka'bü'I-Ahbar:
+#2 a — Ka'bü'I-Ahbar:
 
  
 
@@ -1007,7 +1007,7 @@ Bu çalışmanın bir, .iki ve üçüncü bölümlerinde Ka'b'dan nak­ledilen i
 
  
 
-b---Velıb İbn Münebbih:
+#2 b---Velıb İbn Münebbih:
 
  
 
@@ -2275,7 +2275,7 @@ L —   ENDÜLÜS ÖTESİNDEKİ ÎNSANLAR.. 16
 BÎRİNCÎ BÖLÜM
 YARATILIŞA AİT HABERLERDEKİ İRSÂÎLİYYAT
  
-A — ALLAH ÖNCE NEYÎ YARATTI?
+#1 A — ALLAH ÖNCE NEYÎ YARATTI?
  
 
 ".-. Allah hiç bir evlâd edinmemiştir. Mülkünde O'nun bir or­tağı da yoktur. 0, her şeyi yaratıp ona bir nizam vermiş, onun mu­kadderatını tâyin etmiştir" mealinde olan âyet[1] münâsebetiyle ba­zı tefsirlerde şu açıklamaya yer verilmiştir:
