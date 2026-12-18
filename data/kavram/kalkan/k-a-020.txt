@@ -68,7 +68,7 @@ Dediler ki: ‘Sen bize tek Allah’a kulluk etmeniz ve atalarınızın tapmakta
 Onu ve onunla beraber olanları rahmetimizle kurtardık ve âyetlerimizi yalanlayıp da iman etmeyenlerin kökünü kestik.”
  (7/A’râf, 65-72)
 
-Hûd (a.s.); Hayatı ve Tevhid Mücâdelesi
+#1 Hûd (a.s.); Hayatı ve Tevhid Mücâdelesi
 
 Hûd (a.s.), Kur'ân-ı Kerim'de kıssası geçen peygamberlerden biridir. Âd kavmine gönderilen Allah'ın rasûlüdür. A'râf, Hûd, Şuarâ ve Ahkaf sûrelerinde kendisinden bahsedilmektedir. Âd kavmine gönderilmiştir ki, Kur'ân dışında diğer mukaddes kitaplarda bu kavimden söz edilmemektedir. Âd kavmi Hz. Nûh tûfanından sonra putperestliğe dönen ilk kavimdir (İbn Kesîr, Kasasu'l-Enbiyâ, Beyrut 1982, I, 149).
 
@@ -80,7 +80,9 @@ Allahu Teâla, Âd kavmine, peygamber olarak Hûd (a.s.)'ı gönderdi. O da kavm
 
 Hz. Peygamberimiz (s.a.s.) Vedâ haccında, Usfan vâdisine vardığı zaman, Hz. Ebû Bekr'e: "Ey Ebâ Bekr! Bu hangi vâdidir?" diye sormuştu. Hz. Ebû Bekir "Usfan vâdisidir" diye cevaplayınca, Hz. Peygamber (s.a.s.) Hûd (a.s.)'un, beline aba tutunmuş, belinden yukarısını alacalı bir kumaş ile bürümüş, genç ve kızıl, yuları hurma liflerinden örülmüş dişi bir deve üzerinde, hac için buradan telbiye ederek geçmiş olduğunu haber vermiştir (Ahmed bin Hanbel, I, 232).
 
-Âd kavmi helâk olunca Hz. Hûd kendisine inananlar ile beraber Mekke'ye gelmiş ve vefat edinceye kadar orada kalmıştır. Âd kavminin, Hz. Hûd'a karşı çıkarken ileri sürdükleri itirazlar, diğer Peygamberlere karşı muârızlarının ileri sürdükleri itirazların aynıdır. Hatta günümüz münkirlerinin de itirazları aynı türdendir. Ona itirazda baş çekenler de, diğer peygamberlere itiraz edenler gibi kavmin ileri gelenleridir. İtirazın temelinde ise, dönmekte olan çıkar çarklarının devam etmesi vardır. Hz. Hûd'a yaptıkları itirazlarını şu maddelerde özetlemek mümkündür:
+Âd kavmi helâk olunca Hz. Hûd kendisine inananlar ile beraber Mekke'ye gelmiş ve vefat edinceye kadar orada kalmıştır. Âd kavminin, Hz. Hûd'a karşı çıkarken ileri sürdükleri itirazlar, diğer Peygamberlere karşı muârızlarının ileri sürdükleri itirazların aynıdır. Hatta günümüz münkirlerinin de itirazları aynı türdendir. Ona itirazda baş çekenler de, diğer peygamberlere itiraz edenler gibi kavmin ileri gelenleridir. İtirazın temelinde ise, dönmekte olan çıkar çarklarının devam etmesi vardır.
+
+Hz. Hûd'a yaptıkları itirazlarını şu maddelerde özetlemek mümkündür:
 
 a- Hz. Hûd'u beyinsizlik ve sapıklıkla itham etmek: "Kavminden ileri gelenler dediler ki: ‘Biz seni açık bir sapıklık içinde görüyoruz." (7/A'râf, 60) "Kavminden ileri gelen inkârcılar dediler ki; ‘biz seni bir beyinsizlik içinde görüyoruz ve biz seni yalancılardan sanıyoruz.'' (7/A'râf, 66)
 
@@ -137,7 +139,7 @@ Hûd (a.s.)'un tebliği karşısında iyiden iyiye hırçınlaşan Âd kavmi, he
 
 Bu azâb sırasında Hz. Hûd (a.s.) ve beraberinde bulunan mü’minlerin durumu ne olmuştu? Bunu da Kur'an-ı Kerim'den öğreniyoruz: "Hûd'u ve beraberindeki iman edenleri rahmetimizle kurtardık." (7/A’râf, 22). Âd kavminin durumu, bütün insanlara büyük bir ibrettir. Politik ve ekonomik güçlerine güvenerek şirki ve zulmü yaymak için gayret sarfeden, bütün müstekbirlerin zaferleri geçicidir. Elbette azâbın en şiddetlisine muhâtap olacaklardır. Kısacık dünya hayatı için zorbalara boyun eğen ve şirkin hâkimiyetine râzı olanlar Âd kavmini asla unutmamalıdırlar. (3) 
 
-Ahkaf
+#1 Ahkaf
 
 Ahkaf, “hıkf” kelimesinin çoğulu olup kum yığınları demektir (Râgıb el-Isfehânî, s. 181). Arabistan yarımadası genelde kum yığınlarından oluştuğundan, “Ahkaf” kavramı, genel olarak tüm bölgeyi içine alabilir. Zaten Kur’an’da bölgenin sınırları belirtilmemiştir. Ancak, tarihçiler ve müfessirler bölgenin yerini belirlemeye çalışmışlardır.
 
@@ -147,7 +149,7 @@ Hûd Peygamber’in kabrinin burada olduğu rivâyet edilmiştir. Bugün Mukall�
 
 Kur’an’da bir sûrenin (46. sûre) adı olan “Ahkaf” kelimesi, söz konusu sûrede bir kere, şu şekilde geçmektedir: “Âd'ın kardeşini hatırla; onun önünden ve ardından nice uyarıcılar gelip geçmişti; hani o, Ahkaf'taki kavmini: ‘Allah'tan başkasına kulluk etmeyin, gerçekten ben, sizin için büyük bir günün azâbından korkarım’ diye uyarmıştı.” (46/Ahkaf, 21) (4)
 
-İrem
+#1 İrem
 
 İrem,
  Kur'an'da sözü edilen bir kabilenin veya yerleşim merkezinin ismidir. Kelimenin aslının İbrânîce "Âram" olduğu ve "yüksek memleket" anlamına geldiği belirtilmektedir (Mustafavî, et-Tahkik, "el-İrem" md., Jeffery, s. 53) Tevrat'a göre bu kelime, hem Âram veya Suriye diye adlandırılan bölgenin, hem de bu bölgede yaşayan ve Ârâmîler'in atası olan kişinin adıdır. Aram, Akkad Kralı Naramsin'in bir yazıtında Yukarı Fırat yöresinde bir bölgeye verilmiş yer adı, milâttan önce 2000 yıllarına ait tabletlerde ise Aşağı Dicle havzasında bir şehir ismi olarak geçmektedir. Kelime, sonraları Mari, Alalah ve Ugarit belgelerinde şahıs adı, Mısır belgelerinde ise yer adı olarak ortaya çıkmaktadır.
@@ -174,7 +176,7 @@ Bunun bir belde adı olduğunu söyleyenler, bu beldenin; Dımaşk, İskenderiye
 
 "İrem"in bir kabile veya kavim olduğunu söyleyenler de çoktur. (bk. Aynı kaynaklar, aynı sahifeler). Mu'cem sahibi Yakut el-Hamevî, "İrem"in, Eyle ile Benî İsrâil çölü arasındaki Cüz'am diyarında Hısmey Dağlarından yüksek bir dağın adı olduğunu; bâdiye halkının, burada bağlar ve çam ağaçları bulunduğuna inandıklarını zikreder (Yakut el-Hamevî, Mu'cem, I, 212). (6)
 
-Âd Kavmi ve Kumların Atlantis’i Ubar Kenti
+#1 Âd Kavmi ve Kumların Atlantis’i Ubar Kenti
 
 "Âd (halkın)a gelince; onlar da, uğultu yüklü, azgın bir kasırga ile helâk edildiler. (Allah) Onu, yedi gece ve sekiz gün, aralık vermeksizin üzerlerine musallat etti. Öyle ki, o kavmin, orada sanki içi kof hurma kütükleriymiş gibi çarpılıp yere yıkıldığını görürsün. Şimdi onlardan hiç arta kalan (bir şey) görüyor musun? " 
  (69/Haakka, 6-8)
@@ -281,7 +283,7 @@ Sonuç olarak şöyle söylenebilir ki, tarihsel ve arkeolojik bulgular, Kur’a
 İşte insana düşen, bu değişmez gerçeği her zaman görmek, en büyük ve en üstün olanın her zaman için Allah olduğunu ve sadece O'na kulluk etmekle kurtuluşa erişilebileceğini bilmektir.
  (7) 
 
-Kur’ân-ı Kerim’de Hûd (a.s.) ve Âd Kavmi
+#1 Kur’ân-ı Kerim’de Hûd (a.s.) ve Âd Kavmi
 
 Kur’ân-ı Kerim’de Hûd’un (a.s.) ismi, toplam 7 yerde geçer (7/A’râf, 65; 11/Hûd, 50, 53, 58, 60, 89; 26/Şuarâ, 124).
 
@@ -455,7 +457,7 @@ Oralarda kötülüğü çoğalttılar.
 Bu yüzden Rabbin onların üstüne azap kamçısı yağdırdı.”
  (89/Fecr, 6-13)
 
-Hûd Sûresi
+#1 Hûd Sûresi
 
 Kur'ân-ı Kerîm'in onbirinci sûresidir. Yüzyirmi üç âyet, bin yediyüz onbeş kelime, yedibin altıyüz beş harftir. Mekkîdir. Âyet sonlarına âhenk veren fâsıla harfleri: Be, Dal, Zel, Ra, Ze, Sad, Tı, Zı, Kaf, Lam, Mim-Nun'dur. Sûre, adını elli ila altmışıncı âyetler arasında kıssası zikredilen Hz. Hûd'dan almıştır. Mirâc'tan sonra inen sûre, Kur'ân sûreleri içinde Miûn bölümünde yer alan yüz âyeti geçkin sûrelerdendir. Ana konusu, davet, korkutma, uyarma, Allah'ın kitabı ve Nuh, Hûd, Salih, Lût, Şuayb, Musa peygamberlerin kıssalarıdır. Sûrenin nüzulünden önce Rasûlullah'ı (s.a.s.) koruyan amcası Ebu Talib ile Hz. Hatice vefat etmiş, müşriklerin baskıları artmış ve bu şartlarda Hz. Peygamber en sıkıntılı zamanlarını yaşamıştır. İslâm tarihçilerinin "Hüzün yılı" ve "Fetret dönemi" dedikleri bu dönemde inen Hûd sûresi hakkında Rasûlullah: "Beni Hûd, Vâkıâ, Mürselât, Nebe, Tekvîr sûreleri kocalttı" buyurmuştur (Tirmizî, Tefsîr 57).
 
@@ -489,7 +491,7 @@ Kâfirlerin, azgın ulusların hemen her peygamberi yalanladıklarını ve azab�
 
 İşte hep bu yüzden onlar azâbı hak ettiler. Allah onlara zulmetmedi, kendileri nefislerine zulmettiler. Bu, Allah'ın her zaman geçerli olan bir kanunudur. Ve Allah zalimleri yeryüzünde mirasçı kılmaz, amellerini boşa çıkarır. (8) 
 
-İbret Alınması İçin Anlatılan Kıssaları Masallaştırma
+#1 İbret Alınması İçin Anlatılan Kıssaları Masallaştırma
 
 Kur’ân-ı Kerim’in tevhid mücâdelesinin seyri ve peygamberlerin örnek dâvet ve tebliği, İlâhî mesaja karşı çıkanların fecî âkıbetleri konusu, nice tefsir kitapları, peygamber kıssaları ve vaazlardaki uydurma rivâyetlere kurban edilmiştir. Kur’an’ın üslûbu, bu tür kıssalarda gereksiz ayrıntılardan kaçınmak, zaman ve coğrafî sınırlamalara yer vermeyip mesajın evrenselliğini göstermek şeklinde beliren “her dönemdeki insanların ibret ve ders alması”nı sağlamaktır. Kur’an’ın gösterdiği bu tavrı Sünnet de aynen korumuş, Rasûlullah’ın yetiştirdiği ashâb da gereksiz ayrıntılara, kendilerine fayda vermeyecek meraklara saplanmamıştır. Ama ne var ki, sahâbeden sonra bu tavır, değişime uğramış; mesaj ve ibret unsuru kıssalara İsrâiliyât denilen çoğu uydurma olan asılsız rivâyetler, efsâneler ve masalımsı unsurlar karıştırılmıştır. Böylece tevhidî muhtevâ gölgelenmiş, Kur’an kıssalarındaki ibret ve mesaj unsuru yok edilmiştir.
 
@@ -531,7 +533,7 @@ Müslümanlar, Kur’an’la bağlarını kaybettiklerinden, peygamber kıssalar
 
 Bütün bunlar değerlendirilmeli, tevhid mesajının, nübüvvet hikmet ve ibretinin, eski müşrik kavimlerin başından geçenlerin ders, öğüt ve uyarısının efsâne ve masal ögelerince gölgelenmesine müsâade edilmemeli, tefsirlerimize kadar hem de bolca giren rivâyetler, kutsal bir metin gibi görülmemeli, Kur’an ve sahih sünnetle sağlaması yapılmadan doğru kabul edilmemelidir.
 
-Maddî Üstünlük ve Lüks Yaşam Üzerine 
+#1 Maddî Üstünlük ve Lüks Yaşam Üzerine
 
 Kur'ân-ı Kerim'de Mekkî sûrelerde anlatılan Âd kavmi; Hz. Nuh'un milletinden sonra gelmiş bir kavimdir (7/A’râf, 69).
 
@@ -575,7 +577,7 @@ Hûd kıssası anlatılırken, Âd kavminin helâk edilişi, dikkat çekecek bi�
 
 Böylece âlemlerin rabbi olan Allah'a karşı gelmekte direnen bir kavmin nasıl bir fecî sona ulaştığı; kıssayı okuyup dinleyenlere ibret olması açısından çok dehşetli olarak tasvir edilir: "Bak! Nasıl oldu azâbım ve tehditlerim?” (54/Zâriyât, 21). Âd kavmine verilen bu cezâ, bu dünya hayatındakidir. Âhiretteki ise, orada verilecektir. Bu hususta Allah şöyle diyor: "Âhiret azâbı ise daha alçaltıcıdır..." (41/Fussılet, 16) (10) 
 
-Hûd (a.s.) ve Dâvetinden Almamız Gereken Ders ve Mesajlar 
+#1 Hûd (a.s.) ve Dâvetinden Almamız Gereken Ders ve Mesajlar
 
 1. "Kardeşiniz olan":
  "Âd kavmine de kardeşleri Hûd’u gönderdik.” (7/Arâf, 65).
@@ -709,7 +711,7 @@ olmaktadır.
 
 Helâk sahnesinin çok dehşetli olarak tasvir edilmesi inkârcıları düşündürmek için en ibretli mesaj değil midir? (12)
 
-Âd Kavmi ve Onların İzindeki Günümüzün Âdîleri
+#1 Âd Kavmi ve Onların İzindeki Günümüzün Âdîleri
 
 Âd kavmi, Arabistan kabilelerinin en eskilerinden birisi idi. Peygamberimiz’in gönderilişi ve öncesindeki câhiliyye dönemlerinde bu kavmin kıssası bilinmekte ve anlatılmakta idi. Onların güç, kuvvet ve zenginlikleri, İrem bağlarının güzel meyveleri ve ihtişamı hakkındaki hikâyeler çok meşhur olmuş ve sonunda bu kavmin helâk edilişleri de ibret alınacak bir örnek olarak anlatılıyordu. Onların bu şöhretleri Âd kelimesinden yeni kelimeler türetilmesine yol açtı. Meselâ, her eski şeye “âdî”, arkeolojik kalıntılara da “âdiyât” diye isim verilir oldu. Hiçbir izleyeni ve sahibi kalmamış ve bu yüzden çoraklaşmış arâziye de “âdî el-arz” denilmektedir (13)
 
@@ -734,7 +736,7 @@ Son söz olarak demek istiyoruz ki, şirk ve zorbalara uymak Âd kavmine âit ö
 
 Hakk’a hakkıyla kulluk yapıp dünyada huzur ve âhirette cenneti hak edenlere selâm olsun!
 
-Tefsirlerden İktibaslar
+#1 Tefsirlerden İktibaslar
 
 Mevdûdî diyor ki: "Âd", en eski Arabistan kabilelerinden birisi idi. Bu kavmin kıssaları çok iyi bilinmekte ve ülkenin her yerinde anlatılmaktaydı. Onların güç, kuvvet ve zenginlikleri hakkındaki hikâyeler çok meşhur hale gelmiş ve sonuçta kökünden helâk edilişleri de ibret alınacak bir örnek olarak anlatılmıştır. Onların bu kötü şöhretleri, isimlerine benzeyen, yeni kelimeler üretilmesine yardımcı oldu. Meselâ, her eski şeye "âdî" ve arkeolojik kalıntılara da "âdiyât" diye isim verilir oldu. Hiçbir izleyeni ve sahibi kalmamış ve bu yüzden çoraklaşmış araziye de "âdî el-arz" denilmektedir.
 
@@ -980,7 +982,7 @@ C. Duman, a.g.m.
 
 Nuri Tok, Kur’an’da Sünnetullah ve Helâk Edilen Kavimler, s. 97-98 
 
-Hûd (a.s.) ve Âd Kavmi Hakkında Âyet-i Kerimeler
+#1 Hûd (a.s.) ve Âd Kavmi Hakkında Âyet-i Kerimeler
 
 A- Hûd’un (a.s.) 
 İsminin Geçtiği Âyet-i Kerimeler (Toplam 7 Yerde): 7/A’râf, 65; 11/Hûd, 50, 53, 58, 60, 89; 26/Şuarâ, 124. 
@@ -991,7 +993,7 @@ C- Ahkaf Kelimesinin Geçtiği Âyet-i Kerime: 46/Ahkaf, 21.
 
 D- İrem Kelimesinin Geçtiği Âyet-i Kerime: 89/Fecr, 7. 
 
-D- Hûd (a.s.) ve Kavmini Konu Edinen Âyet-i Kerimeler
+#2 D- Hûd (a.s.) ve Kavmini Konu Edinen Âyet-i Kerimeler
 
 a- Hûd (a.s.)’un Kavmiyle Tevhid Mücâdelesini Anlatan Âyetler: 7/A’râf, 65-72; 11/Hûd, 50-60; 23/Mü’minûn, 31-41; 26/Şuarâ, 123-140; 46/Ahkaf, 21-23; 54/Kamer, 18-21.
 
