@@ -73,6 +73,7 @@
       try { d = await getir('index.json', true); await dbSet('index', d); }
       catch (e) { d = await dbGet('index'); if (!d) throw e; }
       try { await yeniDosyalariEkle(d); } catch (e) {}
+      try { await duzeltmeListeYukle(); } catch (e) {}
       d.maddeler.forEach((m) => { m._f = fold(m.b); });
       INDEX = d; return d;
     })();
@@ -86,8 +87,26 @@
     if (!p) { p = await getir(yol, true); await dbSet('p:' + yol, p); }
     bellek[yol] = p; return p;
   }
+  // Ansiklopedi gibi paketli maddeler paket içinde değiştirilmez; düzeltilmiş sürümü data/kavram/duzeltme/<id>.txt olarak durur.
+  let DUZ = new Set();
+  async function duzeltmeListeYukle() {
+    try { const x = await dbGet('duzListe'); if (Array.isArray(x)) DUZ = new Set(x); } catch (e) {}
+    let repo = ''; try { repo = localStorage.getItem('github_repo') || ''; } catch (e) {}
+    if (!repo) repo = 'muhammedharman-sudo/tefsir-data';
+    let tok = ''; try { tok = localStorage.getItem('github_pat') || ''; } catch (e) {}
+    try {
+      const r = await fetch('https://api.github.com/repos/' + repo + '/contents/data/kavram/duzeltme', { headers: tok ? { Authorization: 'token ' + tok } : {}, cache: 'no-cache' });
+      if (r.status === 404) { return; }
+      if (!r.ok) throw new Error('API ' + r.status);
+      const l = (await r.json()).filter((x) => x.type === 'file' && /\.txt$/i.test(x.name)).map((x) => decodeURIComponent(x.name).replace(/\.txt$/i, ''));
+      l.forEach((i) => DUZ.add(i));
+      await dbSet('duzListe', Array.from(DUZ));
+    } catch (e) {}
+  }
   async function metinYukle(m) {
-    if (m.p) { const pk = await paketYukle(m.p); if (pk[m.i] == null) throw new Error('paket'); return pk[m.i]; }
+    if (m.p) {
+      const yerel = await dbGet('d:' + m.i); if (yerel) return yerel;
+      if (DUZ.has(m.i)) { try { const dt = await getir('duzeltme/' + m.i + '.txt', false); await dbSet('d:' + m.i, dt); return dt; } catch (e) {} } const pk = await paketYukle(m.p); if (pk[m.i] == null) throw new Error('paket'); return pk[m.i]; }
     let t = await dbGet('t:' + m.f);
     if (t) return t;
     t = await getir(m.f, false);
@@ -156,8 +175,15 @@
       p.appendChild(document.createTextNode(metin.slice(son)));
       return p;
     };
-    const B = bloklar(t).filter((l) => l.length).map((l) => ({ l, s: l.join(' ').replace(/\s+/g, ' ').trim() }));
+    const HRE = /^#([1-5]) +(\S.*)$/;   // elle konan başlık: satır başında "#1 ", "#2 " … (okuyucuda görünmez)
+    const B = bloklar(t).filter((l) => l.length).map((l, r) => {
+      let s = l.join(' ').replace(/\s+/g, ' ').trim(); let h = 0;
+      const q = l.length === 1 && HRE.exec(s);
+      if (q) { h = +q[1]; s = q[2]; l = [s]; }
+      return { l, s, r, h };
+    });
     const tb = bosHarf(baslik);
+    if (B.some((x) => x.h)) return hashCiz(kutu, B, tb, paraEl, notlar, kaydir);
     // 1) içindekiler adayı: baştaki kısa bloklar
     let n = 0; while (n < B.length && B[n].s.length < 170) n++;
     const on = B.slice(0, n), govde = B.slice(n);
@@ -181,14 +207,15 @@
     const baslikMi = (x) => x.length < 90 && !/[.!?;,”"’)»]$/.test(x) && !/^[•\-–(\d\[]/.test(x) && /[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû]{3}/.test(x);
     const ekle = (x) => {
       const bul = x.l.length > 1 && x.l.every((q) => /^[•\-–]\s+/.test(q));
-      if (bul) { x.l.forEach((q) => cur.appendChild(el('div', 'kk-madde', q.replace(/^[•\-–]\s+/, '')))); return; }
-      if (/^[•\-–]\s+/.test(x.s)) { cur.appendChild(el('div', 'kk-madde', x.s.replace(/^[•\-–]\s+/, ''))); return; }
-      cur.appendChild(paraEl('kk-p', x.s));
+      const koy = (n) => { n.dataset.r = x.r; cur.appendChild(n); };
+      if (bul) { x.l.forEach((q) => koy(el('div', 'kk-madde', q.replace(/^[•\-–]\s+/, '')))); return; }
+      if (/^[•\-–]\s+/.test(x.s)) { koy(el('div', 'kk-madde', x.s.replace(/^[•\-–]\s+/, ''))); return; }
+      koy(paraEl('kk-p', x.s));
     };
     let tocEl = null;
     if (icindeVar) {
       // eşleşmeyen ön bloklar (alt başlık/giriş) önce gelir; sonra içindekiler
-      on.forEach((x, i) => { if (!eslesmis.has(i) && bosHarf(x.s.replace(sayiSonu, '')) !== tb) { frag.appendChild(el(baslikMi(x.s) ? 'div' : 'p', baslikMi(x.s) ? 'kk-alt-baslik' : 'kk-p', x.s)); } });
+      on.forEach((x, i) => { if (!eslesmis.has(i) && bosHarf(x.s.replace(sayiSonu, '')) !== tb) { const ne = el(baslikMi(x.s) ? 'div' : 'p', baslikMi(x.s) ? 'kk-alt-baslik' : 'kk-p', x.s); ne.dataset.r = x.r; frag.appendChild(ne); } });
       const d = el('details', 'kk-toc'); d.open = true; d.appendChild(el('summary', null, '📑 İçindekiler (' + eslesen.length + ')'));
       const hepsi = el('button', 'kk-toc-b', '⇅ Tüm başlıkları aç / kapat'); hepsi.style.fontWeight = '600';
       hepsi.onclick = () => { const l = Array.from(kutu.querySelectorAll('details.kk-sec')); const ac = l.some((x) => !x.open); l.forEach((x) => { x.open = ac; }); try { localStorage.setItem('kk_sec_kip', ac ? 'ac' : 'kapat'); } catch (e) {} };
@@ -200,12 +227,12 @@
       if (j < 3 && bosHarf(x.s) === tb) return;
       if (bas.has(j)) {
         const det = el('details', 'kk-sec'); det.id = bas.get(j); det.open = secKip() !== 'kapat';
-        const sm = el('summary', 'kk-sec-b'); sm.appendChild(el('span', 'kk-sec-ok', det.open ? '▾ ' : '▸ ')); sm.appendChild(document.createTextNode(x.s));
+        const sm = el('summary', 'kk-sec-b'); sm.dataset.r = x.r; sm.appendChild(el('span', 'kk-sec-ok', det.open ? '▾ ' : '▸ ')); sm.appendChild(document.createTextNode(x.s));
         det.addEventListener('toggle', () => { sm.firstChild.textContent = det.open ? '▾ ' : '▸ '; });
         if (tocEl) { const u = el('button', 'kk-yukari', '↑'); u.title = 'İçindekiler'; u.onclick = (e) => { e.preventDefault(); e.stopPropagation(); tocEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; sm.appendChild(u); }
         det.appendChild(sm); frag.appendChild(det); cur = det; return;
       }
-      if (baslikMi(x.s) && x.l.length <= 2) { cur.appendChild(el('div', 'kk-alt-baslik', x.s)); return; }
+      if (baslikMi(x.s) && x.l.length <= 2) { const ab = el('div', 'kk-alt-baslik', x.s); ab.dataset.r = x.r; cur.appendChild(ab); return; }
       ekle(x);
     });
     const nk = Object.keys(notlar).sort((a, b) => a - b);
@@ -215,6 +242,67 @@
       frag.appendChild(d);
     }
     kutu.appendChild(frag);
+    return { hash: false, baslikRanklari: Array.from(bas.keys()).map((j) => govde[j].r) };
+  }
+
+  // Elle işaretli (#n) başlıklı makale: iç içe açılır bölümler + girintili içindekiler
+  function hashCiz(kutu, B, tb, paraEl, notlar, kaydir) {
+    const ilkH = B.find((x) => x.h);
+    const anahtar = new Set(B.filter((x) => x.h).map((x) => bosHarf(x.s)));
+    const gizle = new Set();   // eski içindekiler: ilk başlıktan önceki, başlık metniyle aynı olan kısa bloklar
+    B.forEach((x) => {
+      if (x.h || x.r >= ilkH.r || x.s.length >= 170) return;
+      const k = bosHarf(x.s.replace(sayiSonu, '').replace(/[.:\s]+$/, ''));
+      if (k && anahtar.has(k)) gizle.add(x.r);
+    });
+    const frag = document.createDocumentFragment();
+    const basliklar = [];
+    B.forEach((x) => { if (x.h) basliklar.push(x); });
+    let tocEl = null;
+    if (basliklar.length >= 2) {
+      const d = el('details', 'kk-toc'); d.open = true; d.appendChild(el('summary', null, '📑 İçindekiler (' + basliklar.length + ')'));
+      const hepsi = el('button', 'kk-toc-b', '⇅ Tüm başlıkları aç / kapat'); hepsi.style.fontWeight = '600';
+      hepsi.onclick = () => { const l = Array.from(kutu.querySelectorAll('details.kk-sec')); const ac = l.some((q) => !q.open); l.forEach((q) => { q.open = ac; }); try { localStorage.setItem('kk_sec_kip', ac ? 'ac' : 'kapat'); } catch (e) {} };
+      d.appendChild(hepsi);
+      basliklar.forEach((h, i) => {
+        const b = el('button', 'kk-toc-b', h.s); b.style.paddingLeft = (4 + (h.h - 1) * 16) + 'px';
+        b.onclick = () => { const q = kutu.querySelector('#kk-h' + i); if (q) { let u = q; while (u && u !== kutu) { if (u.tagName === 'DETAILS') u.open = true; u = u.parentElement; } q.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+        d.appendChild(b);
+      });
+      tocEl = d;
+    }
+    let tocKondu = false;
+    const yigin = []; let cur = frag; let hi = 0;
+    const koy = (x, n) => { n.dataset.r = x.r; cur.appendChild(n); };
+    B.forEach((x) => {
+      if (gizle.has(x.r)) return;
+      if (!x.h && x.r < 3 && bosHarf(x.s) === tb) return;
+      if (tocEl && !tocKondu && (x.h || x.r >= ilkH.r)) { frag.appendChild(tocEl); tocKondu = true; }
+      if (x.h) {
+        while (yigin.length && yigin[yigin.length - 1].lv >= x.h) yigin.pop();
+        const ata = yigin.length ? yigin[yigin.length - 1].det : frag;
+        const det = el('details', 'kk-sec kk-sec-l' + x.h); det.id = 'kk-h' + hi++; det.open = secKip() !== 'kapat';
+        const sm = el('summary', 'kk-sec-b'); sm.dataset.r = x.r;
+        sm.appendChild(el('span', 'kk-sec-ok', det.open ? '▾ ' : '▸ ')); sm.appendChild(document.createTextNode(x.s));
+        if (x.h > 1) sm.style.fontSize = Math.max(14, 17 - (x.h - 1)) + 'px';
+        det.addEventListener('toggle', () => { sm.firstChild.textContent = det.open ? '▾ ' : '▸ '; });
+        if (tocEl) { const u = el('button', 'kk-yukari', '↑'); u.title = 'İçindekiler'; u.onclick = (e) => { e.preventDefault(); e.stopPropagation(); tocEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; sm.appendChild(u); }
+        det.appendChild(sm); ata.appendChild(det); yigin.push({ lv: x.h, det }); cur = det; return;
+      }
+      const bul = x.l.length > 1 && x.l.every((q) => /^[•\-–]\s+/.test(q));
+      if (bul) { x.l.forEach((q) => koy(x, el('div', 'kk-madde', q.replace(/^[•\-–]\s+/, '')))); return; }
+      if (/^[•\-–]\s+/.test(x.s)) { koy(x, el('div', 'kk-madde', x.s.replace(/^[•\-–]\s+/, ''))); return; }
+      koy(x, paraEl('kk-p', x.s));
+    });
+    if (tocEl && !tocKondu) frag.appendChild(tocEl);
+    const nk = Object.keys(notlar).sort((a, b) => a - b);
+    if (nk.length) {
+      const d = el('details', 'kk-dnlist'); d.appendChild(el('summary', null, '📌 Dipnotlar (' + nk.length + ')'));
+      nk.forEach((n) => { const r = el('div', 'kk-dn-satir'); r.appendChild(el('b', null, n + '. ')); r.appendChild(document.createTextNode(notlar[n])); d.appendChild(r); });
+      frag.appendChild(d);
+    }
+    kutu.appendChild(frag);
+    return { hash: true, baslikRanklari: [] };
   }
 
   // ── Okuyucu ──
@@ -229,6 +317,12 @@
       const t = await metinYukle(m);
       kutu.innerHTML = '';
       metinCiz(kutu, t, m.b, S.govde);
+      if (window.KavramDuzenle) {
+        const eb = el('button', 'kk-duzenle-b', '✏️ Düzenle'); eb.title = 'Metni düzelt, başlık ekle, sil';
+        eb.onclick = () => window.KavramDuzenle.ac({ m, kutu, govde: S.govde, t, ciz: (yeni) => { kutu.innerHTML = ''; return metinCiz(kutu, yeni, m.b, S.govde); }, buton: eb });
+        ust.appendChild(eb);
+        window.KavramDuzenle.bekleyenKontrol && window.KavramDuzenle.bekleyenKontrol(m, eb);
+      }
     } catch (e) {
       kutu.innerHTML = '';
       kutu.appendChild(el('div', 'kut-yardim', 'Makale yüklenemedi. İnternet bağlantısını ve GitHub’da data/kavram klasörünün yüklü olduğunu kontrol et.'));
@@ -280,5 +374,6 @@
     ciz();
   }
 
-  window.KavramKutuphanesi = { ac, indexYukle, oku };
+  function duzeltmeEkle(id) { DUZ.add(id); dbSet('duzListe', Array.from(DUZ)); }
+  window.KavramKutuphanesi = { ac, indexYukle, oku, _ic: { dbGet, dbSet, getir, duzeltmeEkle, taban, metinYukle } };
 })();
