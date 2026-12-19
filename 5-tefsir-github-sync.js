@@ -435,6 +435,7 @@ function tefsirlerEkraniRender() {
           </button>`;
         if (acik) {
           html += `<div style="padding:18px 16px;background:var(--paper2);">`;
+          html += `<div class="tdz-yer" data-vk="${_escapeHtml2(_tefsirlerSecimi2.alim).replace(/"/g, '&quot;')}|${_tefsirlerSecimi2.sureNo}|${String(grup).replace(/"/g, '&quot;')}"></div>`;
 
           // Arapça (özel yüklenmiş varsa) — ayet grubundaki her ayetin arapçasını birleştir
           const ozelAr = _ozelArapcaGetir(_tefsirlerSecimi2.sureNo);

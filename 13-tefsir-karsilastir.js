@@ -99,6 +99,7 @@
 
   function govde(alim, sNo, e) {
     const k = el('div', 'tk-sayfa tk-kok'); k.setAttribute('data-vk', alim + '|' + sNo + '|' + e.grup);
+    { const yer = el('div', 'tdz-yer'); yer.setAttribute('data-vk', alim + '|' + sNo + '|' + e.grup); k.appendChild(yer); }
     let meal = e.meal;
     if (e.duz) {
       const gb = (alim === 'Tefsir' && typeof tefsirGirisBol === 'function') ? tefsirGirisBol(meal) : null;
