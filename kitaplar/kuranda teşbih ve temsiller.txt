@@ -3302,7 +3302,7 @@ Cennet ehl-i iman, cehennem ehl-i küfür ve isyan içindir.
 
 Cehennem, Allah’ı tanımayan veya tanıdığı halde isyan edenler için bir ceza mahallidir. Kur’ân-ı Kerîmde cehennemle ilgili son derece dikkat çekici temsiller getirilmiştir. Bu cümleden olarak:
 
-a. Yedi Kapılı Zindan
+#5 a. Yedi Kapılı Zindan
 
 “Onların hepsinin varacakları yer şüphesiz cehennemdir. Onun yedi kapısı vardır. Her kapıya onlardan bir kısım taksim olunmuştur.” (Hicr, 15/43-44)
 
@@ -3316,7 +3316,7 @@ Mesela, Firavun gibi küfrün önde gelen liderleri, azabı en şiddetli olan b�
 
 Alûsî, cehennemin yedi kapısının işarî bir manasına dikkat çeker: İnsandaki beş duyuyla beraber ş ehvet ve gadap kuvvetleri, cehenneme birer kapı olabilir.[842] Yani, insan bu duyular ve bu kuvvetlerle cehennemi kazanır. Göz-kulak gibi duyular haramda kullanılınca, sahibini cehenneme gönderirler. Keza, şehvet ve gadap kuvveleri, nice insanı yoldan çıkarır, haramlara sevkederler. Böylece, onların cehenneme yuvarlanmasına sebep olurlar.
 
-b. Unutulan İnsanlar
+#5 b. Unutulan İnsanlar
 
 Derken, yaptıkları amellerin kötülükleri kendilerine görünmüş ve alay edip durdukları şey kendilerini kuşatıvermiştir. Ve denilmiştir ki: Sizin bugüne geleceğinizi unutmanız gibi, biz de bugün sizi unutacağız. Yatağınız ateştir ve sizin için hiç bir yardımcı da yoktur. Çünkü siz Allah’ın âyetlerini eğlence yerine tuttunuz ve dünya hayatı sizi aldattı. “Artık bugün ateşten çıkarılmazlar ve kendilerinden özür de kabul edilmez.”[843]
 
@@ -3330,7 +3330,7 @@ Sabuni, âyeti şöyle yorumlar: Azap içinde terkedilmeleri, hapse atılan ve g
 
 Buradaki “bugün de böyle unutulacaksın” ifadesine, “böyle körlük ve azap içinde terkedileceksin” manası verilmiştir.[846]
 
-c. Öfkeli Ateş
+#5 c. Öfkeli Ateş
 
 “Fakat onlar kıyameti yalanladılar. Biz ise o saati yalanlayanlara öyle bir çılgın ateş hazırladık. Ateş onları uzaktan gördüğünde, o ateşten öfke dolu ve homurtulu bir ses işitirler. Elleri boyunlarına bağlı olarak ondan dar bir yere atıldıkları zaman, orada “Ey helak yetiş, neredesin!” diye bağırırlar...” (Furkan,
 
@@ -3344,7 +3344,7 @@ Bu âyetlerde cehenneme beşerî bir şahsiyet verilmiş. O cehennemin vicdanî 
 
 Mevlana Celaleddin Rumi, “Bize göre bîruh olanların ind-i ilahide ziruh olduğunu söyler.[849] Kur’ân’da, Ankebût, 29/64. âyette âhirette her şeyin canlı olacağı beyan ediliyor. Ayrıca, Cenab-ı Hakk arz ve semayı yaratmayı istediğinde “ikiniz de ister istemez gelin” demiş, onlar da, “isteye isteye geldik” demişlerdir.” (Fussilet, 41/41/11) Keza, her sema’ya yapacağı şeyleri emretmiş;[850] arz ve semanın ehl-i küfrün ardından ağlamadığını bildirmiştir.[851]
 
-d. Ateşten Elbiseler
+#5 d. Ateşten Elbiseler
 
 “Küfredenler (Allah’ı inkar veya nimetlerine nankörlük yapanlar) için ateşten elbiseler biçilmiştir. Başlarının üzerinden kaynar sular dökülür. Bununla karınlarındakiler ve derileri eritilir. Ve onlara demirden kamçılar vardır. Ne zaman ateşten, onun bir ızdırabından çıkmak isteseler yine içine döndürülürler...” (Hacc, 19-22)
 
@@ -3364,7 +3364,7 @@ Böyle şiddetli ateşte olan elbette susayacaktır. Ama, ehl-i cehennemin suyu,
 
 Âyette, cehennem ehlinin yüzlerinin siyahlığı geceye benzetilmiştir. Dünyada karanlık fikirler taşıyan, karanlık işlerle uğraşan bu kimseler, yaptıklarının karşılığını görecek ve siretleri suret olacaktır. Yani, iç âlemlerindeki karanlık, maddeten de simalarına yansıyacaktır.
 
-e. Zakkum Ziyafeti
+#5 e. Zakkum Ziyafeti
 
 “Sonra siz ey sapkın münkirler! Mutlaka, zakkumdan bir ağaçtan yersiniz. Karınları ondan doldurursunuz. Üzerine de kaynar sudan içersiniz. Hem de, susuzluk illetine tutulmuş kanmak bilmez develer gibi. İşte bu, onların hesap günü “nüzul”leri (konuklukları)” (Vakıa, 56/51-56)
 
@@ -3400,7 +3400,7 @@ Rivayete göre, zakkumla ilgili âyeti duyunca K ureyş kâfirleri “biz bu ağ
 
 Hamdi Yazır, şöyle bir yorumla meseleye yaklaşır: “Zalimleri en çok aldatan, meftun eden nokta, ağacın çiçek açıp meyvesini verecek olan noktalarıdır. Varidat (gelir) menbaları gibi görünen o noktalar, öyle iğfalkardır ki, sanki şeytanların başları, yahut reisleri gibidir.”[865]
 
-f. Saray Gibi Kıvılcımlar
+#5 f. Saray Gibi Kıvılcımlar
 
 «Haydi gidin o yalan dediğinize! Haydi gidin o üç çatallı gölgeye! Halbuki o, ne gölgelendirir, ne alevden korur. Çünkü o, öyle kıvılcımlar atar ki, herbiri bir saray gibi. Sanki o kıvılcımlar sarı deve sürüleri. Vay haline o gün yalanlayanların!” (Mürselat, 77/29-34)
 
@@ -3426,7 +3426,7 @@ Dari, Ğaşiye sûresinde ifade edildiği üzere ehl-i cehennemin yemeğidir. An
 
 İşte, bu üç çatallı gölgenin kıvılcımları vardır. Bu kıvılcımlar birer kasr (saray), veya sarı deve sürüleri gibidirler. Müfessirlerin beyanına göre, bunların saraya benzetilmeleri son derece iri olmaları, sarı deve sürülerine benzetilmeleri ise renk-çokluk ve hareket itibariyledir.[875]
 
-g. Ölmeyen Ölüm
+#5 g. Ölmeyen Ölüm
 
 “... Arkasından cehennem. İrin suyundan sulanacak. Yutmağa çalışacak, boğazından geçiremeyecek. Her taraftan ona ölüm gelecek, fakat ölmeyecek. Arkasından da şiddetli bir azap!” (İbrahim, 14/16-17)
 
