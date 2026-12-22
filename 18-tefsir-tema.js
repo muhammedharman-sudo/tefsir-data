@@ -11,7 +11,8 @@
   let A = oku();
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
-  const KAP = (t) => ['#tefsirler-ic', '.tk-md', '.ka-md', '.tt-md'].map((s) => 'html[data-tt="' + t + '"] ' + s).join(',');
+  const KAPL = ['#tefsirler-ic', '.tk-md', '.ka-md', '.tt-md', '#kut-okuma', '.kk-metin'];
+  const KAP = (t) => KAPL.map((s) => 'html[data-tt="' + t + '"] ' + s).join(',');
   const TEMA = {
     gunduz: '--tt-bg:#F3F0E8;--ink:#25232B;--paper:#FBF9F3;--paper2:#FFFEFA;--border:#E2DAC8;--gold:#9C7424;--gold2:#F1D9A0;--muted:#6E695F;--tt-teal:#2C6B66;--tt-on:#FFFEFA;--tt-soft:rgba(156,116,36,.12);--tt-tsoft:rgba(44,107,102,.09);--tt-gol:0 1px 2px rgba(60,45,20,.06),0 6px 18px rgba(60,45,20,.06)',
     sepya: '--tt-bg:#E9DFC9;--ink:#3A2E21;--paper:#F2E9D5;--paper2:#F8F0DD;--border:#D9CBAA;--gold:#8E5F18;--gold2:#F0D9A6;--muted:#7A6A55;--tt-teal:#6A4E29;--tt-on:#F8F0DD;--tt-soft:rgba(142,95,24,.13);--tt-tsoft:rgba(106,78,41,.1);--tt-gol:0 1px 2px rgba(70,50,20,.08),0 6px 18px rgba(70,50,20,.07)',
@@ -22,7 +23,7 @@
   const css = document.createElement('style');
   let c = '';
   Object.keys(TEMA).forEach((t) => { c += KAP(t) + '{' + TEMA[t] + '}'; });
-  c += ['#tefsirler-ic', '.tk-md', '.ka-md', '.tt-md'].map((s) => 'html[data-tt="oto"] ' + s).join(',') + '{' + OTO + '}';
+  c += KAPL.map((s) => 'html[data-tt="oto"] ' + s).join(',') + '{' + OTO + '}';
   c +=
     'html[data-tt] #tefsirler-ic{background:var(--tt-bg);color:var(--ink);min-height:calc(100vh - 150px);transition:background .25s,color .25s}' +
     /* mod çubuğu, seçiciler */
@@ -44,6 +45,7 @@
     /* âyet kartı */
     '.tt-ayet{background:var(--paper);border:1px solid var(--border);border-radius:20px;box-shadow:var(--tt-gol);overflow:hidden;margin:6px 0 8px}' +
     '.tt-ayet .tt-b{padding:14px 18px 16px}.tt-ayet .tt-et{font:600 10.5px "Source Serif 4",serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:8px}.tt-ayet .tt-et:after{content:"";flex:1;height:1px;background:var(--border)}.tt-ayet .tt-et em{font-style:normal;letter-spacing:.04em;text-transform:none;font-weight:400;color:var(--muted);font-size:11px}' +
+    '.tt-ayet .tt-no{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--gold);color:var(--paper2);font:700 14px "Source Serif 4",serif;letter-spacing:0;box-sizing:border-box;box-shadow:0 1px 4px rgba(0,0,0,.2)}' +
     '.tt-ayet .tt-ar{font-family:var(--ar-font);font-size:calc(var(--tt-fs) * 1.5 * var(--tt-ar));line-height:2.1;text-align:right;direction:rtl;color:var(--ink)}' +
     '.tt-ayet .tt-meal{border-top:1px solid var(--border);background:linear-gradient(0deg,var(--tt-soft),transparent 70%)}.tt-ayet .tt-meal p{margin:0;font-family:"Source Serif 4",serif;font-style:italic;font-size:calc(var(--tt-fs) * .97);line-height:1.7;padding-left:13px;border-left:3px solid var(--gold);color:var(--ink)}.tt-ayet .tt-meal sup{color:var(--gold);font-style:normal;font-size:.7em}' +
     '.tt-ayet .tt-mb{font:600 11px "Source Serif 4",serif;letter-spacing:.02em;text-transform:none;color:var(--ink);background:var(--paper);border:1px solid var(--border);border-radius:999px;padding:4px 10px;cursor:pointer}.tt-ayet .tt-dn{font:700 10.5px "Source Serif 4",serif;font-style:normal;color:var(--paper2);background:var(--gold);border:0;border-radius:9px;min-width:19px;height:19px;padding:0 5px;margin:0 2px;vertical-align:super;line-height:19px;cursor:pointer}.tt-ayet .tt-dip{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:var(--tt-soft);border-radius:0 10px 10px 0;font:normal 13.5px/1.65 "Source Serif 4",serif;color:var(--ink)}' +
@@ -115,7 +117,7 @@
   function ayetKutu(sNo, aNo, ar, meal) {
     const sure = (typeof SURELER !== 'undefined') ? SURELER[sNo - 1] : null;
     const k = el('div', 'tt-ayet');
-    if (ar) { const b = el('div', 'tt-b'); const e = el('div', 'tt-et', 'Arapça · ' + (sure ? sure.isim : sNo) + ' ' + sNo + ':' + aNo); b.appendChild(e); const a = el('div', 'tt-ar'); a.setAttribute('data-ar', '1'); a.textContent = ar; b.appendChild(a); k.appendChild(b); }
+    if (ar) { const b = el('div', 'tt-b'); const e = el('div', 'tt-et'); const rz = el('span', 'tt-no', String(aNo)); rz.title = (sure ? sure.isim : sNo) + ' ' + sNo + ':' + aNo + '. âyet'; e.appendChild(rz); e.appendChild(document.createTextNode('Arapça · ' + (sure ? sure.isim : sNo) + ' ' + sNo + ':' + aNo)); b.appendChild(e); const a = el('div', 'tt-ar'); a.setAttribute('data-ar', '1'); a.textContent = ar; b.appendChild(a); k.appendChild(b); }
     else if (!yazarlar().length) { k.appendChild(el('div', 'tt-yok', 'Âyet yüklenemedi (' + sNo + ':' + aNo + ')')); return k; }
     const kap = el('div'); k.appendChild(kap); mealBolumu(sNo, aNo, kap);
     return k;

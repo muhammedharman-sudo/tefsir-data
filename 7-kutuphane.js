@@ -337,7 +337,10 @@
 
   // ── Liste araçları: arama, sıralama, kategori, favori, "okumaya devam" ──
   const FAV_ANAHTAR = 'kut_fav_v1', KATSEC_ANAHTAR = 'kut_kat_v1', LISTE_AYAR = 'kut_liste_ayar_v1';
-  const KAT_SIRA = () => window.KUT_KATEGORI_SIRA || [];
+  const KATAD_ANAHTAR = 'kut_katad_v1', KATEK_ANAHTAR = 'kut_katek_v1';
+  // Kategori adı değişikliği (varsayılan ad → yeni ad) ve kullanıcının eklediği kategoriler
+  const katAd = (c) => { const m = jsonOku(KATAD_ANAHTAR, {}); let x = c, n = 0; while (m[x] && m[x] !== x && n++ < 10) x = m[x]; return x; };
+  const KAT_SIRA = () => { const t = []; (window.KUT_KATEGORI_SIRA || []).concat(jsonOku(KATEK_ANAHTAR, [])).forEach((c) => { c = katAd(c); if (t.indexOf(c) < 0) t.push(c); }); return t; };
   function jsonOku(a, v) { try { const x = JSON.parse(lsOku(a, '')); return x === null || x === undefined ? v : x; } catch (e) { return v; } }
   const favHepsi = () => jsonOku(FAV_ANAHTAR, {});
   function favToggle(url) { const h = favHepsi(); if (h[url]) delete h[url]; else h[url] = Date.now(); lsYaz(FAV_ANAHTAR, JSON.stringify(h)); }
@@ -346,7 +349,7 @@
     if (sec[k.url]) return sec[k.url];
     const t = window.KUT_KATEGORI || {};
     const ad = String(k.ad || '').toLowerCase().replace(/\.txt$/, '');
-    return t[ad] || t[k.ad] || 'Diğer';
+    return katAd(t[ad] || t[k.ad] || 'Diğer');
   }
   const ayarOku = () => Object.assign({ sira: 'ad', kat: 'Tümü' }, jsonOku(LISTE_AYAR, {}));
   function ayarYaz(p) { lsYaz(LISTE_AYAR, JSON.stringify(Object.assign(ayarOku(), p))); }
@@ -401,6 +404,7 @@
       b.onclick = () => { ayarYaz({ kat: c }); listeCiz(); };
       cip.appendChild(b);
     });
+    { const yn = el('button', 'kut-cip', '⚙️'); yn.title = 'Kategorileri düzenle'; yn.onclick = kategoriYonet; cip.appendChild(yn); }
     // "Okumaya devam" — son açılan 3 kitap (arama/filtre yokken)
     const dv = $('kut-devam'); dv.innerHTML = '';
     if (ay.kat === 'Tümü' && !_arama.trim()) {
@@ -423,13 +427,61 @@
   function kategoriSec(k) {
     const kap = el('div', 'kut-kat-sec');
     const mevcut = kategoriOf(k);
-    const tum = KAT_SIRA().concat(['Diğer']);
+    const dg = katAd('Diğer'); const tum = KAT_SIRA().filter((x) => x !== dg).concat([dg]);
     tum.forEach((c) => {
       const b = el('button', 'kut-cip' + (c === mevcut ? ' kut-cip-aktif' : ''), c);
       b.onclick = () => { const h = jsonOku(KATSEC_ANAHTAR, {}); h[k.url] = c; lsYaz(KATSEC_ANAHTAR, JSON.stringify(h)); sheetKapat(); listeCiz(); };
       kap.appendChild(b);
     });
+    const yeni = el('button', 'kut-cip', '➕ Yeni kategori');
+    yeni.onclick = () => {
+      const ad = (window.prompt('Yeni kategorinin adı:', '') || '').trim(); if (!ad) return;
+      const ek = jsonOku(KATEK_ANAHTAR, []); if (KAT_SIRA().indexOf(ad) < 0 && ad !== dg) { ek.push(ad); lsYaz(KATEK_ANAHTAR, JSON.stringify(ek)); }
+      const h = jsonOku(KATSEC_ANAHTAR, {}); h[k.url] = ad; lsYaz(KATSEC_ANAHTAR, JSON.stringify(h)); sheetKapat(); listeCiz();
+    };
+    kap.appendChild(yeni);
     sheetAc('Kategori: ' + k.ad, kap);
+  }
+
+  // Kategorileri adlandır / ekle / sil
+  function kategoriYonet() {
+    const kap = el('div', 'kut-kat-yon');
+    const ciz = () => {
+      kap.innerHTML = '';
+      const dg = katAd('Diğer'); const ek = jsonOku(KATEK_ANAHTAR, []);
+      const sayi = {}; K.liste.forEach((k) => { const c = kategoriOf(k); sayi[c] = (sayi[c] || 0) + 1; });
+      const liste = KAT_SIRA().filter((x) => x !== dg).concat([dg]);
+      liste.forEach((c) => {
+        const sat = el('div', 'kut-kat-sat');
+        sat.appendChild(el('span', 'kut-kat-ad', c + '  ·  ' + (sayi[c] || 0)));
+        const ed = el('button', 'kut-mini', '✏️'); ed.title = 'Adını değiştir';
+        ed.onclick = () => kategoriAdiDegistir(c, ciz);
+        sat.appendChild(ed);
+        if (ek.indexOf(c) >= 0 && !sayi[c]) { const sl = el('button', 'kut-mini', '🗑'); sl.title = 'Boş kategoriyi sil'; sl.onclick = () => { lsYaz(KATEK_ANAHTAR, JSON.stringify(ek.filter((x) => x !== c))); listeCiz(); ciz(); }; sat.appendChild(sl); }
+        kap.appendChild(sat);
+      });
+      const yeni = el('button', 'kut-cip kut-cip-aktif', '➕ Kategori ekle'); yeni.style.marginTop = '10px';
+      yeni.onclick = () => {
+        const ad = (window.prompt('Yeni kategorinin adı:', '') || '').trim(); if (!ad) return;
+        if (KAT_SIRA().indexOf(ad) >= 0 || ad === dg) { alert('Bu adda bir kategori zaten var.'); return; }
+        const e2 = jsonOku(KATEK_ANAHTAR, []); e2.push(ad); lsYaz(KATEK_ANAHTAR, JSON.stringify(e2)); listeCiz(); ciz();
+      };
+      kap.appendChild(yeni);
+      kap.appendChild(el('div', 'kut-yardim', 'Adı değiştirince o kategorideki tüm kitaplar yeni ada geçer. Bir kitabı başka kategoriye almak için kitap kartındaki 🏷 düğmesini kullan.'));
+    };
+    ciz(); sheetAc('Kategoriler', kap);
+  }
+  function kategoriAdiDegistir(eski, yenile) {
+    const yeni = (window.prompt('“' + eski + '” için yeni ad:', eski) || '').trim(); if (!yeni || yeni === eski) return;
+    const m = jsonOku(KATAD_ANAHTAR, {}); const ek = jsonOku(KATEK_ANAHTAR, []);
+    // varsayılan tablodaki ve daha önce adı değişmiş tüm kökler
+    const kok = {}; (window.KUT_KATEGORI_SIRA || []).concat(['Diğer'], Object.keys(m)).forEach((x) => { kok[x] = 1; });
+    Object.keys(kok).forEach((x) => { if (katAd(x) === eski) m[x] = yeni; });
+    lsYaz(KATAD_ANAHTAR, JSON.stringify(m));
+    const ek2 = ek.map((x) => (x === eski ? yeni : x)).filter((x, i, a) => a.indexOf(x) === i); lsYaz(KATEK_ANAHTAR, JSON.stringify(ek2));
+    const h = jsonOku(KATSEC_ANAHTAR, {}); Object.keys(h).forEach((u) => { if (h[u] === eski) h[u] = yeni; }); lsYaz(KATSEC_ANAHTAR, JSON.stringify(h));
+    const ay = ayarOku(); if (ay.kat === eski) ayarYaz({ kat: yeni });
+    listeCiz(); if (yenile) yenile();
   }
 
   // ── Kaynak ekranı ──────────────────────────────────────────

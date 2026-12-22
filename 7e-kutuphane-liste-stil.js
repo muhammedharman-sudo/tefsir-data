@@ -22,6 +22,9 @@
   .kut-yerimi{display:flex;flex-direction:column;gap:6px;padding-bottom:12px;}
   .kut-yerimi-sat{display:flex;gap:6px;align-items:stretch;}
   .kut-yerimi-sat .kut-ic-oge{flex:1;}
+  .kut-kat-yon{display:flex;flex-direction:column;gap:6px;padding:4px 0 12px;}
+  .kut-kat-sat{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border,#ddd);}
+  .kut-kat-ad{flex:1;min-width:0;font-size:16px;}
   .kut-kat-sec{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px;}
   `;
   document.head.appendChild(st);

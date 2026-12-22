@@ -20,6 +20,7 @@
 
   const css = el('style');
   css.textContent =
+    '.tk-no{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;padding:0 .35em;margin-right:.5em;border-radius:999px;background:var(--gold);color:var(--paper2,#fff);font:700 .78em "Source Serif 4",serif;font-style:normal;line-height:1;vertical-align:.08em;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.18)}.tk-mline{display:flex;align-items:flex-start;gap:0;margin:0 0 .55em}.tk-mline>.tk-no{flex:none;margin-top:.22em}.tk-mline>span:last-child{flex:1;min-width:0}' +
     '.tk-mod{display:flex;gap:8px;margin:0 0 14px}.tk-mod button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--border);background:none;color:var(--ink);font-family:"Source Serif 4",serif;font-size:14px;font-weight:600;cursor:pointer}' +
     '.tk-mod button.on{background:var(--ink);color:var(--gold2);border-color:var(--ink)}' +
     '.tk-sec{display:flex;gap:8px;align-items:center;margin-bottom:10px}.tk-sec select{flex:1;min-width:0;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--paper2);color:var(--ink);font-size:14px}' +
@@ -103,7 +104,7 @@
     let meal = e.meal;
     if (e.duz) {
       const gb = (alim === 'Tefsir' && typeof tefsirGirisBol === 'function') ? tefsirGirisBol(meal) : null;
-      const mh = (x) => esc(x).replace(/^(\d+)\.\s/gm, '<span style="color:var(--gold);font-weight:600;">$1.</span> ');
+      const mh = (x) => esc(x).replace(/^(\d+)\.\s/gm, '<span class="tk-no">$1</span>');
       if (gb) {
         const d = el('details'); d.style.cssText = 'margin-bottom:12px;border:1px dashed var(--gold);border-radius:12px;padding:8px 12px;';
         const s = el('summary', null, 'Giriş (okunuş · meal · alıntı)'); s.style.cssText = 'cursor:pointer;color:var(--gold);font-weight:600;font-size:14px;'; d.appendChild(s);
@@ -112,7 +113,14 @@
       } else { const m = el('div', 'tk-meal'); m.style.fontStyle = 'normal'; m.innerHTML = mh(meal); k.appendChild(m); }
       return k;
     }
-    if (meal) { const m = el('div', 'tk-meal'); m.textContent = meal; k.appendChild(m); }
+    if (meal) {
+      const m = el('div', 'tk-meal');
+      const satirlar = String(meal).split(/\n+/).filter((x) => x.trim());
+      if (satirlar.some((x) => /^\s*\d+\.\s/.test(x))) {
+        satirlar.forEach((x) => { const mm = x.match(/^\s*(\d+)\.\s+([\s\S]*)$/); const d = el('div', 'tk-mline'); if (mm) { d.appendChild(el('span', 'tk-no', mm[1])); d.appendChild(el('span', null, mm[2])); } else d.appendChild(el('span', null, x.trim())); m.appendChild(d); });
+      } else m.textContent = meal;
+      k.appendChild(m);
+    }
     if (e.tefsir) {
       const t = el('div', 'tk-metin');
       t.innerHTML = e.tefsir.split(/\n+/).filter((p) => p.trim()).map((p) => '<p>' + esc(p.trim()).replace(/(\([^)]+\))/g, '<span style="color:var(--gold);font-weight:600;">$1</span>') + '</p>').join('');
