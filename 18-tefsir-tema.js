@@ -15,6 +15,7 @@
   const KAP = (t) => KAPL.map((s) => 'html[data-tt="' + t + '"] ' + s).join(',');
   const TEMA = {
     gunduz: '--tt-bg:#F3F0E8;--ink:#25232B;--paper:#FBF9F3;--paper2:#FFFEFA;--border:#E2DAC8;--gold:#9C7424;--gold2:#F1D9A0;--muted:#6E695F;--tt-teal:#2C6B66;--tt-on:#FFFEFA;--tt-soft:rgba(156,116,36,.12);--tt-tsoft:rgba(44,107,102,.09);--tt-gol:0 1px 2px rgba(60,45,20,.06),0 6px 18px rgba(60,45,20,.06)',
+    nadiri: '--tt-bg:#F6F2EA;--ink:#2B2620;--paper:#FFFFFF;--paper2:#FFFFFF;--border:#E6DFD0;--gold:#7F5A25;--gold2:#F0E2C4;--muted:#7A6F60;--tt-teal:#7F5A25;--tt-on:#FFFFFF;--tt-soft:rgba(127,90,37,.1);--tt-tsoft:rgba(127,90,37,.07);--tt-gol:0 1px 2px rgba(80,55,20,.06),0 4px 14px rgba(80,55,20,.05)',
     sepya: '--tt-bg:#E9DFC9;--ink:#3A2E21;--paper:#F2E9D5;--paper2:#F8F0DD;--border:#D9CBAA;--gold:#8E5F18;--gold2:#F0D9A6;--muted:#7A6A55;--tt-teal:#6A4E29;--tt-on:#F8F0DD;--tt-soft:rgba(142,95,24,.13);--tt-tsoft:rgba(106,78,41,.1);--tt-gol:0 1px 2px rgba(70,50,20,.08),0 6px 18px rgba(70,50,20,.07)',
     gece: '--tt-bg:#0F1218;--ink:#E7E2D6;--paper:#181D27;--paper2:#151A23;--border:#2A3140;--gold:#D6B160;--gold2:#2A2208;--muted:#9B9689;--tt-teal:#7BBDB4;--tt-on:#0F1218;--tt-soft:rgba(214,177,96,.13);--tt-tsoft:rgba(123,189,180,.1);--tt-gol:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)',
   };
@@ -58,7 +59,7 @@
   css.textContent = c; document.head.appendChild(css);
 
   function uygula() {
-    const h = document.documentElement; h.dataset.tt = ({ gunduz: 1, sepya: 1, gece: 1, oto: 1 })[A.tema] ? A.tema : 'gunduz';
+    const h = document.documentElement; h.dataset.tt = ({ gunduz: 1, nadiri: 1, sepya: 1, gece: 1, oto: 1 })[A.tema] ? A.tema : 'gunduz';
     h.style.setProperty('--tt-fs', A.fs + 'px'); h.style.setProperty('--tt-lh', String(A.lh)); h.style.setProperty('--tt-ar', String(A.ar));
   }
   uygula();
@@ -129,7 +130,7 @@
     const kapat = () => ov.remove(); ov.addEventListener('click', (e) => { if (e.target === ov) kapat(); });
     const bas = el('h4', null, 'Aa  Okuma ayarları'); const x = el('button', null, '✕'); x.onclick = kapat; bas.appendChild(x); k.appendChild(bas);
     k.appendChild(el('div', 'tt-l', 'TEMA')); const sat = el('div', 'tt-sat'); k.appendChild(sat);
-    const ciz = () => { sat.innerHTML = ''; [['gunduz', '☀️ Gündüz'], ['sepya', '📜 Sepya'], ['gece', '🌙 Gece'], ['oto', '🎨 Uygulama teması']].forEach(([id, ad]) => { const b = el('button', 'tt-p' + (A.tema === id ? ' on' : ''), ad); b.onclick = () => { A.tema = id; yaz(A); uygula(); ciz(); }; sat.appendChild(b); }); };
+    const ciz = () => { sat.innerHTML = ''; [['gunduz', '☀️ Gündüz'], ['nadiri', '📖 Nadiri'], ['sepya', '📜 Sepya'], ['gece', '🌙 Gece'], ['oto', '🎨 Uygulama teması']].forEach(([id, ad]) => { const b = el('button', 'tt-p' + (A.tema === id ? ' on' : ''), ad); b.onclick = () => { A.tema = id; yaz(A); uygula(); ciz(); }; sat.appendChild(b); }); };
     ciz();
     const kaydir = (etiket, anahtar, min, max, adim, goster) => {
       const l = el('div', 'tt-l', etiket); const v = el('span', null, ' · ' + goster(A[anahtar])); l.appendChild(v); k.appendChild(l);

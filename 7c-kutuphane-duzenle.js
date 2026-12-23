@@ -215,6 +215,7 @@
     sat2.appendChild(dugme('⤴ Üsttekiyle birleştir', '', () => bitir(islemBirlestir(pi))));
     sat2.appendChild(dugme('🗑 Sil', 'kd-sil', () => bitir(islemSil(pi))));
     kap.appendChild(sat2);
+    { const sat5 = el('div', 'kd-sat'); sat5.appendChild(dugme('📄 Bölümü düz metin olarak düzenle', '', () => { IC().sheetKapat(); duzMetinAc(pi); })); kap.appendChild(sat5); }
 
     kap.appendChild(el('div', 'kd-ed-ipucu', 'Başlık yap — metinde bir yer seçiliyse yalnız seçimi, değilse tüm paragrafı (1 = ana, 2 = alt …):'));
     const sat3 = el('div', 'kd-sat');
@@ -226,6 +227,58 @@
       kap.appendChild(sat4);
     }
     IC().sheetAc('Düzenle', kap);
+  }
+
+  // ── Bölümü düz metin olarak düzenle ─────────────────────────
+  // Dokunulan paragrafın bölümü (başlıktan sonraki başlığa kadar, en çok ~60 paragraf) tek metin kutusunda açılır.
+  // Paragraflar boş satırla ayrılır; başlıklar "#2 " gibi işaretle başlar. Yalnız DEĞİŞEN kısım dosyaya yazılır:
+  // baştaki ve sondaki aynı kalan paragraflara dokunulmaz.
+  function aralikBul(pi) {
+    const P = D.ayr.paras; let bas = pi;
+    while (bas > 0 && P[bas].k !== 'h') bas--;
+    if (pi - bas > 40) bas = Math.max(0, pi - 5);
+    let son = pi + 1;
+    while (son < P.length && P[son].k !== 'h' && son - bas < 60) son++;
+    let say = 0, e = bas;
+    while (e < son) { say += (P[e].t || '').length; if (say > 20000 && e > pi) break; e++; }
+    son = Math.min(son, e);
+    for (let j = bas; j < son; j++) if (!D.map[j]) return null;
+    return [bas, son];
+  }
+  const satirMetin = (pi) => { const p = D.ayr.paras[pi]; return (p.k === 'h' ? '#' + (p.lv || 2) + ' ' : '') + duzMetin(pi); };
+  function duzMetinAc(pi) {
+    const ar = aralikBul(pi); if (!ar) { bildir('Bu bölüm düz metin olarak düzenlenemez.'); return; }
+    const [a, b] = ar; const eski = [];
+    for (let j = a; j < b; j++) eski.push(satirMetin(j));
+    const kap = el('div', 'kd-ed');
+    kap.appendChild(el('div', 'kd-ed-ipucu', '📄 Düz metin — ' + (a + 1) + '–' + b + '. paragraflar. Paragraflar boş satırla ayrılır; satır başındaki #1…#5 başlık işaretidir (silersen düz metin olur).'));
+    const ta = el('textarea', 'kd-ta'); ta.value = eski.join('\n\n'); ta.rows = 16; ta.spellcheck = false; ta.style.minHeight = '45vh';
+    kap.appendChild(ta);
+    const sat = el('div', 'kd-sat');
+    const uyg = el('button', 'kd-b kd-ana', '💾 Uygula'); uyg.type = 'button';
+    uyg.onclick = () => {
+      const yeni = ta.value.split(/\n\s*\n+/).map((x) => x.replace(/\s*\n\s*/g, ' ').replace(/[ \t]+/g, ' ').trim()).filter(Boolean);
+      // ortak baş ve son paragrafları at
+      let i0 = 0; while (i0 < eski.length && i0 < yeni.length && eski[i0] === yeni[i0]) i0++;
+      let e1 = eski.length, y1 = yeni.length; while (e1 > i0 && y1 > i0 && eski[e1 - 1] === yeni[y1 - 1]) { e1--; y1--; }
+      if (i0 === e1 && i0 === y1) { IC().sheetKapat(); return; }
+      sabitle();
+      const parca = yeni.slice(i0, y1).map((x) => { const m = /^#([1-5]) +(\S[\s\S]*)$/.exec(x); return m ? { t: m[2], lv: +m[1] } : { t: x, lv: 0 }; });
+      const bas = a + i0, say = e1 - i0;
+      if (say === 0) {                    // yalnız ekleme: önceki paragrafın sonuna ekle
+        if (bas === 0) { uygula(0, parca.concat([{ t: ham1(0).replace(/^#[1-5] +/, ''), lv: D.ayr.paras[0].k === 'h' ? (D.ayr.paras[0].lv || 2) : 0 }])); }
+        else { const o = bas - 1; const p0 = D.ayr.paras[o]; uygula(o, [{ t: duzMetin(o), lv: p0.k === 'h' ? (p0.lv || 2) : 0 }].concat(parca)); }
+      } else {
+        uygula(bas, parca);                              // ilk eski paragraf yeni parçalarla değişir (parça yoksa silinir)
+        const ilk = bas + parca.length;                  // kalan eski paragrafların yeni başlangıç indeksi
+        for (let k = say - 2; k >= 0; k--) uygula(ilk + k, []);   // sondan başa sil
+      }
+      IC().sheetKapat(); degisti(Math.max(0, bas));
+    };
+    sat.appendChild(uyg);
+    const gv = el('button', 'kd-b', 'Vazgeç'); gv.type = 'button'; gv.onclick = () => IC().sheetKapat(); sat.appendChild(gv);
+    kap.appendChild(sat);
+    IC().sheetAc('Düz metin düzenle', kap);
   }
 
   // ── Tıklama yakalama (düzenleme modu açıkken) ───────────────

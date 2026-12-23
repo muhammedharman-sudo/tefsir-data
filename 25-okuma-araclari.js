@@ -57,6 +57,11 @@
   html[data-tt] #kut-metin{color:var(--ink)}html[data-tt] #kut-metin .kut-p{line-height:var(--tt-lh)}
   html[data-tt] .kk-metin{background:var(--tt-bg);color:var(--ink);font-size:var(--tt-fs);line-height:var(--tt-lh);border-radius:12px;padding:10px 12px}
   html[data-tt] .kk-metin .kk-p,html[data-tt] .kk-metin .kk-madde{font-size:inherit;line-height:inherit}
+  /* Nadiri teması: krem zemin, beyaz kâğıt, kahverengi başlıklar */
+  html[data-tt="nadiri"] #kut-kaydir{background:var(--tt-bg);padding:8px;box-sizing:border-box}
+  html[data-tt="nadiri"] #kut-metin{background:var(--paper2);border:1px solid var(--border);border-radius:18px;box-sizing:border-box;box-shadow:var(--tt-gol)}
+  html[data-tt="nadiri"] #kut-metin .kut-h,html[data-tt="nadiri"] .kk-metin .kk-h,html[data-tt="nadiri"] .kk-metin .kk-sec>summary{color:var(--gold)}
+  html[data-tt="nadiri"] .kk-metin{background:var(--paper2);border:1px solid var(--border);border-radius:18px;padding:14px 16px;box-shadow:var(--tt-gol)}
   `;
   document.head.appendChild(st);
 
