@@ -914,7 +914,7 @@ Ancak kabul etmelidir ki hiç olmazsa semantik bakımdan, bu tür şüpheli Müs
 
 Gerek olumlu gerek olumsuz, Kur'an'ırv da en belirleyici nitelikler olduğunu kabul ettiği dini-ahlâki nitelikleri yansıtıcı kelimelerin ayrıntılı bir tahliline girmeden önce, belki de bu vasıfların çeşitli terkibleri ile ortaya çıkan iki temel insan tipinin kendine has özelliklerine daha genel açıdan bir göz gezdirmemiz yararlı olabilir. Dilimizi sadeleştirirsek; sorunumuzu, Kur'ân öğretisine göre, kişi. nin ödül olarak Cennet'i kazanması için neler yapması ge. rektiğini, ve Cchennem'e gideceği kaçınılmaz olanların belirgin davranış hatlarının ne olduğunu sorarak biçimleyebileceğimiz! söyleyebiliriz. İdeal mü'min tipi nedir ve bir kâfirin ayıncı nitelikleri nelerdir? İlgili bölümlerin bazılarını tahlil ederek, ana dini-ahlâki kategorileri tecrit etmeyi ümit edebiliriz. Aynı zamanda, Kur'ân'ın dini-ahlâki sisteminin çok genel tâbir ile son dem mefhumuna dayalı olduğunu belirteceğiz. Başka kelimelerle söyleyecek olursak, mevcut âlemin ahlâkı, yalnızca kendi içinde bir bütün olarak ortada bulunmamaktadır; tersine, bu ahlâkın y^pısını, mevcut âlemin (el-dünya) neticede varması kaçınılmaz olan son (nihaî) nokta derinden etkilemekte (belirlemek, te) dir. İslâm nizamında, 'buradan sonrası'nın düşünülmesi —ya da daha doğrusu zihnen canlı bir biçimde hayal edilmesi— en yüksek ahlâki davranış ilkesi görevini görmeli durumundadır.
 
-#3 a) Cennetlikler
+#3 a) Cennetlikler .................................................,
 
 Mearic sûresinin 22-35. âyetlerinde, kişinin gerçekten - onurlandırılmış olarak Cennet bahçelerinde ikamet etmelerine izin verilecek» insanlar arasında olmayı arzulaması halinde, ifâsı mutlak surette gerekli görülen şartlann ayrıntılı bir anlatımı verilmektedir. Burada Cennet, ödül olarak sadece; l — Namaza kesintisiz devam edip tam anlamıyla riayet edenlere (Mearic; 23), 2 — Mal varlığından belli bir payı yoksul ve dilencilere ayırmış olanlara (aynı sûre: 24-25). 3 — «Hüküm Günü»nün hakikatine iman edenlere (26), 4 — Rablerinin vereceği cezadan korku duyanlara, (27) 5 — Irzlarına sahip olanlara (29). 6 — Vaad ve ahitlerine sadık kalıp yerine getirenlere ve 7 — Doğru şahitlikte bulunanlara (33) vaad edilmektedir. Görülüyor ki, bu bölüm, Allah'ın tasvibini kazanmanın şartlan olarak, sürekli ibadeti, zekât ve sadakayı, son bir günün geleceğine ve o gün herkesin yargılanacağına inanmayı, Allah'tan korku duymayı, cinsel ahlâkı, sadakati ve ozüdoğruluğu saymaktadır. İlk iki husus genel hatlarıyla şekli ibadete değgindir; bunların kaderinde bilâhare İslâm statüsünün ayrılmaz iki görevi haline gelmek oruç, hacc ve Allah'ın birliğine şehadet ile beraber, inancın beş direği (erkân) denilen olguyu teşkil etmek vardır. Üçüncü ve dördüncü kalemler doğrudan doğ. rüya o merkezi «korku» fikri ile ilişkilidirler, ki ben bu fikri ayrıntılı bir biçimde onaya koymuş bulunmaktayım. Rad sûresinin 20-23. âyetlerinde, büyük bir kısmı itibariyle yukarıdaki ile aynı olan bir İslâmî erdemler Listesi verilmektedir. Bu bölümün tam tercümesi aşağıdaki gibidir: Allah'la olan akdi yerine getirip anlaşmayı bozmayanlar; Allah'ın ulaştırmasını istediği şeyi ulaştıranlar ve Rabblerinden korku duyup o feci hesaplaşmadan korkanlar, Rabblerinin yüzünü iştiyakla arzulayarak sabre, denier, namazı kılanlar ve kendilerine verdiğimizden gizli ve açık (hayırhah) harcamalarda bulunanlar, bir de kötülüğü iyilikle savanlar; bunlara ödül olarak o (ebedî) yurt, girecekleri Cennet bahçeleri verilecektir.» (Ra'd-. 20-23)
 
@@ -2470,17 +2470,19 @@ Bilahare ikinci Halife olacak olan Ömer'in, bir defasında, kızkardeşi Fatma'
 
 Bu son başlık altında, İkincil Düzeyde Kelam'ın anahtar terimleri ile iştigal edeceğiz. Bunlann işlevi, şimdiye dek mütalâa edegeldiğimiz dinen kötü fiilleri, ahlâki ve ilahi hukukun bir ihlali, ve netice olarak da, gerek bu dünyada gerekse gelecek âlemde ağır bir ceza ile cezalandırılmaya müstahak birşey olarak tasniften ibarettir.
 
-l — Zenb: Kur'an bu kelimeyi en sık biçimde Allah'a karşı işlenen ikrah verici cürümler için kullanmaktadır. Tekzib bir Zenb'dir.
+#4 1 — Zenb:
+
+Kur'an bu kelimeyi en sık biçimde Allah'a karşı işlenen ikrah verici cürümler için kullanmaktadır. Tekzib bir Zenb'dir.
 
 «Onlar ve onlardan evvelkiler, Firavun ehli gibi, Ce. hennem yakıtı olacaklar; Ayetlerimize iftira ettiler, ye Al. lan günahlarından (zünub) dolayı onları yakaladı.» (Âl-i İmran, 11)
 
 Çok iyi bildiğimiz gibi, tekzib, yani «Allah'ın âyetleri. ne yakıştırmalar yapmak», küfrün en tipik tezahürüdür; ve aslında, bu sonraki kelime, Enfal Sûresinin 52. âyetinde, tüm diğer öğeler hemen tamamıyla aynı kalmak üzere, birincinin yerine geçmektedir. Firavun'un tebaası gibi, ve onlardan evvelkiler gibi; Allah'ın âyetlerine iman etmediler (keferû), ve Allah cürümleri yüzünden onlan yakaladı. (Enfal, 52)
 
-Küfr zenb'dir.
+#5 Küfr zenb'dir.
 
-«Allah cürümlerinden (zübun) dolayı onlan kıskıvrak ele geçirdi... Bunun sebebi. Resullerinin onlara aşikâr işaretler getirmiş olmaları idi, onlar yine de iman etmemişlerdi. Bu yüzden Allah onlan kıskıvrak ele geçirdi!» (Mü'min, 21-22)
+«Allah cürümlerinden (zübun) dolayı onlan kıskıvrak ele geçirdi... Bunun sebebi. Resullerinin onlara aşikâr işaretler getirmiş olmaları idi,onlar yine de iman etmemişlerdi. Bu yüzden Allah onlan kıskıvrak ele geçirdi!» (Ğafir, 21-22)
 
-«(Cehennemde kâfirler) «Ah, (Resul'e) kulak vermiş olsaydık, ya da aklımız olsa idi. Ateş Ehli olmayacaktık!» diyecekler. İşte günahlarını böyle itiraf ederler onlar!» (Muhammed, 10-11)
+«(Cehennemde kâfirler) «Ah, (Resul'e) kulak vermiş olsaydık, ya da aklımız olsa idi. Ateş Ehli olmayacaktık!» diyecekler.İşte günahlarını böyle itiraf ederler onlar!» (Muhammed, 10-11)
 
 Bu parçada kûfr kelimesinin kendisi gözükmüyor, ama atıf açıktır. Aşağıdakinde, daha önce ayrıntılı biçimde ele almış olduğumuz, istikbar, «kibirle şişinmek», küfr'ün yerini alıyor, ve zenb teşkil etmekle suçlanıyor.
 
@@ -2490,17 +2492,29 @@ Küfr ile zenb arasındaki sıkı bağı, ikincinin Cehennem Ateşi ile cezaland
 
 «Allah güzel hareketlerde bulunanları (ihsane'den, muhsinin) sever; onlar ki, bir fahişe «fahişet» işlediklerinde veya nefislerine zulmettikleri (zalemu) zaman (zulm elnefs). Allah'ı hatırlarına getirir ve günahları bağışlatacak olan kimdir ki! Ve yaptıklarında bile bile inad etmezler.» (Âl-i İmran, 134-135)
 
-F as ı k l arı n zen b'i «Eğer (Allah'ın âyetlerine) sırt çevirirlerse, bil ki Allah günahları yüzünden onlara bir belayı musallat etmek istiyordur. Yemin ederim ki, birçok insan fasıktır.»
+#5 Fasıkların zenbi
+
+«Eğer (Allah'ın âyetlerine) sırt çevirirlerse, bil ki Allah günahları yüzünden onlara bir belayı musallat etmek istiyordur. Yemin ederim ki, birçok insan fasıktır.»
 
 (Maide. 49)
 
-Zenb ve s eyyie «Rabbimiz, «Rabbinize iman edin!» diyerek imana davet eden bir davetçinin sesini işittik. Ve iman ettik. Rabbimiz, günahlarımızı (zünub) bize bağışla ve bizi çirkin amellerimizden seyyiat sorumlu tutma,» (Âl-i İmran, 193) El-Beydavi'ye göre, zünub ile seyyiat arasındaki ayırde-dici fark, öncekinin kebair'e, 'büyük günahlar'a, sonrakinin ise segair'e 'küçük günahlar'a işaret oluşudur. Bu yorum, daha evvel nakletmiş olduğum bir başka önemli ara parçanın (Nisa, 31/35) demek istediği ile, şaşılacak bir şekilde uyum teşkil ediyor. Orada, bizzat Allah'ın, vurgulu bir lisan ile, «Size haram kılınmış olan kebair'den sakınırsanız, sizi de, kötü davranışlarınızı da mazur görebiliriz.» beyanında bulunduğunu gördük. Lâkin bu yorumu müfessirlerin aklına, evveliyetle bu sonraki parçanın getirmiş olması olasılığı vardır.
+#5 Zenb ve seyyie
 
-Z e n b ' v e Hatie «Kadın, günahının (zenb) bağışlanmasını arzu ediyorsun; yemin ederim ki, sen günahkârlardan (hati'in, fiil-sıfat, çğUsm.» (Yusuf, 29)
+«Rabbimiz, «Rabbinize iman edin!» diyerek imana davet eden bir davetçinin sesini işittik. Ve iman ettik. Rabbimiz, günahlarımızı (zünub) bize bağışla ve bizi çirkin amellerimizden seyyiat sorumlu tutma,» (Âl-i İmran, 193) El-
+
+Beydavi'ye göre, zünub ile seyyiat arasındaki ayırde-dici fark, öncekinin kebair'e, 'büyük günahlar'a, sonrakinin ise segair'e 'küçük günahlar'a işaret oluşudur. Bu yorum, daha evvel nakletmiş olduğum bir başka önemli ara parçanın (Nisa, 31/35) demek istediği ile, şaşılacak bir şekilde uyum teşkil ediyor. Orada, bizzat Allah'ın, vurgulu bir lisan ile, «Size haram kılınmış olan kebair'den sakınırsanız, sizi de, kötü davranışlarınızı da mazur görebiliriz.» beyanında bulunduğunu gördük. Lâkin bu yorumu müfessirlerin aklına, evveliyetle bu sonraki parçanın getirmiş olması olasılığı vardır.
+
+#5 Zenb ' ve Hatie
+
+«Kadın, günahının (zenb) bağışlanmasını arzu ediyorsun; yemin ederim ki, sen günahkârlardan (hati'in, fiil-sıfat, çğUsm.» (Yusuf, 29)
 
 Bu, Mısır Hükümdan'nca, Yusuf'u doğru yoldan ayırmaya gayret eden ve başarısızlığa uğrayan zevcesine söylenmektedir. Bu tür zenb işleyenlere burada hati'in (hatie işleyenler) denmesi kayda değer bir noktadır. Bu, zenb ve hatie'nin aşağı yukan anlamdaş olduğunu anlatır gibidir. Hatie sözü bilahare tetkik edilecek.
 
-2 — İsm: Bu sözcüğün temel anlamı ile alâkalı olarak değişik ilim adamları tarafından değişik görüşler öne sürülmüş bulunmaktadır. Mes'ela, Muhit el-Muhit bunu haram'ın ihlali, yani meşru olmayan şeyi yapma şeklinde tanımlıyor. Müfessir El-Beydavi, «İsm, cezayı gerektiren bir zenb' dir.» (bkz. Hucurat, 12'nin tefsiri) diyor. Başkalarına göre, ism bilerek işlenen gayri meşru fiildir; zenb ise, gerek kasıtlı gerekse kasıtsız olanı belirtebilir. Görüşlerin çeşitliliği, belli bir had ötesinde anlamı son derece muğlak ve tanımdan kaçıcı mahiyette olan bu sözcüğün kesin bir tanımının neredeyse olanaksız olduğuna kanıt niteliğindedir. Bu yüzden, ümid edebileceğimiz en iyi şey, bu sözcüğü kulîanıldığı konumlarda işlerlik halinde incelemekten ibarettir. Kelimenin Kur'an'daki fiili kullanımı konusunda kaydedilecek ilk husus, Kitab'ın kanun koyucu kısımlarında dikka:i çekecek kadar sık görülmesidir. Böylece, örneğin, borçlanma içeren ticari muamelelerde tutulacak doğru yolla ilgili olarak; «Şahadeti gizli yapmayın, çünkü onu gizleyen kim ise, yemin ederim ki o kalben günahkârdır, (âsim, fiil-s.) » den mektedir. (Bakara, 283)
+#4 2 — İsm:
+
+Bu sözcüğün temel anlamı ile alâkalı olarak değişik ilim adamları tarafından değişik görüşler öne sürülmüş bulunmaktadır. Mes'ela, Muhit el-Muhit bunu haram'ın ihlali, yani meşru olmayan şeyi yapma şeklinde tanımlıyor.
+
+Müfessir El-Beydavi, «İsm, cezayı gerektiren bir zenb' dir.» (bkz. Hucurat, 12'nin tefsiri) diyor. Başkalarına göre, ism bilerek işlenen gayri meşru fiildir; zenb ise, gerek kasıtlı gerekse kasıtsız olanı belirtebilir. Görüşlerin çeşitliliği, belli bir had ötesinde anlamı son derece muğlak ve tanımdan kaçıcı mahiyette olan bu sözcüğün kesin bir tanımının neredeyse olanaksız olduğuna kanıt niteliğindedir. Bu yüzden, ümid edebileceğimiz en iyi şey, bu sözcüğü kulîanıldığı konumlarda işlerlik halinde incelemekten ibarettir. Kelimenin Kur'an'daki fiili kullanımı konusunda kaydedilecek ilk husus, Kitab'ın kanun koyucu kısımlarında dikka:i çekecek kadar sık görülmesidir. Böylece, örneğin, borçlanma içeren ticari muamelelerde tutulacak doğru yolla ilgili olarak; «Şahadeti gizli yapmayın, çünkü onu gizleyen kim ise, yemin ederim ki o kalben günahkârdır, (âsim, fiil-s.) » den mektedir. (Bakara, 283)
 
 Bundan sonraki örnek, vasiyet etme konusundaki hukuki tanzim usulüne dair:
 
@@ -2518,7 +2532,9 @@ Bir sonraki örnekte, ism'in mânâsı, haksız yere başkalarının malına sah
 
 İsm kelimesi konusunda kaydedilmesi gereken ikinci husus, bunun haram ile rabıtalı olarak da kullanıldığıdır. Yani, bir tabu'nun ihlali ism teşkil eder. Aşağıdaki âyet yasak yiyeceklerin —leş, domuz eti, kan, ve Allah'tan başkasına adak olan— sıralanmasını izliyor.
 
-«Ama kim küstahlık ve kendini bilmezlik yüzünden olmayarak (açlık yüzünden haram besin almak) zorunda kalırsa, onun için bu günah (ism) değildir. Hiç şüphe yok ki, Allah Gafur ve Bahim'dir.» (Bakara, 173) «Sana şarap ve meysir konusunda soru soracaklar. Şöyle de: «Her ikisinde büyük günah (ism, kebîr) ve insanlar için de birtakım istifadeler vardır; ama günahı fai. desinden fazladır. (Bakara, 219)
+«Ama kim küstahlık ve kendini bilmezlik yüzünden olmayarak (açlık yüzünden haram besin almak) zorunda kalırsa, onun için bu günah (ism) değildir. Hiç şüphe yok ki, Allah Gafur ve Bahim'dir.» (Bakara, 173)
+
+«Sana şarap ve meysir konusunda soru soracaklar. Şöyle de: «Her ikisinde büyük günah (ism, kebîr) ve insanlar için de birtakım istifadeler vardır; ama günahı fai. desinden fazladır. (Bakara, 219)
 
 Üçüncü olarak ism kelimesinin küfr'ün değişik cepheleri için de kullanıldığını gözlemleyebiliriz.
 
@@ -2526,11 +2542,15 @@ Bir sonraki örnekte, ism'in mânâsı, haksız yere başkalarının malına sah
 
 Kelime, putperestlik, 'şirk' ve yakıştırma 'iftira el-kezib' ile rabıtalanmaktadır :
 
-«Allah'la herbangibirşeyi bir tutan, kuşkusuz büyük bir iftira ve günah (ism) işlemiştir.* (Nisa, 48) «Gör, Allah aleyhine nasıl yalan söylüyorlar! Bu ise, yeterince aşikâr bir günahtır Cismî!» (Nisa, 50) Bu babda. bildiğimiz gibi kâfirlerin Cehennem'de özel gıdaları olan korkunç Zakkum ağacına, 'günahkârlar (âsim) ağacı» denişi, ki dolaylı şekilde âsim'in kâfir'den başkaca bir anlamı olmadığını gösterir, kaydadeğer bir noktadır.
+«Allah'la herbangibirşeyi bir tutan, kuşkusuz büyük bir iftira ve günah (ism) işlemiştir.* (Nisa, 48)
+
+«Gör, Allah aleyhine nasıl yalan söylüyorlar! Bu ise, yeterince aşikâr bir günahtır Cismî!» (Nisa, 50) Bu babda. bildiğimiz gibi kâfirlerin Cehennem'de özel gıdaları olan korkunç Zakkum ağacına, 'günahkârlar (âsim) ağacı» denişi, ki dolaylı şekilde âsim'in kâfir'den başkaca bir anlamı olmadığını gösterir, kaydadeğer bir noktadır.
 
 «Yeminle; Zakkum ağacının erimiş bakıra benzeyen ve kaynar suyun kaynaması gibi karınlarında kaynayan meyvasi, asimin gıdası olacak.» (Dühan, 43-45)
 
-3 — Hatie: Haüe'nin aşağı yukan ism ile aynı mânâyı haiz olduğunu aşağıdaki misal açıkça gösteriyor : «Kim bir hatie ya •tìa 4sm'de bulunur da onu masumların üstüne atarsa iftira ve apaçık günah (ism) altına gir. mis olur.» (Nisa, 112)
+#4 3 — Hatie:
+
+Hatie'nin aşağı yukan ism ile aynı mânâyı haiz olduğunu aşağıdaki misal açıkça gösteriyor : «Kim bir hatie ya •tìa 4sm'de bulunur da onu masumların üstüne atarsa iftira ve apaçık günah (ism) altına gir. mis olur.» (Nisa, 112)
 
 Mutaden, müfessirler bu iki sözcük arasına ayına bir hat çizmeye çalışmışlardır, örneğin, El-Beydavi'ye göre, hatie burada 'küçük günah* veya elde olmadan yapılmış tahkir demektir; ism'in mânâsı da 'büyük' günah yahut bilinçli cürümdür. Kur'an'ın kendi dili bu tür bir tefriki olduğu gibi tekzib etmektedir. Çünkü Kur'an, hatie sözcüğünü genellikle en ikrah verici dini cürümler için kullanmaktadır. Aşağıdaki misaller bu noktayı ortaya koyacaktır. «Nuh, «Ya Rabbi.» dedi, «bunlar bana isyan etti, malı da çocukları da ancak kendisinin helakini hazırlamaya ya. ramış birisine uydular, kuvvetli de bir tuzak kurup dediler ki: Sakın ilahlarınıza sırt çevirmeyesiniz. Ne Vedd'e, ne Suva'ya, ne Yeğus ve Ye'uk, ve ne de Nasr'a. İşte böylelikle birçok kişiyi yoldan çıkardılar. Sen zalimin'e sapıklıktan başka bir ihsanda bulunma!» Günahları (hatiat, çğl.) yüzünden boğuldular.» (Nuh, 21-25)
 
@@ -2548,7 +2568,9 @@ Hit ile seyyie arasındaki yakın rabıtayı tesbit eden bir örnek daha verece�
 
 «(Münafıklar) diyorlar ki: Ateş bize, birkaç gün ha. riç, dokunamayacak. Söyle: «Yo, hayır, kim kötülükte (şeyyie'de) bulunmuşsa ve her tarafından günahı (hatie) ile kuşatılmış ise, onlar Ateş Ehlidirler. Orada ebediyen kalacaklar! » (Bakara, 80-61)
 
-4 — Cürm. Bu sözcük tartışmasız zenb'in bir anlamdaşıdır. Kur'an'da çoğunlukla fiil'den türetilmiş sıfat olarak, 'cünn işleyen veya cünn işlemiş olan* anlamındaki 'mücrim' şeklinde geçmektedir, ve işaret olarak vardığı son yer, hemen her zaman küfr'dür. örneklerin incelenmesi, bu hususu olabileceği kadan ile açığa çıkarmaya yetecektir. Tekzib cürm'dür.
+#4 4 — Cürm.
+
+Bu sözcük tartışmasız zenb'in bir anlamdaşıdır. Kur'an'da çoğunlukla fiil'den türetilmiş sıfat olarak, 'cünn işleyen veya cünn işlemiş olan* anlamındaki 'mücrim' şeklinde geçmektedir, ve işaret olarak vardığı son yer, hemen her zaman küfr'dür. örneklerin incelenmesi, bu hususu olabileceği kadan ile açığa çıkarmaya yetecektir. Tekzib cürm'dür.
 
 «Sana itiraz ederlerse (kezzebu) de ki: «Rabbimizin merhameti-her yanı kuşatmışdır, ama şiddeti günahkârların (mücrimin) üzerinden uzaklaştınlamaz.» (En'am, 147) İstikbar cürm'dür.
 
@@ -2558,13 +2580,15 @@ Hit ile seyyie arasındaki yakın rabıtayı tesbit eden bir örnek daha verece�
 
 «Gör ki, cürm işleyenler (ellezine ecremu) iman eden. 1ère gülerler, onlann yanından geçtiklerinde birbirlerine gözkırpar, ve kendi dostlanna, şakalaşarak dönerlerdi! Onlan gördükleri zaman «Hakikaten yolunu şaşırmış bunlar! » derlerdi.» (Mutaffifın, 29-32)
 
-Nifak cürm'dür.
+#5 Nifak cürm'dür.
 
 «Mazeret beyan etmeyin. Siz (münafikûn) iman ettikten sonra küfre saptınız. Sizin bir kısmınızı günahkâr oldukları için (mücrimun) cezalandıracağız.» (Tevbe, 66) İftira el-kezib cürm'dür.
 
 «Allah hakkında yalan söyleyenden ya da O'nün âyetlerine yalandır diyenden daha büyük zulmde (ezlem) bulunan kimdir! Yemin ederim ki, günahkarlar (mücrimun) iflah olmayacaklar.» (Yunus, 17; ayrıca bkz. Hud, 35) Misaller hayli çoğaltılabilir. Ama şimdiki gayemiz açısından bu kadan kifayet edecektir.
 
-5 — Günah ve Haraç: Bu terimler hemen hemen ism ile anlamdaştırlar ve en fazla, Kitab'ın yasayıcı bölümlerinde kullanılmaktadırlar. Anlamlan, işleyene ceza getirecek bir günah veya cürüm gibi gözükmektedir.
+#4 5 — Günah ve Haraç:
+
+Bu terimler hemen hemen ism ile anlamdaştırlar ve en fazla, Kitab'ın yasayıcı bölümlerinde kullanılmaktadırlar. Anlamlan, işleyene ceza getirecek bir günah veya cürüm gibi gözükmektedir.
 
 «Rabbiniz'den rahmet ummak (hacc sırasında ticaret yaparak kâr etmeyi ümid etmek) size yüklenecek bir cü. rüm (günah) değildir.» (Bakara, 198)
 
