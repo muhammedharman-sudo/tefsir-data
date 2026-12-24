@@ -258,7 +258,7 @@ Onların durumunu tasvir eden âyette “korku geldiğinde... korku gittiğinde.
 
 #2 Birinci Bölüm TEŞBİH, İSTİARE, TEMSİL VE MESEL
 
-#3 1. TEŞBİH
+#1 1. TEŞBİH
 
 Kur’ân’ın i’caz sırlarından biri teşbihtir.[57] Teşbih (allegori), aralarında ya hakikaten veya mecazen münasebet bulunan şeyleri birbirine benzetmektir.[58] Teşbihte esas olan, zayıfın kuvvetliye benzet ilmesidir.
 
@@ -286,8 +286,6 @@ Bir de şu ifadelere bakalım: Gökgürültüsü sanki havada gezen bulutların 
 
 Teşbih müşebbehün bih itibariyle de “hissî ve aklî” olmak üzere ikiye ayrılır. “Sen güneş gibisin.” ifadesi hissî bir teşbihtir, “Cehalet ölüm gibidir.” ifadesi ise aklî bir benzetmedir. Cehennem zakkumundan bahseden âyette “o ağacın tomurcukları şeytanların başları gibidir” (Saffat, 37/65) denilmesi ise vehmî bir benzetmedir. ( Teşbih-i muhayyel).[70] Yani hariçte ve vaki’de insanlar böyle bir şey görmemekle beraber, zihnen ve hayalen böyle bir ifadeyi tasavvur edebilmektedirler.
 
-#4 Kurandan teşbihler
-
 Kur’ân-ı Kerîm’in bazı teşbihleri din düşmanlarınca saptırılarak İslâm’a saldırıda kullanılmak istenir. Bunlardan biri şu âyettir:
 
 “Kadınlarınız sizin için bir harstır.”(Bakara, 2/223)
@@ -314,7 +312,7 @@ Edevatu’t-Teşbih ve Delalatuha ve İstimalatuha fi’l-Kur’âni’l-Kerim, 
 
 Cahiliye Şiirinde ve Kur’ân’da Benzetme, İsmail Durmuş
 
-#3 2. İSTİARE
+#1 2. İSTİARE
 
 Kelimeler ya gerçekten vaz’olundukları anlamda veya, vaz’olundukları mana dışında kullanılırlar. Birincisine “hakikat”, ikincisine “mecaz” adı verilir.[73] Mesela, “ bülbül” kelimesini kuş için kullandığımızda “hakikat”, güzel sesli biri hakkında kullandığımızda “mecaz”dır.
 
@@ -360,7 +358,7 @@ Manayı bir takım deyimlerle anlatmak söze letafet kazandırır. “Deyimsiz b
 
 Sosyal hayatta karşılaştığımız bazı istiarelere bu atf-ı nazardan sonra, Kur’ân âyetlerinden bazı misallerle konuyu açmak istiyoruz:
 
-a. Tek Başına Bir Ümmet
+#4 a. Tek Başına Bir Ümmet
 
 “Muhakkak ki İbrahim başlıbaşına bir ümmet idi.” (Nahl, 16/120)
 
@@ -370,7 +368,7 @@ a) “Ben seni insanlara imam (önder) yapacağım.” (Bakara, 2/124) âyetinin
 
 b) Bütün hayır sıfatlarında kemâlde olması, diğer insanlarda bütünden birer parça olarak görülen güzellikleri kendinde toplaması cihetiyle tek başına bir ümmet gibi olması. Çünkü, “Bütün âlemi bir fertte toplamak, Allah’ın kudretine hiç de zor değildir.”[89]
 
-b. Kalb-i Selim Hediyesi
+#4 b. Kalb-i Selim Hediyesi
 
 “O Rabbine selim bir kalp ile geldi.” (Saffat, 37/84)
 
@@ -378,13 +376,13 @@ Hz. İbrahim’den bahseden bu âyet, O’nun mümtaz bir yönüne dikkat çeker
 
 Kur’ân-ı Kerîm’de selim kalbden bahseden iki âyet vardır.[91] Her iki âyetin de Hz. İbrahim’le ilgili oluşu, gerçekten manidardır.
 
-c. Efendisinden Kaçan Köle
+#4 c. Efendisinden Kaçan Köle
 
 “Şüphesiz Yunus da gönderilen peygamberlerden idi. Bir vakit dolu gemiye kaçmıştı...!” (Saffat, 37/139-140)
 
 Âyetler Hz. Yunus’un hayatının mühim bir olayından bahsetmekte. Otuzüç yıl Ninova’da kavmine tebliğde bulunan Hz.Yunus, onların dinlememesi üzerine, daha İlahî izin gelmeden bir gemiye biner, şehri terkeder. Âyette bu terkediş, (ebeqa) ile ifade edilmiştir. Bu ise, kölenin efendiden kaçmasını anlatmaktadır.[92]
 
-d. Susan Öfke
+#4 d. Susan Öfke
 
 “Vakta ki, Musa’dan gazap sustu...” (A’raf, 7/154)
 
@@ -392,7 +390,7 @@ Tur’dan dönen Hz. Musa, kavmini bir buzağı heykeline tapıyor görünce, so
 
 Muaviye b. Gurre, öfkenin susmasını anlatan (sekete) ifadesini, (sekene) şeklinde okumuş, ama bu kıraatte, diğerindeki hareketliliği, parlaklığı görmek mümkün değildir.[94] “Sekene” kelim esi, sükunet bildirir, öfkenin yatışmasını anlatır. “Sekete” kelimesi ise, “sustu” anlamında olup, o ana kadar çok şeyler söylediğini çağrıştırır.
 
-e. Şaşkın Seyyahlar
+#4 e. Şaşkın Seyyahlar
 
 “Görmez misin onlar her vadide şaşkın şaşkın dolaşırlar.” (Şuara, 26/225)
 
@@ -400,7 +398,7 @@ e. Şaşkın Seyyahlar
 
 Râzî, âyetin ifadelerinin “ben bir vadide sen bir vadide” deyişimiz misali, onların muhtelif yollarda olduklarını beyan ettiğini söyler. Çünkü şairler, bakarsın birşeyi zem’den sonra medhe başlarlar veya medihten zemme geçerler. Bazen de birini tahkir ederler, sonra tazim gösterirler. Veya tazim ettiklerini bir başka sefer tahkir ederler.[97]
 
-f. Dinden Pay
+#4 f. Dinden Pay
 
 “İşlerini aralarında pay ettiler.”
 
@@ -410,7 +408,7 @@ f. Dinden Pay
 
 Yani, bütün dinlerde ihtilaf tarihî bir realitedir. Hemen her dinde pek çok fırka, hizip ortaya çıkmıştır. Bunların herbiri aynı dine mensup kişiler olmakla beraber, dini algılayışları farklı farklı olmuştur.
 
-g. Kader Kuşu
+#4 g. Kader Kuşu
 
 “Her insanın “tair”ini boynunda kendine taktık...” (İsrâ, 17/13)
 
@@ -418,13 +416,13 @@ Türkçe mealini vermekte zorlandığımız ve başkalarının da zorlandıklar�
 
 Veya âyet Farsça “ baht” denilen o kişinin kaderden payını anlatmaktadır. Allah insanları yaratıp herbirine belli bir miktar akıl, ilim, ömür, rızık, saadet, şekavet vermiştir. İnsanın bu miktarı aşması ve ondan inhiraf etmesi mümkün değildir. Buna göre, sanki bu mukadd erat (takdir olunan şeyler), o insana doğru uçmaktadır.[102]
 
-h. Yüksekten Düşenler
+#4 h. Yüksekten Düşenler
 
 “Benim kime gazabım inerse, o uçuruma gider.” (Tâhâ, 81)
 
 İsrailoğullarına müteveccih bu ilahî beyanda “uçuruma gider” manası, âyette.... “hevâ” ile ifade edilmiştir. Bu ifade “helak olur” manasını tazammun eder. Ancak bu helak oluş, dağ gibi yüksek bir yerden düşüp perişan olmak tarzındadır.[103]
 
-ı. Alevlenen Saç
+#4 ı. Alevlenen Saç
 
 “Ya Rabbi dedi, işte ben... Artık kemik gevşedi benden. Baş bembeyaz alev aldı...” (Meryem, 19/4)
 
@@ -432,7 +430,7 @@ h. Yüksekten Düşenler
 
 Âyetlerden verdiğimiz bu misallerden öyle anlaşılıyor ki, istiare yoluyla kullanılan bir kelime muhatabın zihnini harekete geçirmekte, hayalini kanatlandırmakta, onu bambaşka ufuklara götürmektedir.
 
-#3 3. TEMSİL
+#1 3. TEMSİL
 
 Bazıları teşbih ve temsil arasında bir fark görmez.[105] Ancak, manada yakınlık aynı anlamı taşımayı gerektirmediğinden, genelde bir ayrım cihetine gidilmiştir.
 
@@ -552,7 +550,7 @@ Temsil ile delil getirmek Kur’ân’da sıkça görülen bir durumdur. Mesela,
 
 Verilen öğüt, temsille desteklenirse daha kalıcı ve etkileyici olur. Mesela H z. Lokman oğluna “(büyüklerin yanında) yüksek sesle konuşma” dedikten sonra “çünkü der, seslerin en çirkini merkebin sesidir.” (Lokman, 31/19)
 
-#4 1. Temsilden Hakikate
+#2 1. Temsilden Hakikate
 
 “Kelimeler cama benzer; görmeye yardım etmedikleri zaman görüşe engel olurlar.”[144] Hakikatleri anlatmakta güzel bir vasıta olan teşbih ve temsil, bazan muhataplarca doğrudan hakikat zannedilir. Halbuki, teşbih ve temsil hakikata şeffaf bir cam veya ayna olmalıdır. Camdan bakılınca arkası görülür, aynaya bakılınca aynanın kendisi değil, orada temessül edene nazar edilir.
 
@@ -560,7 +558,7 @@ Durum böyleyken bazıları camın arkasını görmemiş, aynadakine bakmak yeri
 
 Müşebbihe ile ilgili bazı misaller müteşabihatta ele alınacaktır. Burada birkaç misalle konuyu açmakta yarar görüyoruz:
 
-a. İlk Kadının Yaratılışı
+#5 a. İlk Kadının Yaratılışı
 
 Konunun belki en çarpıcı misali Tevrat’ta Hz. Havva’nın yaratılışı anlatılırken, onun Hz. Âdem’in kaburga kemiğinden yaratıldığının söylenmesidir: “Rab Allah, adamın (Âdem’in) üzerine derin uyku getirdi ve o uyudu. Ve onun kaburga kemiklerinden birini aldı ve yerini etle kapadı. Rab Allah, adamdan aldığı kaburga kemiğinden bir kadın yaptı.”[146]
 
@@ -574,17 +572,17 @@ Hz. Peygamber (sallallahu aleyhi ve sellem), kadının eğe kemiğinden yaratıl
 
 Sabbağ, hadisi “parlak bir teşbih” olarak yorumlar. Kadındaki bu tabiattan kurtuluş söz konusu olamaz. Bunu bilen ve rıza gösteren mutlu yaşar. Allah’ın koyduğu tabiatı değiştirmeye kalkan ise, kadını kırmış olur, iş boşanmaya kadar varır.[152]
 
-b. Mü’minlerin Anneleri
+#5 b. Mü’minlerin Anneleri
 
 Kur’ân-ı Kerîm Hz. Peygamber’in (s.a.s.) hanımlarını mü’minlerin anneleri olarak niteler.[153] Şüphesiz onların mü’minlerin anneleri olmaları her cihetle olmayıp bazı hükümlerdedir. Mesela, anneyle evlenmek haram olduğu gibi, Hz. Peygamber’in hanımlarıyla da evlenmek haramdır. Anneye hürmet göstermek gerektiği gibi, onlara da hürmet göstermek vaciptir. Bundan dolayı âyet beliğ bir teşbih olarak değerlendirilmiştir.[154]
 
-c. Beyaz İplik-Siyah İplik
+#5 c. Beyaz İplik-Siyah İplik
 
 “Fecrin beyaz ipliği siyah iplikten sizce seçilinceye kadar yiyin, için..” (Bakara, 2/187)
 
 Sahabeden Adiyy b. Hatem Hz. Peygamber’le (s.a.s.) sohbet ederken, bu âyetin gereğince yanında beyaz ve siyah iki iplik bulundurduğunu, bunlar birbirinden ayrılıncaya kadar sahur yaptığını söyler. Hz. Peygamber, Adiyy’in bu sözlerine tebessüm eder, âyetin anlatt ığının gündüzün beyazlığı ve gecenin siyahlığı olduğunu bildirir.[155]
 
-d. Dünyada da Kör Ahirette de
+#5 d. Dünyada da Kör Ahirette de
 
 “Kim burada (dünyada) kör ise, ahirette de kördür ve yolca daha sapıktır.” (İsrâ, 17/72)
 
@@ -594,13 +592,13 @@ Rivayet edilir ki, âmâ bir zat, Kur’ân’da mecaz ve istiarenin varlığın
 
 “Gerçek şu ki, gözler kör olmaz. Lakin, sinelerdeki kalbler kör olur.” (Hac, 22/46) âyeti bu noktada bize rehberlik etmektedir. Zira, Kur’ân’ın bir kısmı bir kısmını tefsir eder.[158]
 
-e. Semadaki Dağlar
+#5 e. Semadaki Dağlar
 
 “... Allah semadan, ondaki dağlardan bir dolu indiriyor da onu dilediğine isabet ettiriyor...” (Nûr, 24/43)
 
 Âyetin açıklamasında bazı ehl-i tefsir semada buzdan dağlar olduğunu söylemişse de,[159] âyeti bedii bir istiare olarak yorumlamak Kur’ân’ın belağatına daha uygun olacaktır. Zira, yağmurun geldiği dağlar hem renk, hem rutubet, hem de soğukluk itibariyle dağlara benzemektedir.[160] Keza, o bulut yığınları büyüklük ve azamette yerdeki dağlardan geri değildir.
 
-f. Necis İnsanlar
+#5 f. Necis İnsanlar
 
 “Ey iman edenler! Müşrikler ancak necistirler. Artık bu yıllarından sonra Mescid-i Haram’a yaklaşmasınlar..” (Tevbe, 9/28)
 
@@ -612,11 +610,11 @@ En büyük pislik olan şirke ve şirkten kaynaklanan ve herbiri birer pislik ol
 
 “Habisat habisler içindir.” (Nûr, 24/26) âyetinin hükmünce, pis bir iç dünyaya sahip olan kâfirler ve müşrikler, pis şeylerden lezzet alırlar. Mesela, sütü değil şarabı severler, nikahı değil zinayı seçerler, helalden değil haramdan kazanırlar.
 
-#4 2. Temsil ve İrşat
+#2 2. Temsil ve İrşat
 
 İnsan çok zengin bir his dünyasına sahiptir. Sevinç, ümit, rağbet gibi teşvik edici; korkmak, çekinmek ürpermek gibi sakındırıcı; hoşlanmak, sevmek, kutsal tanımak gibi meylettirici hisleri vardır. Başarılı bir terbiyeci, kamil bir mürşid bütün bu hislere hitap etmes ini bilmelidir.[163] Kur’ân âyetlerine baktığımızda insanın bu pek zengin his dünyasının ihmal edilmediğini görürüz. Konunun belki de en çarpıcı misalini, Kur’ân’ın Allah yolunda infaka teşvikinde görebiliriz. Bakara sûresinde 261. âyetten 266. âyete kadarki bölümde ardarda dört temsil vardır. Bu temsiller, Allah yolunda vermenin kat kat mükafatını, minnet ve eza ile vermenin neticesini gayet müessir bir şekilde anlatmaktadır. Şöyle ki:
 
-A. Bire Yediyüz Mahsul
+#5 A. Bire Yediyüz Mahsul
 
 “Mallarını Allah yolunda infak edenlerin meseli, bir dane meseli gibidir ki, yedi başak bitirmiş. Her başakta yüz dane... Allah dilediğine daha da katlar. Allah Vasi’dir, Alim’dir.” (Bakara, 2/261)
 
@@ -624,7 +622,7 @@ A. Bire Yediyüz Mahsul
 
 Âyet, şu manaya da işaret etmektedir: İnsanlar fesadı bertaraf edip ziraat ilmini ilerletecek olurlarsa, bu kadar mahsul alabilirler. O zaman “yeryüzünün erzakı bize yetişmiyor” diye kavga etmezler, “yetişmeyecek” diye ümitsizliğe düşmezler. Lakin misale dalıp da asıl maksadı unutmamak gerekir. Maksat buğday toplamak değil, onları yerinde “fî sebilillah” (Allah yolunda) sarfetmektir. Bu ekinin hasılatı ise, asıl cennette biçilecektir.[164]
 
-b. Kayaya Yağan Yağmur
+#5 b. Kayaya Yağan Yağmur
 
 “Ey iman edenler! Sadakalarınızı minnet ve eza (başa kakmak-gönül kırmak) ile boşa çıkarmayın! O kimse gibi ki, insanlara gösteriş için malını dağıtır da, ne Allah’a inanır, ne ahiret gününe... Onun meseli, bir kaya meseline benzer ki, üzerinde biraz toprak var. Derken şiddetli bir sağnak üzerine iner de onu büsbütün topraktan mahrum bırakır... Öyleler kazandıklarından hiçbir şey istifade edemezler. Allah, kâfirler güruhunu doğru yola çıkarmaz.” (Bakara, 2/264)
 
@@ -632,7 +630,7 @@ Muhtaç insanlara yapılan yardım, minnetsiz, eziyetsiz yapılmalıdır. Başa 
 
 İşte, minnet ve eziyetle verilen bir sadaka, böyle bir taş üstüne atılmış tohum gibi zayi olur, gider.[165]
 
-c. Tepedeki Bahçe
+#5 c. Tepedeki Bahçe
 
 “Allah’ın rızasını aramak ve kendilerini Allah yolunda sabit kılmak için mallarını infak edenlerin meseli ise, bir tepedeki güzel bir bahçenin haline benzer ki, kuvvetli bir sağnak düşmüş de mahsulünü iki kat/ kat kat vermiştir. Bir sağanak düşmese bile, ona az bir çisinti de yeter. Allah yaptıklarınızı görendir.” (Bakara, 2/265)
 
@@ -640,7 +638,7 @@ Bir önceki temsilde veren, fakat minnet ve eza edenlerin hali anlatılmıştı.
 
 Hem minnet ve eziyet edenler, hem de Allah’ın rızasını arayanlar birşeyler vermektedir. Fiil aynı olmakla beraber netice bir değildir.
 
-d. Kavrulan Bahçe
+#5 d. Kavrulan Bahçe
 
 “Sizden biri arzu eder mi ki, kendisinin hurmalar ve üzümlerden bir bahçesi olsun (ağaçların) altından nehirler akmakta, bahçe içinde her türlü mahsüller var. Ve kendisine ihtiyarlık çöksün. Ayrıca bakıma muhtaç bir takım zürriyeti (yavrucakları) olsun. Derken o bahçeye ateşli bir bora isabet etsin de, o bahçe yanıversin. İşte Allah âyetlerini böyle anlatıyor, gerek ki düşünesiniz.” (Bakara, 2/266)
 
@@ -652,7 +650,7 @@ Hz. Ömer, sahabeye bu âyetten sorar. “Allahu a’lem” (Allah bilir) derler
 
 Beydâvî, âyetin genel muhtevası hakkında şu yorumu yapar: Âyet, sırrıyla melekut âleminde cevelan edip, fikren Cenab-ı Hakk’a yükselen birinin, gerisin geriye dönerek Allah’tan başkalarına iltifat ile çalışmasını heba etmesini temsil etmektedir.[169]
 
-#5 3. Temsil ve Cedel
+#2 3. Temsil ve Cedel
 
 Ehl-i imanla ehl-i küfür arasında çeşitli şekillerde devam edegelen mücadele, temsil alanında da cereyan etmektedir. Kur’ân’ın ilk muhatabı olan Hz. Peygamber (s.a.s.) devrinde, O’nu zor durumda bırakmak için her türlü metodu deneyen ve her fırsatı kollayan müşrikler, Hz. İsa’dan bahis açılıp Hristiyanların O’na ibadet ettikleri medar-ı bahs olunca, buradan kendilerine bir pay çıkararak, aslında aleyhlerine olan durumu lehlerine göstermek isterler. Yani, “O’na ibadet edildiğine göre bizim ilahlarımıza hayli hayli ibadet edilir.” derler. Bu münasebetle şu âyetler iner:[170]
 
@@ -678,7 +676,7 @@ Araplar casusa “ayn: göz” dedikleri gibi, her söyleneni dinleyip kanan sad
 
 Âyette onların ayıplamak niyetiyle söyledikleri “kulak” ifadesi, başka bir mecraya kaydırılarak muhataplar ilzam edilmiştir. Yani, “Evet O bir kulaktır. Lakin ne güzel kulaktır. Hayır ve rahmet kulağıdır. Bunlardan başkasını işitmez.”[176]
 
-#4 4. Temsil ve Sembolik Anlatım
+#2 4. Temsil ve Sembolik Anlatım
 
 Temsili bir nevi sembolik anlatım olarak görebiliriz. Mesela, ilim nur ile, cehalet karanlık ile, bilginler yıldızlarla, nifak bukelemun ile, cesaret arslan ile... sembolize edilir. Bunlara baktığımızda, benzetilen şeylerin benzeyen şeyleri hatıra getirdiklerini görürüz.
 
