@@ -280,59 +280,81 @@
     kartListesi().forEach((k) => {
       const m = K.meta[k.url];
       const d = K.durum[k.url];
-      const kart = el('div', 'kut-kart');
-      const ana = el('div', 'kut-kart-ana');
-      ana.appendChild(el('div', 'kut-kart-ad', k.ad));
+      const mesgul = d === 'indiriliyor' || d === 'hazirlaniyor';
+      const kart = el('div', 'kut-kare');
+      const ust = el('div', 'kut-kare-ust');
+      ust.appendChild(el('span', 'kut-kare-kat', kategoriOf(k)));
+      if (favHepsi()[k.url]) ust.appendChild(el('span', 'kut-kare-fav', '⭐'));
+      const mn = el('button', 'kut-kare-menu', '⋯'); mn.title = 'Seçenekler';
+      mn.onclick = (e) => { e.stopPropagation(); kartMenu(k); };
+      ust.appendChild(mn);
+      kart.appendChild(ust);
+      kart.appendChild(el('div', 'kut-kare-ad', k.ad));
+      const yz = yazarOf(k);
+      if (yz) kart.appendChild(el('div', 'kut-kare-yazar', yz));
       let alt = '';
       if (d === 'indiriliyor') alt = '⏳ İndiriliyor…';
-      else if (d === 'hazirlaniyor') alt = '⚙ Hazırlanıyor (başlıklar ve âyetler çıkarılıyor)…';
+      else if (d === 'hazirlaniyor') alt = '⚙ Hazırlanıyor…';
       else if (d) alt = '⚠ ' + d;
       else if (m) {
         const konum = konumOku(k.url);
         const yuzde = konum && m.paraSay ? Math.min(100, Math.round((konum.pi / m.paraSay) * 100)) : 0;
-        alt = m.baslikSay + ' başlık · ' + m.atifSay + ' âyet atfı · ' + boyutYaz(m.boyut) + (yuzde && !okunduMu(k.url) ? ' · %' + yuzde + ' okundu' : '');
-      } else alt = 'Henüz indirilmedi — dokunarak indir';
-      const altEl = el('div', 'kut-kart-alt' + (d && d !== 'indiriliyor' && d !== 'hazirlaniyor' ? ' kut-hata' : ''), alt);
-      ana.appendChild(altEl);
-      ana.appendChild(el('div', 'kut-kart-kat', kategoriOf(k)));
+        alt = m.baslikSay + ' başlık' + (yuzde && !okunduMu(k.url) ? ' · %' + yuzde : '');
+      } else alt = 'İndirmek için dokun';
+      kart.appendChild(el('div', 'kut-kare-alt' + (d && !mesgul ? ' kut-hata' : ''), alt));
       if (m && !d) {
         const okundu = okunduMu(k.url);
         const kn = konumOku(k.url);
         const oran = okundu ? 100 : (kn && m.paraSay ? Math.min(100, Math.round((kn.pi / m.paraSay) * 100)) : 0);
-        if (okundu) ana.appendChild(el('div', 'kut-okundu-rozet', '✅ Okundu'));
-        if (oran > 0) { const cubuk = el('div', 'kut-ilerleme'); const dolu = el('div', 'kut-ilerleme-dolu' + (okundu ? ' tam' : '')); dolu.style.width = oran + '%'; cubuk.appendChild(dolu); ana.appendChild(cubuk); }
+        if (oran > 0) { const cubuk = el('div', 'kut-ilerleme'); const dolu = el('div', 'kut-ilerleme-dolu' + (okundu ? ' tam' : '')); dolu.style.width = oran + '%'; cubuk.appendChild(dolu); kart.appendChild(cubuk); }
+        if (okundu) ust.insertBefore(el('span', 'kut-kare-ok', '✅'), mn);
       }
-      if (m && m.rapor) {
-        const r = m.rapor;
-        const sorun = (r.eslesmeyenBaslik || []).length + (r.supheli || []).length + (r.eksikDipnotTanimi || 0) + (m.bozuk || 0);
-        if (sorun) ana.appendChild(el('div', 'kut-kart-uyari', '⚠ ' + sorun + ' dikkat edilecek nokta (ⓘ)'));
-      }
-      ana.onclick = () => { if (d === 'indiriliyor' || d === 'hazirlaniyor') return; kitapAc(k); };
-      kart.appendChild(ana);
-      const yan = el('div', 'kut-kart-yan');
-      if (m) {
-        const i = el('button', 'kut-mini', 'ⓘ'); i.title = 'Kitap sağlık raporu';
-        i.onclick = (e) => { e.stopPropagation(); saglikAc(k); };
-        yan.appendChild(i);
-      }
-      if (m) {
-        const ok = el('button', 'kut-mini', okunduMu(k.url) ? '✅' : '☑'); ok.title = 'Okundu olarak işaretle';
-        ok.onclick = (e) => { e.stopPropagation(); okunduToggle(k.url); listeCiz(); };
-        yan.appendChild(ok);
-      }
-      const fv = el('button', 'kut-mini', favHepsi()[k.url] ? '⭐' : '☆'); fv.title = 'Favori';
-      fv.onclick = (e) => { e.stopPropagation(); favToggle(k.url); listeCiz(); };
-      yan.appendChild(fv);
-      const kt = el('button', 'kut-mini', '🏷'); kt.title = 'Kategori: ' + kategoriOf(k);
-      kt.onclick = (e) => { e.stopPropagation(); kategoriSec(k); };
-      yan.appendChild(kt);
-      const g = el('button', 'kut-mini', '⟳'); g.title = m ? 'GitHub\'dan güncelle' : 'İndir';
-      g.onclick = (e) => { e.stopPropagation(); kitapIndir(k); };
-      yan.appendChild(g);
-      kart.appendChild(yan);
+      kart.onclick = () => { if (mesgul) return; kitapAc(k); };
       kartKap.appendChild(kart);
     });
     if (!kartKap.children.length) kartKap.appendChild(el('div', 'kut-bos-yazi', 'Bu filtreyle kitap bulunamadı.'));
+  }
+
+  // ── Kart menüsü (⋯) ──
+  function kartMenu(k) {
+    const m = K.meta[k.url];
+    const kap = el('div', 'kut-menu');
+    const oge = (ik, t, f) => { const b = el('button', 'kut-menu-oge'); b.appendChild(el('span', 'kut-menu-ik', ik)); b.appendChild(el('span', null, t)); b.onclick = () => { sheetKapat(); f(); }; kap.appendChild(b); };
+    oge(favHepsi()[k.url] ? '⭐' : '☆', favHepsi()[k.url] ? 'Favoriden çıkar' : 'Favoriye ekle', () => { favToggle(k.url); listeCiz(); });
+    if (m) oge(okunduMu(k.url) ? '✅' : '☑', okunduMu(k.url) ? 'Okundu işaretini kaldır' : 'Okundu olarak işaretle', () => { okunduToggle(k.url); listeCiz(); });
+    oge('🏷', 'Kategori: ' + kategoriOf(k), () => kategoriSec(k));
+    oge('✍', yazarOf(k) ? 'Yazar: ' + yazarOf(k) : 'Yazar adı ekle', () => yazarDuzenle(k));
+    if (m) oge('ⓘ', 'Kitap sağlık raporu', () => saglikAc(k));
+    oge('⟳', m ? 'GitHub\'dan güncelle' : 'İndir', () => kitapIndir(k));
+    sheetAc(k.ad, kap);
+  }
+
+  // ── Yazar adı (kitap başına, kullanıcı girer; yedeğe dahil) ──
+  const YAZAR_ANAHTAR = 'kut_yazar_v1';
+  const yazarHepsi = () => jsonOku(YAZAR_ANAHTAR, {});
+  const yazarOf = (k) => String(yazarHepsi()[k.url] || '').trim();
+  function yazarYaz(k, v) { const h = yazarHepsi(); v = String(v || '').trim(); if (v) h[k.url] = v; else delete h[k.url]; lsYaz(YAZAR_ANAHTAR, JSON.stringify(h)); }
+  function yazarDuzenle(k) {
+    const v = window.prompt('Yazar adı (boş bırakırsan silinir):', yazarOf(k));
+    if (v === null) return;
+    yazarYaz(k, v); listeCiz();
+  }
+  // Tüm kitaplar için toplu yazar girişi
+  function yazarlarAc() {
+    const kap = el('div', 'kut-yazarlar');
+    kap.appendChild(el('div', 'kut-yardim', 'Her kitabın yazarını yaz; yazdıkça kendiliğinden kaydedilir. Kartlarda kitap adının altında görünür, aramada da bulunur.'));
+    const ara = el('input', 'kut-ara-kutu'); ara.type = 'search'; ara.placeholder = '🔎 Kitap ara…'; kap.appendChild(ara);
+    const liste = el('div', 'kut-yazar-liste'); kap.appendChild(liste);
+    const satirlar = K.liste.slice().sort((a, b) => String(a.ad).localeCompare(String(b.ad), 'tr', { sensitivity: 'base', numeric: true })).map((k) => {
+      const sat = el('label', 'kut-yazar-sat');
+      sat.appendChild(el('span', 'kut-yazar-ad', k.ad));
+      const inp = el('input', 'kut-yazar-inp'); inp.type = 'text'; inp.placeholder = 'Yazar adı'; inp.value = yazarOf(k);
+      inp.onchange = () => { yazarYaz(k, inp.value); listeCiz(); };
+      sat.appendChild(inp); liste.appendChild(sat);
+      return { k, sat };
+    });
+    ara.oninput = () => { const q = kucuk(ara.value.trim()); satirlar.forEach((x) => { x.sat.style.display = !q || kucuk(x.k.ad).indexOf(q) >= 0 ? '' : 'none'; }); };
+    sheetAc('✍ Kitap yazarları', kap);
   }
 
   // ── Liste araçları: arama, sıralama, kategori, favori, "okumaya devam" ──
@@ -359,13 +381,14 @@
   function kartListesi() {
     const ay = ayarOku(), fav = favHepsi();
     let l = K.liste.slice();
-    if (_arama.trim()) { const q = kucuk(_arama.trim()); l = l.filter((k) => kucuk(k.ad).indexOf(q) >= 0 || kucuk(kategoriOf(k)).indexOf(q) >= 0); }
+    if (_arama.trim()) { const q = kucuk(_arama.trim()); l = l.filter((k) => kucuk(k.ad).indexOf(q) >= 0 || kucuk(kategoriOf(k)).indexOf(q) >= 0 || kucuk(yazarOf(k)).indexOf(q) >= 0); }
     if (ay.kat === '⭐ Favoriler') l = l.filter((k) => fav[k.url]);
     else if (ay.kat !== 'Tümü') l = l.filter((k) => kategoriOf(k) === ay.kat);
     const ilerleme = (k) => { const kn = konumOku(k.url), m = K.meta[k.url]; return kn && m && m.paraSay ? kn.pi / m.paraSay : -1; };
     const sonOkunan = (k) => { const kn = konumOku(k.url); return kn && kn.t ? kn.t : 0; };
     if (ay.sira === 'ad') l.sort((a, b) => String(a.ad).localeCompare(String(b.ad), 'tr', { sensitivity: 'base', numeric: true }));
     else if (ay.sira === 'ad-ters') l.sort((a, b) => String(b.ad).localeCompare(String(a.ad), 'tr', { sensitivity: 'base', numeric: true }));
+    else if (ay.sira === 'yazar') l.sort((a, b) => { const x = yazarOf(a), y = yazarOf(b); if (!x !== !y) return x ? -1 : 1; return x.localeCompare(y, 'tr', { sensitivity: 'base' }) || String(a.ad).localeCompare(String(b.ad), 'tr', { sensitivity: 'base', numeric: true }); });
     else if (ay.sira === 'son') l.sort((a, b) => sonOkunan(b) - sonOkunan(a));
     else if (ay.sira === 'ilerleme') l.sort((a, b) => ilerleme(b) - ilerleme(a));
     else if (ay.sira === 'boyut') l.sort((a, b) => ((K.meta[b.url] || {}).boyut || 0) - ((K.meta[a.url] || {}).boyut || 0));
@@ -380,10 +403,10 @@
     const ay = ayarOku();
     if (!arac) {
       arac = el('div', 'kut-arac'); arac.id = 'kut-arac';
-      const ara = el('input', 'kut-ara-kutu'); ara.type = 'search'; ara.id = 'kut-ara-kutu'; ara.placeholder = '🔎 Kitap ara…'; ara.value = _arama;
+      const ara = el('input', 'kut-ara-kutu'); ara.type = 'search'; ara.id = 'kut-ara-kutu'; ara.placeholder = '🔎 Kitap veya yazar ara…'; ara.value = _arama;
       ara.oninput = () => { _arama = ara.value; listeCiz(); };
       const sec = el('select', 'kut-sira-sec'); sec.id = 'kut-sira-sec';
-      [['ad', 'A → Z'], ['ad-ters', 'Z → A'], ['son', 'Son okunan'], ['ilerleme', 'İlerleme'], ['boyut', 'Boyut'], ['eklenme', 'Ekleme sırası']].forEach(([v, t]) => { const o = el('option', '', t); o.value = v; sec.appendChild(o); });
+      [['ad', 'A → Z'], ['ad-ters', 'Z → A'], ['yazar', 'Yazara göre'], ['son', 'Son okunan'], ['ilerleme', 'İlerleme'], ['boyut', 'Boyut'], ['eklenme', 'Ekleme sırası']].forEach(([v, t]) => { const o = el('option', '', t); o.value = v; sec.appendChild(o); });
       sec.onchange = () => { ayarYaz({ sira: sec.value }); listeCiz(); };
       const ust = el('div', 'kut-arac-ust'); ust.appendChild(ara); ust.appendChild(sec);
       arac.appendChild(ust);
@@ -404,6 +427,7 @@
       b.onclick = () => { ayarYaz({ kat: c }); listeCiz(); };
       cip.appendChild(b);
     });
+    { const yz = el('button', 'kut-cip', '✍'); yz.title = 'Yazar adlarını gir'; yz.onclick = yazarlarAc; cip.appendChild(yz); }
     { const yn = el('button', 'kut-cip', '⚙️'); yn.title = 'Kategorileri düzenle'; yn.onclick = kategoriYonet; cip.appendChild(yn); }
     // "Okumaya devam" — son açılan 3 kitap (arama/filtre yokken)
     const dv = $('kut-devam'); dv.innerHTML = '';

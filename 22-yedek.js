@@ -7,13 +7,13 @@
   const SIFIR = /(token|pat$|api[_-]?key|gemini|github_|sifre|parola|secret)/i;
   const AD = [
     'kumeler', 'okunanlar', 'favori_ayetler', 'kume_merkezi_v1', 'kut_notlar_v1', 'kavramlar_v1', 'bolum_hedefleri', 'kisitel_temalar',
-    'nd_v1', 'oa_v1', 'oa_kartlar_v1', 'kut_kat_v1', 'kut_katad_v1', 'kut_katek_v1', 'kut_fav_v1', 'oi_v1', 'vurgular_v1', 'kutuphane_kaynaklar', 'tefsir_kaynaklar', 'alim_tefsir_kaynaklari2', 'ozel_ceviri_kaynaklari', 'ozel_arapca_kaynaklari',
+    'nd_v1', 'oa_v1', 'oa_kartlar_v1', 'kut_kat_v1', 'kut_katad_v1', 'kut_katek_v1', 'kut_fav_v1', 'kut_yazar_v1', 'kk_yazar_v1', 'oi_v1', 'vurgular_v1', 'kutuphane_kaynaklar', 'tefsir_kaynaklar', 'alim_tefsir_kaynaklari2', 'ozel_ceviri_kaynaklari', 'ozel_arapca_kaynaklari',
     'secili_meal_yazari', 'tt_ayar_v1', 'tt_meal_yazari', 'tk_mod', 'tk_gorunum', 'tk_sira', 'tk_acik', 'tk_klasor', 'oi_sure', 'ka_son_klasor',
     'kut_fs', 'kv_sira', 'kv_oku_sec', 'kb_yz_kaynak', 'okumaMod', 'fontBoyut', 'arFontBoyut', 'yaziBoyut', 'tema', 'notlarYaziBoyut', 'notOkumaFs', 'notOkumaFont', 'notOkumaArFs', 'notBgRenk'
   ];
   const ONEK = ['kumeOzel_', 'an_', 'ia_', 'sn_'];
   const KATEGORI = [
-    ['Not Defteri', ['nd_v1']], ['Kartlar ve okuma ayarı', ['oa_kartlar_v1', 'oa_v1']], ['Kütüphane düzeni', ['kut_kat_v1', 'kut_katad_v1', 'kut_katek_v1', 'kut_fav_v1']], ['Kitap notları ve vurgular', ['kut_notlar_v1', 'vurgular_v1']], ['Küme ve klasörler', ['kume_merkezi_v1', 'kumeler', 'kumeOzel_', 'bolum_hedefleri', 'okunanlar']],
+    ['Not Defteri', ['nd_v1']], ['Kartlar ve okuma ayarı', ['oa_kartlar_v1', 'oa_v1']], ['Kütüphane düzeni', ['kut_kat_v1', 'kut_katad_v1', 'kut_katek_v1', 'kut_fav_v1', 'kut_yazar_v1', 'kk_yazar_v1']], ['Kitap notları ve vurgular', ['kut_notlar_v1', 'vurgular_v1']], ['Küme ve klasörler', ['kume_merkezi_v1', 'kumeler', 'kumeOzel_', 'bolum_hedefleri', 'okunanlar']],
     ['Kayıtlı âyetler', ['favori_ayetler', 'ka_son_klasor']], ['Okuma izi', ['oi_v1', 'oi_sure']], ['Kavramlar', ['kavramlar_v1']], ['Âyet ve sûre notları', ['an_', 'ia_', 'sn_']],
   ];
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };

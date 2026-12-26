@@ -329,6 +329,26 @@
     }
   }
 
+  // ── Kaynak yazarı (Kalkan'da kaynak adından; diğerlerinde kullanıcı girer, yedeğe dahil) ──
+  const YAZ_ANAHTAR = 'kk_yazar_v1';
+  function yazHepsi() { try { return JSON.parse(localStorage.getItem(YAZ_ANAHTAR) || '{}') || {}; } catch (e) { return {}; } }
+  function yazarKaynak(idx, id) {
+    const o = String(yazHepsi()[id] || '').trim(); if (o) return o;
+    const k = idx && idx.kaynaklar.find((x) => x.id === id);
+    const mt = k && /^(.+?)\s+[—–-]\s+/.exec(k.ad || '');
+    return mt ? mt[1].trim() : '';
+  }
+  function yazarlariDuzenle(idx, bitti) {
+    ['kalkan', 'kavramlar', 'ansiklopedi'].forEach((id) => {
+      const k = idx.kaynaklar.find((x) => x.id === id); if (!k) return;
+      const v = window.prompt((KAYNAK_KISA[id] || k.ad) + ' — yazar adı (boş bırakırsan silinir):', yazarKaynak(idx, id));
+      if (v === null) return;
+      const h = yazHepsi(); const t = String(v).trim(); if (t) h[id] = t; else delete h[id];
+      try { localStorage.setItem(YAZ_ANAHTAR, JSON.stringify(h)); } catch (e) {}
+    });
+    bitti();
+  }
+
   // ── Liste ekranı ──
   async function ac() {
     const S = KA().sayfa('📚 Kavram makaleleri', true);
@@ -337,7 +357,7 @@
     const kay = el('div', 'kv-chip-satir'); g.appendChild(kay);
     const har = el('div', 'kv-chip-satir kk-harf'); g.appendChild(har);
     const say = el('div', 'kut-yardim'); g.appendChild(say);
-    const liste = el('div', 'kk-liste'); g.appendChild(liste);
+    const liste = el('div', 'kk-liste kk-izgara'); g.appendChild(liste);
     liste.appendChild(el('div', 'kut-yardim', 'İndeks yükleniyor…'));
     let idx;
     try { idx = await indexYukle(); }
@@ -349,6 +369,7 @@
       kay.innerHTML = ''; har.innerHTML = '';
       kay.appendChild(chip('Hepsi', !durum.kaynak, () => { durum.kaynak = ''; limit = LIMIT; ciz(); }));
       idx.kaynaklar.forEach((k) => kay.appendChild(chip(KAYNAK_KISA[k.id] || k.ad, durum.kaynak === k.id, () => { durum.kaynak = k.id; limit = LIMIT; ciz(); })));
+      { const yb = chip('✍ Yazarlar', false, () => yazarlariDuzenle(idx, ciz)); yb.title = 'Kaynakların yazar adlarını gir'; kay.appendChild(yb); }
       har.appendChild(chip('Tümü', !durum.harf, () => { durum.harf = ''; limit = LIMIT; ciz(); }));
       ALF.forEach((h) => har.appendChild(chip(h, durum.harf === h, () => { durum.harf = h; limit = LIMIT; ciz(); })));
       const q = fold(durum.q.trim());
@@ -362,9 +383,13 @@
       liste.innerHTML = '';
       const frag = document.createDocumentFragment();
       l.slice(0, limit).forEach((m) => {
-        const r = el('button', 'kk-satir');
-        r.appendChild(el('div', 'kk-baslik', m.b));
-        r.appendChild(el('div', 'kk-alt', (KAYNAK_KISA[m.k] || m.k) + (ayetEtiket(m) ? ' · ' + ayetEtiket(m) : '') + ' · ' + boyut(m.n)));
+        const r = el('button', 'kk-kare');
+        r.appendChild(el('div', 'kk-kare-kat', KAYNAK_KISA[m.k] || m.k));
+        r.appendChild(el('div', 'kk-kare-ad', m.b));
+        const yz = yazarKaynak(idx, m.k);
+        if (yz) r.appendChild(el('div', 'kk-kare-yazar', yz));
+        const ae = ayetEtiket(m);
+        if (ae) r.appendChild(el('div', 'kk-kare-ayet', ae));
         r.onclick = () => oku(m); frag.appendChild(r);
       });
       liste.appendChild(frag);
