@@ -311,8 +311,9 @@
   const NURL = (m) => 'kavram:' + m.i;
   const ND = () => window.NotDefteri;
   const kisalt = (t, n) => (t.length > n ? t.slice(0, n).trimEnd() + '…' : t);
-  function makaleNotlari(m) { return ND() ? ND().notlar().filter((n) => (n.kaynaklar || []).some((k) => k.url === NURL(m))).sort((a, b) => b.ts - a.ts) : []; }
-  function tumKavramNotlari() { return ND() ? ND().notlar().filter((n) => (n.kaynaklar || []).some((k) => String(k.url || '').startsWith('kavram:'))).sort((a, b) => b.ts - a.ts) : []; }
+  function makaleNotlari(m) { return ND() ? ND().kavramNotlari().filter((n) => (n.kaynaklar || []).some((k) => k.url === NURL(m))).sort((a, b) => b.ts - a.ts) : []; }
+  function tumKavramNotlari() { return ND() ? ND().kavramNotlari().sort((a, b) => b.ts - a.ts) : []; }
+  const makaleSay = (m) => makaleNotlari(m).length + (window.Vurgu ? window.Vurgu.notlar('K|').filter((v) => v.key === 'K|' + m.i).length : 0);
   function kartVeri(n) {
     const k = (n.kaynaklar || []).find((x) => String(x.url || '').startsWith('kavram:'));
     const a = (n.ayet || [])[0];
@@ -348,9 +349,43 @@
       baslik: m ? '📝 ' + kisalt(m.b, 28) + ' notları' : '📝 Kavram notlarım',
       bos: m ? 'Bu makalede henüz not yok. “＋ Yeni not” ile başlayın.' : 'Henüz kavram notu yok. Bir makaleyi açıp “＋ Not” ile not ekleyin.',
       getir: () => (m ? makaleNotlari(m) : tumKavramNotlari()).map(kartVeri),
-      onAc: (id) => { const n = ND().notlar().find((x) => x.id === id); const mm = m || (n && bul(n)); if (n && mm) notEditoru(mm, n); else if (n) { window.NotSayfa.kapatListeler(); ND().duzenle(id); } },
+      onAc: (id) => { const n = ND().kavramNotlari().find((x) => x.id === id); const mm = m || (n && bul(n)); if (n && mm) notEditoru(mm, n); else if (n) { window.NotSayfa.kapatListeler(); ND().duzenle(id); } },
       onYeni: m ? () => notEditoru(m, null) : null,
       onKapat: () => { if (sayacGuncelle) sayacGuncelle(); },
+    });
+  }
+
+
+  // ── Notlarım merkezi için: makale bazında notlar (makale notları + seçili metne bağlı notlar) ──
+  async function notGruplari() {
+    let idx = null; try { idx = await indexYukle(); } catch (e) {}
+    const h = new Map();
+    const g = (id) => { if (!h.has(id)) { const m = idx ? idx.maddeler.find((x) => String(x.i) === String(id)) : null; h.set(id, { id, m, ad: m ? m.b : 'Makale ' + id, kaynak: m ? (KAYNAK_KISA[m.k] || m.k) : '', say: 0 }); } return h.get(id); };
+    tumKavramNotlari().forEach((n) => { const k = (n.kaynaklar || []).find((x) => String(x.url || '').startsWith('kavram:')); if (k) g(k.url.slice(7)).say++; });
+    if (window.Vurgu) window.Vurgu.notlar('K|').forEach((v) => { g(v.key.slice(2)).say++; });
+    return Array.from(h.values()).sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+  }
+  async function notGrubuAc(id) {
+    if (!window.NotSayfa) return;
+    let idx = null; try { idx = await indexYukle(); } catch (e) {}
+    const m = idx ? idx.maddeler.find((x) => String(x.i) === String(id)) : null;
+    const veriler = () => {
+      const o = tumKavramNotlari().filter((n) => (n.kaynaklar || []).some((k) => k.url === 'kavram:' + id)).map(kartVeri);
+      if (window.Vurgu) window.Vurgu.notlar('K|').filter((v) => v.key === 'K|' + id).forEach((v) => o.push({ id: 'v:' + v.g, rozet: '✂ Seçili metin', baslik: kisalt(v.q, 90), ozet: v.n.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim(), alt: new Date(v.t).toLocaleDateString('tr-TR'), etiketler: [] }));
+      return o;
+    };
+    window.NotSayfa.liste({
+      baslik: '🧩 ' + kisalt(m ? m.b : 'Makale', 26), bos: 'Bu makalede not yok.',
+      getir: veriler,
+      onAc: (nid) => {
+        if (String(nid).slice(0, 2) === 'v:') {
+          const g = nid.slice(2); const v = window.Vurgu.notlar('K|').find((x) => x.key === 'K|' + id && x.g === g); if (!v) return;
+          window.NotSayfa.ac({ baslik: '📝 Not', rozet: '🧩 ' + (m ? m.b : ''), alinti: v.q, metin: v.n, detay: false, gitAd: 'Makalede göster',
+            onKaydet: (x) => { window.Vurgu.notYaz(v.key, v.g, x.metin); }, onSil: () => window.Vurgu.notYaz(v.key, v.g, ''),
+            onGit: m ? () => { window.NotSayfa.kapatListeler(); oku(m); } : null });
+        } else { const n = ND().kavramNotlari().find((x) => x.id === nid); if (n && m) notEditoru(m, n); }
+      },
+      onYeni: m ? () => notEditoru(m, null) : null,
     });
   }
 
@@ -358,7 +393,7 @@
     const S = KA().sayfa(m.b, true);
     S.govde.innerHTML = '';
     const ust = el('div', 'kk-meta', (KAYNAK_KISA[m.k] || m.k) + (ayetEtiket(m) ? ' · ' + ayetEtiket(m) : '') + ' · ' + boyut(m.n));
-    { const nb = el('button', 'kk-duzenle-b', '📝 Notlar (' + makaleNotlari(m).length + ')'); nb.title = 'Bu makalenin notları'; sayacGuncelle = () => { nb.textContent = '📝 Notlar (' + makaleNotlari(m).length + ')'; }; nb.onclick = () => notListesi(m); ust.appendChild(nb);
+    { const nb = el('button', 'kk-duzenle-b', '📝 Notlar (' + makaleSay(m) + ')'); nb.title = 'Bu makalenin notları'; sayacGuncelle = () => { nb.textContent = '📝 Notlar (' + makaleSay(m) + ')'; }; nb.onclick = () => notGrubuAc(m.i); ust.appendChild(nb);
       const yb = el('button', 'kk-duzenle-b', '＋ Not'); yb.title = 'Yeni not (metin seçiliyse alıntı olarak eklenir)'; yb.onclick = () => { let sel = ''; try { sel = String(window.getSelection()).trim(); } catch (e) {} notEditoru(m, null, sel ? '> ' + sel + '\n\n' : ''); }; ust.appendChild(yb); }
     S.govde.appendChild(ust);
     const kutu = el('div', 'kk-metin'); kutu.dataset.vk = m.i; kutu.dataset.vb = m.b; S.govde.appendChild(kutu);
@@ -451,5 +486,5 @@
   }
 
   function duzeltmeEkle(id) { DUZ.add(id); dbSet('duzListe', Array.from(DUZ)); }
-  window.KavramKutuphanesi = { ac, indexYukle, oku, _ic: { dbGet, dbSet, getir, duzeltmeEkle, taban, metinYukle } };
+  window.KavramKutuphanesi = { ac, indexYukle, oku, notGruplari, notGrubuAc, _ic: { dbGet, dbSet, getir, duzeltmeEkle, taban, metinYukle } };
 })();

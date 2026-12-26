@@ -28,7 +28,10 @@
   let S = { v: 1, notlar: {} };
   try { const x = JSON.parse(lsO(ANAHTAR, 'null')); if (x && x.notlar) S = x; } catch (e) {}
   let durum = lsO(KIRLI, '') ? 'bekliyor' : 'hazir', zaman = null, calisiyor = false;
-  const canli = () => Object.values(S.notlar).filter((n) => !n.sil);
+  const canliHepsi = () => Object.values(S.notlar).filter((n) => !n.sil);
+  // Kavram makalelerine yazılan notlar ('kavram:<id>') Tefsir Defteri'nde görünmez; Kavram bölümünde/Notlarım'da görünür.
+  const kavramMi = (n) => (n.kaynaklar || []).some((k) => String(k.url || '').indexOf('kavram:') === 0);
+  const canli = () => canliHepsi().filter((n) => !kavramMi(n));
   const yerelYaz = () => lsY(ANAHTAR, JSON.stringify(S));
   function degisti() { yerelYaz(); lsY(KIRLI, '1'); durum = 'bekliyor'; durumYaz(); clearTimeout(zaman); zaman = setTimeout(senkron, 4000); }
   function birlestir(a, b) {
@@ -332,7 +335,8 @@
     ac, duzenle, ekle, sil, senkron, konuSor,
     guncelle: (id, a) => { const n = S.notlar[id]; if (!n) return false; Object.assign(n, a || {}); n.g = Date.now(); n.sil = false; degisti(); return true; },
     yeni: (o) => { const id = ekle(o || {}); return id; },
-    notlar: () => canli(),
+    notlar: (hepsi) => (hepsi ? canliHepsi() : canli()),
+    kavramNotlari: () => canliHepsi().filter(kavramMi),
     ayetNotlari: (s, a) => canli().filter((n) => (n.ayet || []).some((r) => r.sure === s && r.bas <= a && r.bit >= a)),
     ayetCoz, ayetYaz,
     veri: () => JSON.parse(JSON.stringify(S)),

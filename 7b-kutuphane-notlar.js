@@ -181,7 +181,7 @@
     if ($('kutn-bar')) return $('kutn-bar');
     const b = el('div'); b.id = 'kutn-bar'; b.style.display = 'none';
     const dugme = (t, ip, f) => { const x = el('button', 'kutn-bar-btn', t); x.title = ip; x.addEventListener('pointerdown', (ev) => { ev.preventDefault(); f(); }); b.appendChild(x); };
-    dugme('🖍 Vurgula', 'Vurgula', () => { if (bekleyen) { const n = yeniNot(bekleyen); secimiTemizle(); n.metin = ''; notuUygula(n); degisti(); } });
+    dugme('🖍 Vurgula', 'Vurgula', () => { if (bekleyen) { const n = yeniNot(bekleyen); n.renk = 'sari'; secimiTemizle(); n.metin = ''; notuUygula(n); degisti(); } });
     dugme('📝 Not', 'Not yaz', () => { if (bekleyen) { const seg = bekleyen; secimiTemizle(); notFormu(taslak(seg)); } });
     dugme('🔖 İşaret', 'Metne işaret koy', () => { const r = $('kutn-isaret-satir'); const r2 = $('kutn-bicim-satir'); if (r2) r2.style.display = 'none'; if (r) r.style.display = r.style.display === 'flex' ? 'none' : 'flex'; });
     dugme('🤖 Sor', 'Seçili metni yapay zekâya sor', () => { if (bekleyen && window.KutYZ && window.KutYZ.kitapAc) { const m = bekleyen.map((s) => s.q).join(' '); secimiTemizle(); window.KutYZ.kitapAc({ secim: m }); } });
@@ -259,7 +259,7 @@
   // ── Not oluşturma / düzenleme ──────────────────────────────
   function taslak(seg) {
     const k = IC().K.acik;
-    return { id: yeniId(), kitap: k.url, kad: k.ad, seg, renk: 'sari', metin: '', etiket: [], ayet: [], ts: Date.now(), g: Date.now(), yeni: true };
+    return { id: yeniId(), kitap: k.url, kad: k.ad, seg, renk: 'yok', metin: '', etiket: [], ayet: [], ts: Date.now(), g: Date.now(), yeni: true };
   }
   function yeniNot(seg) { const n = taslak(seg); delete n.yeni; S.notlar[n.id] = n; return n; }
 
@@ -461,9 +461,9 @@
     const yeniMi = !!n.yeni;
     NotSayfa.ac({
       baslik: yeniMi ? '📝 Yeni not' : '📝 Not', rozet: n.kad,
-      alinti: kisalt(alinti(n), 700), alintiSinif: 'kut-vur-' + (n.renk && n.renk !== 'yok' ? n.renk : 'sari'),
+      alinti: kisalt(alinti(n), 700), 
       metin: n.metin || '', tur: n.tur || '', turler: TURLER,
-      renk: n.renk || 'sari', renkler: RENKLER.map((r) => [r, 'kut-vur-' + r, RENK_AD[r]]).concat([['yok', 'kut-vur-yok', 'Renk yok (yalnız işaret)']]),
+      renk: n.renk || 'yok', renkler: RENKLER.map((r) => [r, 'kut-vur-' + r, RENK_AD[r]]).concat([['yok', 'kut-vur-yok', 'Renk yok (yalnız işaret)']]),
       etiket: (n.etiket || []).map((t) => '#' + t).join(' '), etiketOner: tumEtiketler().map((x) => x[0]),
       ayet: ayetYaz(n.ayet) || ayetOner(alinti(n), n.metin), ayetOner: (m) => ayetOner(alinti(n), m),
       yeni: yeniMi, gitAd: 'Kitapta göster',
@@ -481,7 +481,7 @@
   function kartVeri(n) {
     const t = n.tur && TUR[n.tur] ? TUR[n.tur].e + ' ' + TUR[n.tur].a : '';
     const a = (n.ayet || [])[0];
-    return { id: n.id, rozet: [t, n.kad].filter(Boolean).join(' · '), baslik: kisalt(alinti(n), 90), ozet: n.metin ? n.metin.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim() : '', alt: tarih(n.ts), renk: n.renk && n.renk !== 'yok' ? n.renk : '', etiketler: n.etiket || [], ayet: a ? ayetAd(a[0]) + ' ' + a[0] + ':' + (a[2] !== a[1] ? a[1] + '-' + a[2] : a[1]) + ((n.ayet || []).length > 1 ? ' +' + ((n.ayet || []).length - 1) : '') : '' };
+    return { id: n.id, kitap: n.kad || '', rozet: [t, n.kad].filter(Boolean).join(' · '), baslik: kisalt(alinti(n), 90), ozet: n.metin ? n.metin.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim() : '', alt: tarih(n.ts), renk: n.renk && n.renk !== 'yok' ? n.renk : '', etiketler: n.etiket || [], ayet: a ? ayetAd(a[0]) + ' ' + a[0] + ':' + (a[2] !== a[1] ? a[1] + '-' + a[2] : a[1]) + ((n.ayet || []).length > 1 ? ' +' + ((n.ayet || []).length - 1) : '') : '' };
   }
   function kitapNotlariAc() {
     if (!window.NotSayfa) return kitapNotlariEski();
@@ -500,8 +500,24 @@
     L = NotSayfa.liste({
       baslik: '📝 Not Defterim', bos: 'Henüz not yok. Kitap okurken bir metni seçip “🖍 Vurgula” veya “📝 Not”a dokunun.',
       getir: () => notlar().sort((a, b) => b.ts - a.ts).map(kartVeri),
-      onAc: (id) => notAc(id),
+      onAc: (id) => notAc(id), anahtar: 'kutdefter',
+      gorunumler: [{ kod: 'kitap', ad: '📚 Kitaba göre', grup: (c) => c.kitap }, { kod: 'tarih', ad: '🕒 Tarihe göre' }],
       ek: [{ ad: '📚', f: kapatAc(() => konularAc()) }, { ad: '🧠', f: kapatAc(() => tekrarAc()) }, { ad: '⬇', f: () => markdownIndir(notlar().sort((a, b) => b.ts - a.ts)) }, { ad: '☁', f: () => senkron() }],
+    });
+  }
+
+
+  function kitapGruplari() { // [{url, ad, say}]
+    const m = new Map();
+    notlar().forEach((n) => { const o = m.get(n.kitap) || { url: n.kitap, ad: n.kad || n.kitap, say: 0 }; o.say++; m.set(n.kitap, o); });
+    return Array.from(m.values()).sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+  }
+  function kitabinNotlariAc(url, ad) {
+    if (!window.NotSayfa) return;
+    NotSayfa.liste({
+      baslik: '📚 ' + kisalt(ad || 'Kitap', 26), bos: 'Bu kitapta not yok.',
+      getir: () => notlar().filter((n) => n.kitap === url).sort((a, b) => b.ts - a.ts).map(kartVeri),
+      onAc: (id) => notAc(id),
     });
   }
 
@@ -666,5 +682,5 @@
     const n = { id: yeniId(), kitap: url, kad, seg: [{ pi, o: 0, q }], renk: 'yok', metin: String(metin || '').trim(), etiket: etiket || [], ayet: [], ts: Date.now(), g: Date.now() };
     S.notlar[n.id] = n; degisti(); if (ayr) { notuUygula(n, ayr); } listeleriTazele(); return n;
   }
-  window.KutNot = { etiketNotlari, konuSayfasi, kitapNotlari, yzNotuEkle, konularAc, tekrarAc, TURLER, okumaHazir, notAc, kitapNotlariAc, defterAc, ayetNotlari, notKarti, senkron, ara, _durum: () => ({ S, durum }) };
+  window.KutNot = { kitapGruplari, kitabinNotlariAc, etiketNotlari, konuSayfasi, kitapNotlari, yzNotuEkle, konularAc, tekrarAc, TURLER, okumaHazir, notAc, kitapNotlariAc, defterAc, ayetNotlari, notKarti, senkron, ara, _durum: () => ({ S, durum }) };
 })();

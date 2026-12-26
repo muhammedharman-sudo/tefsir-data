@@ -197,12 +197,21 @@
       const m0 = mod; const onc = m0.tur === 'duzenle' ? ((liste(k).find((r) => r.g === m0.g && !r.d && r.n) || {}).n || '') : '';
       const alinti = m0.tur === 'yeni' ? m0.parcalar.map((p) => p.q).join(' … ') : liste(k).filter((r) => r.g === m0.g && !r.d).map((r) => r.q).join(' … ');
       gizle();
-      notSor(alinti, onc, (n) => {
+      const yaz = (n) => {
         const t = Date.now();
         if (m0.tur === 'yeni') { const g = yeniId(); m0.parcalar.forEach((p, i) => liste(k).push({ id: g + '.' + i, g, q: p.q, pre: p.pre, c: 'yok', m: '', n: i === 0 ? n : '', t })); const sel = window.getSelection(); if (sel) sel.removeAllRanges(); }
         else { const h = liste(k).filter((r) => r.g === m0.g && !r.d); h.forEach((r) => { r.n = ''; r.t = t; }); if (h[0]) h[0].n = n; kaldir(m0.ctx.kok, m0.g); }
         kaydet(); uygulaHepsi();
-      }); return;
+      };
+      if (window.NotSayfa) {
+        window.NotSayfa.ac({
+          baslik: '📝 Not', rozet: kaynakAdi(m0.ctx), alinti, metin: onc, yeni: !onc, detay: false,
+          onKaydet: (v) => { if (!v.metin) { if (m0.tur === 'yeni') return; } yaz(v.metin); },
+          onSil: onc ? () => yaz('') : null,
+          onKapat: () => { try { const sel = window.getSelection(); if (sel) sel.removeAllRanges(); } catch (e) {} },
+        });
+      } else notSor(alinti, onc, yaz);
+      return;
     }
     if (mod.tur === 'yeni') {
       const c = b.dataset.c || 'yok', m = b.dataset.m || '';
@@ -239,6 +248,31 @@
     if (m && (!sel || sel.isCollapsed)) { const ctx = baglamBul(m); if (ctx) { goster({ tur: 'duzenle', ctx, g: m.dataset.g }); return; } }
     if (mod && mod.tur === 'duzenle') gizle();
   });
+
+  /* ── Dışa açık API (Notlarım merkezi için): seçili metne bağlı notlar ── */
+  window.Vurgu = {
+    notlar(onek) { // onek: 'K|' (Kavram) veya 'T|' (Tefsir); [{key, g, q, n, t}]
+      const o = [];
+      Object.keys(VERI).forEach((key) => {
+        if (onek && key.slice(0, 2) !== onek) return;
+        const gr = {};
+        canli(key).forEach((r) => { (gr[r.g] = gr[r.g] || []).push(r); });
+        Object.keys(gr).forEach((g) => { const n = (gr[g].find((r) => r.n) || {}).n; if (n) o.push({ key, g, q: gr[g].map((r) => r.q).join(' … '), n, t: Math.max.apply(null, gr[g].map((r) => r.t || 0)) }); });
+      });
+      return o.sort((a, b) => b.t - a.t);
+    },
+    notYaz(key, g, metin) {
+      const h = canli(key).filter((r) => r.g === g); if (!h.length) return false;
+      const t = Date.now(); h.forEach((r) => { r.n = ''; r.t = t; }); h[0].n = String(metin || '');
+      document.querySelectorAll('mark.vg[data-g="' + g + '"]').forEach((m) => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); });
+      kaydet(); uygulaHepsi(); return true;
+    },
+    kaynakAdi(key) { // 'T|alim|sure|grup' → "İslamoğlu · Bakara 2-3"
+      if (key.slice(0, 2) === 'K|') return '';
+      const p = key.split('|'); let ad = p[1] === 'Tefsir' ? 'İslamoğlu' : p[1]; let sure = p[2]; try { if (typeof SURELER !== 'undefined' && SURELER[sure - 1]) sure = SURELER[sure - 1].isim; } catch (e) {}
+      const g = (p[3] || '').split(','); return { alim: ad, sure, grup: g.length > 1 ? g[0] + '-' + g[g.length - 1] : g[0], kaynak: { tur: 'tefsir', alim: p[1], sure: +p[2], grup: p[3] } };
+    },
+  };
 
   if (document.body) uygulaHepsi(); else document.addEventListener('DOMContentLoaded', uygulaHepsi);
 })();
