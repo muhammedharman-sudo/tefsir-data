@@ -306,10 +306,60 @@
   }
 
   // ── Okuyucu ──
+
+  // ── Makale notları (tam sayfa; veri Not Defteri'nde, kaynak = 'kavram:<id>') ──
+  const NURL = (m) => 'kavram:' + m.i;
+  const ND = () => window.NotDefteri;
+  const kisalt = (t, n) => (t.length > n ? t.slice(0, n).trimEnd() + '…' : t);
+  function makaleNotlari(m) { return ND() ? ND().notlar().filter((n) => (n.kaynaklar || []).some((k) => k.url === NURL(m))).sort((a, b) => b.ts - a.ts) : []; }
+  function tumKavramNotlari() { return ND() ? ND().notlar().filter((n) => (n.kaynaklar || []).some((k) => String(k.url || '').startsWith('kavram:'))).sort((a, b) => b.ts - a.ts) : []; }
+  function kartVeri(n) {
+    const k = (n.kaynaklar || []).find((x) => String(x.url || '').startsWith('kavram:'));
+    const a = (n.ayet || [])[0];
+    return { id: n.id, rozet: '🧩 ' + (k ? k.ad : 'Kavram'), baslik: n.baslik || kisalt(String(n.govde || '').trim(), 60), ozet: String(n.govde || '').replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim(), alt: new Date(n.ts).toLocaleDateString('tr-TR'), renk: '', etiketler: n.etiket || [], ayet: a ? ND().ayetYaz([a]) : '' };
+  }
+  let sayacGuncelle = null;
+  function notEditoru(m, n, ilkMetin) {
+    if (!window.NotSayfa || !ND()) { alert('Not modülü yüklenmedi.'); return; }
+    const yeni = !n;
+    const oner = m.s ? [{ sure: m.s, bas: m.a || 1, bit: m.z || m.a || 1 }] : [];
+    window.NotSayfa.ac({
+      baslik: yeni ? '📝 Yeni not' : '📝 Not', rozet: '🧩 ' + m.b,
+      metin: n ? n.govde : (ilkMetin || ''), yeni,
+      etiket: n ? (n.etiket || []).map((t) => '#' + t).join(' ') : '', ayet: n ? ND().ayetYaz(n.ayet) : (m.s && m.a ? ND().ayetYaz(oner) : ''),
+      gitAd: 'Makaleyi aç',
+      onKaydet: (v) => {
+        const et = Array.from(new Set(String(v.etiket || '').split(/[\s,;]+/).map((t) => t.replace(/^#+/, '').toLocaleLowerCase('tr')).filter(Boolean)));
+        const ay = ND().ayetCoz(v.ayet);
+        if (!v.metin && !et.length && !ay.length) return false;
+        if (n) ND().guncelle(n.id, { govde: v.metin, etiket: et, ayet: ay });
+        else ND().yeni({ baslik: m.b, govde: v.metin, etiket: et, ayet: ay, tur: 'not', kaynaklar: [{ ad: m.b + ' (' + (KAYNAK_KISA[m.k] || m.k) + ')', metin: '', url: NURL(m) }] });
+      },
+      onSil: n ? () => ND().sil(n.id) : null,
+      onGit: n ? () => { window.NotSayfa.kapatListeler(); oku(m); } : null,
+      onKapat: () => { if (sayacGuncelle) sayacGuncelle(); },
+    });
+  }
+  async function notListesi(m) { // m verilirse o makalenin, verilmezse tüm kavram notları
+    if (!window.NotSayfa || !ND()) { alert('Not modülü yüklenmedi.'); return; }
+    let idx = null; try { idx = await indexYukle(); } catch (e) {}
+    const bul = (n) => { const k = (n.kaynaklar || []).find((x) => String(x.url || '').startsWith('kavram:')); return k && idx ? idx.maddeler.find((x) => String(x.i) === k.url.slice(7)) : null; };
+    window.NotSayfa.liste({
+      baslik: m ? '📝 ' + kisalt(m.b, 28) + ' notları' : '📝 Kavram notlarım',
+      bos: m ? 'Bu makalede henüz not yok. “＋ Yeni not” ile başlayın.' : 'Henüz kavram notu yok. Bir makaleyi açıp “＋ Not” ile not ekleyin.',
+      getir: () => (m ? makaleNotlari(m) : tumKavramNotlari()).map(kartVeri),
+      onAc: (id) => { const n = ND().notlar().find((x) => x.id === id); const mm = m || (n && bul(n)); if (n && mm) notEditoru(mm, n); else if (n) { window.NotSayfa.kapatListeler(); ND().duzenle(id); } },
+      onYeni: m ? () => notEditoru(m, null) : null,
+      onKapat: () => { if (sayacGuncelle) sayacGuncelle(); },
+    });
+  }
+
   async function oku(m) {
     const S = KA().sayfa(m.b, true);
     S.govde.innerHTML = '';
     const ust = el('div', 'kk-meta', (KAYNAK_KISA[m.k] || m.k) + (ayetEtiket(m) ? ' · ' + ayetEtiket(m) : '') + ' · ' + boyut(m.n));
+    { const nb = el('button', 'kk-duzenle-b', '📝 Notlar (' + makaleNotlari(m).length + ')'); nb.title = 'Bu makalenin notları'; sayacGuncelle = () => { nb.textContent = '📝 Notlar (' + makaleNotlari(m).length + ')'; }; nb.onclick = () => notListesi(m); ust.appendChild(nb);
+      const yb = el('button', 'kk-duzenle-b', '＋ Not'); yb.title = 'Yeni not (metin seçiliyse alıntı olarak eklenir)'; yb.onclick = () => { let sel = ''; try { sel = String(window.getSelection()).trim(); } catch (e) {} notEditoru(m, null, sel ? '> ' + sel + '\n\n' : ''); }; ust.appendChild(yb); }
     S.govde.appendChild(ust);
     const kutu = el('div', 'kk-metin'); kutu.dataset.vk = m.i; kutu.dataset.vb = m.b; S.govde.appendChild(kutu);
     kutu.appendChild(el('div', 'kut-yardim', 'Yükleniyor…'));
@@ -369,6 +419,7 @@
       kay.innerHTML = ''; har.innerHTML = '';
       kay.appendChild(chip('Hepsi', !durum.kaynak, () => { durum.kaynak = ''; limit = LIMIT; ciz(); }));
       idx.kaynaklar.forEach((k) => kay.appendChild(chip(KAYNAK_KISA[k.id] || k.ad, durum.kaynak === k.id, () => { durum.kaynak = k.id; limit = LIMIT; ciz(); })));
+      { const nb = chip('📝 Notlarım (' + tumKavramNotlari().length + ')', false, () => notListesi(null)); kay.appendChild(nb); }
       { const yb = chip('✍ Yazarlar', false, () => yazarlariDuzenle(idx, ciz)); yb.title = 'Kaynakların yazar adlarını gir'; kay.appendChild(yb); }
       har.appendChild(chip('Tümü', !durum.harf, () => { durum.harf = ''; limit = LIMIT; ciz(); }));
       ALF.forEach((h) => har.appendChild(chip(h, durum.harf === h, () => { durum.harf = h; limit = LIMIT; ciz(); })));

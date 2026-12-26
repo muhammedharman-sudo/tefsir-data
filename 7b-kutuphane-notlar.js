@@ -263,7 +263,7 @@
   }
   function yeniNot(seg) { const n = taslak(seg); delete n.yeni; S.notlar[n.id] = n; return n; }
 
-  function notFormu(n) {
+  function notFormuEski(n) {
     const ic = IC(); barGizle();
     const f = el('div', 'kut-form');
     const q = el('div', 'kutn-alinti', kisalt(alinti(n), 400)); f.appendChild(q);
@@ -388,7 +388,7 @@
   let tazele = null;
   function listeleriTazele() { if (tazele) tazele(); }
 
-  function kitapNotlariAc() {
+  function kitapNotlariEski() {
     const ic = IC(); const k = ic.K.acik; if (!k) return; barGizle();
     const kap = el('div', 'kut-form');
     const liste = el('div', 'kutn-liste');
@@ -406,7 +406,7 @@
     ic.sheetAc('📝 Bu kitabın notları (' + notlar().filter((n) => n.kitap === k.url).length + ')', kap);
   }
 
-  function defterAc() {
+  function defterEski() {
     const ic = IC(); barGizle();
     const kap = el('div', 'kut-form');
     const ara = el('input', 'kutn-input'); ara.placeholder = 'Tüm notlarda ara…'; kap.appendChild(ara);
@@ -451,6 +451,58 @@
     md.onclick = () => markdownIndir(suzulen());
     ciz(); tazele = () => { if ($('kut-sheet')) ciz(); };
     ic.sheetAc('📝 Not Defterim', kap);
+  }
+
+
+  // ── Tam sayfa not sistemi (26-not-sayfa.js) ────────────────
+  function notFormu(n) {
+    if (!window.NotSayfa) return notFormuEski(n);
+    barGizle();
+    const yeniMi = !!n.yeni;
+    NotSayfa.ac({
+      baslik: yeniMi ? '📝 Yeni not' : '📝 Not', rozet: n.kad,
+      alinti: kisalt(alinti(n), 700), alintiSinif: 'kut-vur-' + (n.renk && n.renk !== 'yok' ? n.renk : 'sari'),
+      metin: n.metin || '', tur: n.tur || '', turler: TURLER,
+      renk: n.renk || 'sari', renkler: RENKLER.map((r) => [r, 'kut-vur-' + r, RENK_AD[r]]).concat([['yok', 'kut-vur-yok', 'Renk yok (yalnız işaret)']]),
+      etiket: (n.etiket || []).map((t) => '#' + t).join(' '), etiketOner: tumEtiketler().map((x) => x[0]),
+      ayet: ayetYaz(n.ayet) || ayetOner(alinti(n), n.metin), ayetOner: (m) => ayetOner(alinti(n), m),
+      yeni: yeniMi, gitAd: 'Kitapta göster',
+      onKaydet: (v) => {
+        n.metin = v.metin; n.etiket = etiketTemizle(v.etiket); if (v.renk) n.renk = v.renk; if (v.tur) n.tur = v.tur; else delete n.tur;
+        n.ayet = ayetCoz(v.ayet); n.g = Date.now();
+        delete n.yeni; S.notlar[n.id] = n;
+        kopar(n.id); notuUygula(n, IC().K.acik && IC().K.acik.url === n.kitap ? IC().K.acik.ayr : null);
+        degisti(); if (yeniMi) secimiTemizle();
+      },
+      onSil: yeniMi ? null : () => { n.sil = true; n.g = Date.now(); kopar(n.id); degisti(); },
+      onGit: yeniMi ? null : () => { NotSayfa.kapatListeler(); IC().sheetKapat(); notaGit(n); },
+    });
+  }
+  function kartVeri(n) {
+    const t = n.tur && TUR[n.tur] ? TUR[n.tur].e + ' ' + TUR[n.tur].a : '';
+    const a = (n.ayet || [])[0];
+    return { id: n.id, rozet: [t, n.kad].filter(Boolean).join(' · '), baslik: kisalt(alinti(n), 90), ozet: n.metin ? n.metin.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim() : '', alt: tarih(n.ts), renk: n.renk && n.renk !== 'yok' ? n.renk : '', etiketler: n.etiket || [], ayet: a ? ayetAd(a[0]) + ' ' + a[0] + ':' + (a[2] !== a[1] ? a[1] + '-' + a[2] : a[1]) + ((n.ayet || []).length > 1 ? ' +' + ((n.ayet || []).length - 1) : '') : '' };
+  }
+  function kitapNotlariAc() {
+    if (!window.NotSayfa) return kitapNotlariEski();
+    const ic = IC(); const k = ic.K.acik; if (!k) return; barGizle();
+    NotSayfa.liste({
+      baslik: '📝 Bu kitabın notları', bos: 'Bu kitapta henüz not yok. Metni seçip “📝 Not”a dokununca not eklenir. (Yalnız vurgu/işaret yaptıkların burada listelenmez; metinde renkli görünür.)',
+      getir: () => notlar().filter((n) => n.kitap === k.url).sort((a, b) => a.seg[0].pi - b.seg[0].pi || a.seg[0].o - b.seg[0].o).map(kartVeri),
+      onAc: (id) => notAc(id),
+    });
+  }
+  function defterAc() {
+    if (!window.NotSayfa) return defterEski();
+    barGizle();
+    let L = null;
+    const kapatAc = (f) => () => { if (L) L.kapat(); f(); };
+    L = NotSayfa.liste({
+      baslik: '📝 Not Defterim', bos: 'Henüz not yok. Kitap okurken bir metni seçip “🖍 Vurgula” veya “📝 Not”a dokunun.',
+      getir: () => notlar().sort((a, b) => b.ts - a.ts).map(kartVeri),
+      onAc: (id) => notAc(id),
+      ek: [{ ad: '📚', f: kapatAc(() => konularAc()) }, { ad: '🧠', f: kapatAc(() => tekrarAc()) }, { ad: '⬇', f: () => markdownIndir(notlar().sort((a, b) => b.ts - a.ts)) }, { ad: '☁', f: () => senkron() }],
+    });
   }
 
   // ── Konular (etiket sayfaları) ─────────────────────────────

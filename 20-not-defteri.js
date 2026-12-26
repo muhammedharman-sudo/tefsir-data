@@ -95,6 +95,12 @@
     '.nd-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:10100;background:var(--ink,#25232b);color:var(--paper,#fff);border-radius:14px;padding:11px 14px;font:600 14px "Source Serif 4",serif;display:flex;gap:14px;align-items:center;box-shadow:0 6px 22px rgba(0,0,0,.3);max-width:90vw}.nd-toast button{border:0;background:none;color:var(--gold2,#f1d9a0);font:700 14px "Source Serif 4",serif;cursor:pointer}' +
     '.nd-durum{font-size:11.5px;color:var(--muted,#777);margin-top:8px}.nd-bos{color:var(--muted,#777);font-size:14px;line-height:1.6;padding:18px 4px;text-align:center}';
   document.head.appendChild(css);
+  const css2 = document.createElement('style');
+  css2.textContent = '.nd-gor{padding-top:0}.nd-gor .df-c{font-size:12.5px}.nd-grup{display:block;width:100%;text-align:left;margin:14px 0 6px;padding:10px 12px;border:0;border-radius:12px;background:var(--gold,#9c7424);color:#fff;font:700 15px "Playfair Display","Source Serif 4",serif;cursor:pointer}.nd-grup.kapali{opacity:.75}' +
+    '.nd-alt-grup{margin:10px 0 6px 4px;font:700 13px "Source Serif 4",serif;color:var(--gold,#9c7424);letter-spacing:.03em;border-bottom:1px dashed var(--border,#ddd);padding-bottom:3px}' +
+    '.nd-rozet-sat{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 5px;padding-right:24px}.nd-rozet{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--border,#ddd);background:var(--paper,#fbf9f3);color:var(--ink,#25232b)}' +
+    '.nd-rozet-kiyas{background:rgba(217,130,43,.16);border-color:rgba(217,130,43,.5)}.nd-rozet-yz{background:rgba(128,98,176,.16);border-color:rgba(128,98,176,.5)}.nd-rozet-not{background:rgba(76,154,107,.15);border-color:rgba(76,154,107,.45)}.nd-konu{background:rgba(74,127,181,.14);border-color:rgba(74,127,181,.45)}';
+  document.head.appendChild(css2);
 
   /* ── ortak pencere ── */
   function pencere(baslik, kapaninca, tam) {
@@ -117,12 +123,73 @@
     toast('Not silindi', () => { n.sil = false; n.g = Date.now(); degisti(); yenileListe(); });
   }
 
+
+  /* ── gruplama: Sûre › Âyet › Konu / Konu / Tür ── */
+  function grupla(l, mod) {
+    const sirKonu = (a, b) => { const x = konuOf(a), y = konuOf(b); return (x ? 0 : 1) - (y ? 0 : 1) || x.localeCompare(y, 'tr') || (b.g || 0) - (a.g || 0); };
+    const harita = new Map();
+    const koy = (anahtar, baslik, sira, n, altAnahtar, altBaslik, altSira) => {
+      if (!harita.has(anahtar)) harita.set(anahtar, { anahtar, baslik, sira, say: 0, altlar: new Map() });
+      const g = harita.get(anahtar); g.say++;
+      if (!g.altlar.has(altAnahtar)) g.altlar.set(altAnahtar, { baslik: altBaslik, sira: altSira, notlar: [] });
+      g.altlar.get(altAnahtar).notlar.push(n);
+    };
+    l.forEach((n) => {
+      if (mod === 'sure') {
+        const r = (n.ayet || [])[0];
+        if (r) koy('s' + r.sure, sureAd(r.sure), r.sure, n, r.sure + ':' + r.bas + '-' + r.bit, r.sure + ':' + r.bas + (r.bit !== r.bas ? '–' + r.bit : ''), r.bas * 1000 + r.bit);
+        else koy('s999', 'Âyetsiz notlar', 999, n, '', '', 0);
+      } else if (mod === 'konu') {
+        const k = konuOf(n);
+        koy('k' + k, konuAd(k), k ? 0 : 1, n, '', '', 0);
+      } else {
+        const t = n.tur === 'kiyas' || n.tur === 'yz' ? n.tur : 'not';
+        koy('t' + t, TUR_ROZET[t], { kiyas: 0, yz: 1, not: 2 }[t], n, '', '', 0);
+      }
+    });
+    const gruplar = Array.from(harita.values()).sort((a, b) => a.sira - b.sira || a.baslik.localeCompare(b.baslik, 'tr'));
+    return gruplar.map((g) => {
+      const alt = Array.from(g.altlar.values()).sort((a, b) => a.sira - b.sira);
+      alt.forEach((a) => a.notlar.sort(mod === 'sure' ? sirKonu : (x, y) => (y.sabit ? 1 : 0) - (x.sabit ? 1 : 0) || (y.g || 0) - (x.g || 0)));
+      if (mod === 'sure' && g.anahtar !== 's999' && alt.length === 1) alt[0].baslik = alt[0].baslik; // tek âyet de başlıklı kalır
+      return { anahtar: g.anahtar, baslik: g.baslik, say: g.say, alt };
+    });
+  }
+
+  /* ── konu sorusu (kıyas / yapay zekâ notu kaydedilirken) ── */
+  function konuOnerileri() {
+    const m = {}; canli().forEach((n) => { const k = konuOf(n); if (k) m[k] = (m[k] || 0) + 1; });
+    return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 10).map((x) => x[0]);
+  }
+  const konuSlug = (t) => String(t || '').trim().replace(/^#+/, '').toLocaleLowerCase('tr').replace(/\s+/g, '_');
+  function konuSor(tamam, baslangic) {
+    if (baslangic) { tamam(konuSlug(baslangic)); return; }
+    const P = pencere('🏷 Bu not hangi konuda?', null, false); const k = P.k;
+    k.appendChild(el('div', 'nd-bos', 'Not Defteri’nde Sûre › Âyet › Konu düzeniyle görünsün. Boş bırakabilirsiniz.'));
+    const inp = el('input', 'nd-in'); inp.placeholder = 'Konu: örn. şefaat, kader, sabır'; k.appendChild(inp);
+    const oner = konuOnerileri();
+    if (oner.length) { const cs = el('div', 'df-cip'); oner.forEach((o) => { const b = el('button', 'df-c', konuAd(o)); b.onclick = () => { inp.value = konuAd(o); }; cs.appendChild(b); }); k.appendChild(cs); }
+    const sat = el('div', 'nd-arac'); sat.style.marginTop = '12px';
+    const bTamam = el('button', 'df-btn ana', '✓ Kaydet'); bTamam.onclick = () => { const v = konuSlug(inp.value); P.ov.remove(); tamam(v); };
+    const bAtla = el('button', 'df-btn', 'Konusuz kaydet'); bAtla.onclick = () => { P.ov.remove(); tamam(''); };
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') bTamam.click(); });
+    sat.appendChild(bTamam); sat.appendChild(bAtla); k.appendChild(sat);
+    setTimeout(() => { try { inp.focus(); } catch (e) {} }, 80);
+  }
+
   /* ── liste ── */
   let listeP = null, listeDurum = { ara: '', f: 'tumu' };
+  const GORUNUM_AD = [['sure', 'Sûre › Âyet › Konu'], ['konu', 'Konuya göre'], ['tur', 'Türe göre'], ['duz', 'Düz liste']];
+  const TUR_ROZET = { kiyas: '⚖ Kıyas', yz: '🤖 Yapay zekâ', not: '✍ Kendi notum' };
+  const konuOf = (n) => (n.etiket || [])[0] || '';
+  const konuAd = (k) => k ? k.replace(/_/g, ' ').replace(/^./u, (c) => c.toLocaleUpperCase('tr')) : 'Konusuz';
+  const gorunumOku = () => { const g = lsO('nd_gorunum', 'sure'); return GORUNUM_AD.some((x) => x[0] === g) ? g : 'sure'; };
+  const kapaliGrup = new Set();
   function yenileListe() { if (listeP && listeP.ov.parentNode) listeCiz(); }
   function ac(baslangic) {
     if (listeP && listeP.ov.parentNode) listeP.ov.remove();
     listeDurum = { ara: '', f: 'tumu' };
+    kapaliGrup.clear();
     listeP = pencere('📔 Not Defteri', () => { listeP = null; });
     if (baslangic && baslangic.ayet) listeDurum.ayet = baslangic.ayet;
     listeCiz();
@@ -134,6 +201,7 @@
     ust.appendChild(yeni); k.appendChild(ust);
     const ara = el('input', 'df-ara'); ara.type = 'search'; ara.placeholder = '🔍 Not, etiket ya da âyet ara…'; ara.value = listeDurum.ara; ara.style.marginTop = '10px'; k.appendChild(ara);
     const cip = el('div', 'df-cip'); k.appendChild(cip);
+    const gor = el('div', 'df-cip nd-gor'); k.appendChild(gor);
     const liste = el('div'); k.appendChild(liste);
     const fold = (x) => String(x || '').toLocaleLowerCase('tr');
     const cizL = () => {
@@ -149,8 +217,22 @@
       if (q) l = l.filter((n) => fold([n.baslik, n.govde, (n.etiket || []).join(' '), ayetYaz(n.ayet), (n.ayet || []).map(ayetEtiket).join(' ')].join(' ')).indexOf(q) >= 0);
       l.sort((a, b) => (b.sabit ? 1 : 0) - (a.sabit ? 1 : 0) || (b.g || 0) - (a.g || 0));
       liste.innerHTML = '';
+      gor.innerHTML = '';
+      GORUNUM_AD.forEach(([kod, ad]) => { const b = el('button', 'df-c' + (gorunumOku() === kod ? ' on' : ''), ad); b.onclick = () => { lsY('nd_gorunum', kod); kapaliGrup.clear(); cizL(); }; gor.appendChild(b); });
       if (!l.length) { liste.appendChild(el('div', 'nd-bos', hepsi.length ? 'Bu süzgeçte not yok.' : 'Henüz not yok. “＋ Yeni not” ile başlayın; âyet ve renk ekleyebilirsiniz.')); return; }
-      l.forEach((n) => liste.appendChild(kart(n)));
+      const mod = gorunumOku();
+      if (mod === 'duz') { l.forEach((n) => liste.appendChild(kart(n))); return; }
+      grupla(l, mod).forEach((g) => {
+        const gk = mod + '|' + g.anahtar; const kapali = kapaliGrup.has(gk);
+        const b = el('button', 'nd-grup' + (kapali ? ' kapali' : ''), (kapali ? '▸ ' : '▾ ') + g.baslik + ' · ' + g.say + ' not');
+        b.onclick = () => { if (kapaliGrup.has(gk)) kapaliGrup.delete(gk); else kapaliGrup.add(gk); cizL(); };
+        liste.appendChild(b);
+        if (kapali) return;
+        g.alt.forEach((a) => {
+          if (a.baslik) liste.appendChild(el('div', 'nd-alt-grup', a.baslik + ' · ' + a.notlar.length));
+          a.notlar.forEach((n) => liste.appendChild(kart(n)));
+        });
+      });
     };
     ara.oninput = () => { listeDurum.ara = ara.value; cizL(); };
     cizL();
@@ -159,8 +241,9 @@
   function kart(n) {
     const c = el('div', 'nd-kart'); c.style.setProperty('--nd-r', (RENK[n.renk] || RENK['']).h);
     if (n.sabit) c.appendChild(el('span', 'nd-pin', '📌'));
-    const t = TURLER[n.tur] || TURLER.not;
-    c.appendChild(el('h5', null, (n.tur && n.tur !== 'not' ? t[0] + ' ' : '') + (n.baslik || kisalt(n.govde, 40) || 'Başlıksız not')));
+    const rz = el('div', 'nd-rozet-sat'); rz.appendChild(el('span', 'nd-rozet nd-rozet-' + (n.tur === 'kiyas' || n.tur === 'yz' ? n.tur : 'not'), TUR_ROZET[n.tur === 'kiyas' || n.tur === 'yz' ? n.tur : 'not']));
+    if (konuOf(n)) rz.appendChild(el('span', 'nd-rozet nd-konu', '🏷 ' + konuAd(konuOf(n)))); c.appendChild(rz);
+    c.appendChild(el('h5', null, n.baslik || kisalt(n.govde, 40) || 'Başlıksız not'));
     if (n.govde && n.baslik) c.appendChild(el('p', null, n.govde)); else if (!n.baslik && n.govde.length > 40) c.appendChild(el('p', null, n.govde.slice(40)));
     const alt = el('div', 'nd-alt');
     (n.ayet || []).slice(0, 4).forEach((r) => { const b = el('button', 'nd-ay', ayetEtiket(r)); b.onclick = (e) => { e.stopPropagation(); ayetAc(r.sure, r.bas); if (listeP) listeP.kapat(); }; alt.appendChild(b); });
@@ -174,7 +257,7 @@
   function duzenle(id, ilk) {
     let n = id ? S.notlar[id] : null; const yeniMi = !n;
     if (!n) n = { id: yeniId(), baslik: '', govde: '', renk: '', ayet: (ilk && ilk.ayet) || [], etiket: [], sabit: false, tur: (ilk && ilk.tur) || 'not', kaynaklar: (ilk && ilk.kaynaklar) || [], surum: [], ts: Date.now(), g: Date.now() };
-    if (ilk && !yeniMi) Object.assign(n, ilk);
+    if (ilk) Object.assign(n, ilk);
     let kayitliGovde = n.govde, sonSurumTs = 0;
     const P = pencere(yeniMi ? '📝 Yeni not' : '📝 Not', () => { flush(); yenileListe(); }, true);
     const k = P.k;
@@ -225,7 +308,7 @@
     simdi.onclick = () => { const d = window.TefsirKarsilastir && window.TefsirKarsilastir.durum ? window.TefsirKarsilastir.durum() : null; if (!d || !d.sNo) { toast('Açık âyet yok'); return; } ay.value = d.sNo + ':' + d.aNo; ayEkle(); };
     k.appendChild(simdi); ayCiz();
     k.appendChild(el('div', 'nd-l', 'Etiket'));
-    const et = el('input', 'nd-in'); et.placeholder = '#şefaat #huşu'; et.value = (n.etiket || []).map((t) => '#' + t).join(' '); k.appendChild(et);
+    const et = el('input', 'nd-in'); et.placeholder = '#konu  (ilk etiket = notun konusu)  #diğer'; et.value = (n.etiket || []).map((t) => '#' + t).join(' '); k.appendChild(et);
     const sat = el('div', 'nd-arac'); sat.style.marginTop = '16px';
     const bBitti = el('button', 'df-btn ana', 'Bitti'); bBitti.onclick = () => P.kapat();
     sat.appendChild(bBitti);
@@ -246,7 +329,8 @@
   }
 
   window.NotDefteri = {
-    ac, duzenle, ekle, sil, senkron,
+    ac, duzenle, ekle, sil, senkron, konuSor,
+    guncelle: (id, a) => { const n = S.notlar[id]; if (!n) return false; Object.assign(n, a || {}); n.g = Date.now(); n.sil = false; degisti(); return true; },
     yeni: (o) => { const id = ekle(o || {}); return id; },
     notlar: () => canli(),
     ayetNotlari: (s, a) => canli().filter((n) => (n.ayet || []).some((r) => r.sure === s && r.bas <= a && r.bit >= a)),

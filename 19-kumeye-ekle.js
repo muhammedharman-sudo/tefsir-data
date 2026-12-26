@@ -107,7 +107,8 @@
           const konuId = hedef.slice(2); const bas = ar[0]; const ad = (yeniAd || '').trim() || (sAd(bas.sure) + ' ' + bas.sure + ':' + bas.bas + (bas.bit !== bas.bas ? '–' + bas.bit : '') + (ar.length > 1 ? ' +' + (ar.length - 1) : ''));
           const nk = KK.yeni(ad, ar, true); if (!nk) { toast_('Eklenemedi'); return; }
           KK.klasorAta(nk.id, konuId); const kn = klasorler.find((x) => x.id === konuId); kapat(); toast_('✓ “' + ad + '” ' + (kn ? kn.emoji + ' ' + kn.ad : 'klasörüne') + ' eklendi');
-        } else if (hedef) { const n = KK.aralikEkle(hedef, ar); const c = KK.liste().find((x) => x.id === hedef); kapat(); toast_(n ? '✓ ' + n + ' aralık “' + (c ? c.ad : 'kümeye') + '” kümesine eklendi' : 'Bu âyetler kümede zaten var'); }
+        } else if (hedef) { const n = KK.aralikEkle(hedef, ar); const c = KK.liste().find((x) => x.id === hedef); kapat();
+          if (n === 1 && ar.length === 1) { try { const isim = window.prompt('Bu aralığa isim verelim mi? (örn. Hud kıssası)\nBoş bırakabilirsin; isim yoksa yalnız sûre:âyet görünür.', ''); if (isim && isim.trim()) { const rs = KK.aralik(hedef); const ix = rs.findIndex((x) => x.sure === ar[0].sure && x.bas === ar[0].bas && x.bit === ar[0].bit); if (ix >= 0) KK.aralikEtiket(hedef, ix, isim.trim()); } } catch (e) {} } toast_(n ? '✓ ' + n + ' aralık “' + (c ? c.ad : 'kümeye') + '” kümesine eklendi' : 'Bu âyetler kümede zaten var'); }
         else { const ad = (yeniAd || '').trim(); if (!ad) { toast_('Yeni küme için ad yaz'); return; } const nk = KK.yeni(ad, ar); kapat(); toast_(nk ? '✓ “' + ad + '” kümesi oluşturuldu' : 'Küme oluşturulamadı'); }
         if (opt.bitti) try { opt.bitti(); } catch (e) {}
       };

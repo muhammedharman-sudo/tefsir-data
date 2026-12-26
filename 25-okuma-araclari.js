@@ -18,9 +18,14 @@
   /* ───────── stil ───────── */
   const st = document.createElement('style');
   st.textContent = `
-  #oa-fab{position:fixed;right:10px;bottom:96px;z-index:9000;display:none;flex-direction:column;gap:8px}
-  #oa-fab button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border,#ccc);background:var(--paper,#fff);color:var(--ink,#222);font-size:19px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.22);padding:0;font-family:"Source Serif 4",serif;font-weight:700}
-  #oa-fab button.on{background:var(--gold,#b8902f);color:#fff;border-color:transparent}
+  #oa-fab{position:fixed;right:0;bottom:96px;z-index:9000;display:none;flex-direction:row-reverse;align-items:center;gap:8px;transition:opacity .25s,transform .25s}
+  #oa-fab.kay{opacity:0;pointer-events:none;transform:translateX(30px)}
+  #oa-fab .oa-tg{width:30px;height:38px;border-radius:19px 0 0 19px;border:1px solid var(--border,#ccc);border-right:0;background:var(--paper,#fff);color:var(--ink,#222);font-size:16px;line-height:1;cursor:pointer;padding:0;opacity:.5;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  #oa-fab.acik .oa-tg{opacity:1}
+  #oa-fab .oa-alt{display:none;flex-direction:row;gap:8px;padding-right:2px}
+  #oa-fab.acik .oa-alt{display:flex}
+  #oa-fab .oa-alt button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border,#ccc);background:var(--paper,#fff);color:var(--ink,#222);font-size:19px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.22);padding:0;font-family:"Source Serif 4",serif;font-weight:700}
+  #oa-fab .oa-alt button.on{background:var(--gold,#b8902f);color:#fff;border-color:transparent}
   #oa-sec{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:9999;display:none}
   #oa-sec button{border:0;border-radius:999px;background:var(--ink,#222);color:var(--paper,#fff);font:600 14px "Source Serif 4",serif;padding:10px 16px;box-shadow:0 3px 14px rgba(0,0,0,.35);cursor:pointer}
   html.oa-odak :is(${OAGE}):not(.oa-cur){opacity:.3;transition:opacity .22s}
@@ -264,7 +269,15 @@
 
   /* ───────── yüzen düğmeler ───────── */
   const fab = el('div'); fab.id = 'oa-fab';
-  const dg = (id, t, ip, f) => { const b = el('button', null, t); if (id) b.id = id; b.title = ip; b.addEventListener('click', f); fab.appendChild(b); return b; };
+  const tg = el('button', 'oa-tg', '⚙'); tg.title = 'Okuma araçları'; fab.appendChild(tg);
+  const altK = el('div', 'oa-alt'); fab.appendChild(altK);
+  let kapZ = null;
+  const fabKapat = () => { clearTimeout(kapZ); fab.classList.remove('acik'); tg.textContent = '⚙'; };
+  const fabZamanla = () => { clearTimeout(kapZ); kapZ = setTimeout(fabKapat, 3000); };
+  tg.addEventListener('click', () => { if (fab.classList.contains('acik')) fabKapat(); else { fab.classList.add('acik'); tg.textContent = '›'; fabZamanla(); } });
+  let kayZ = null;
+  document.addEventListener('scroll', () => { fab.classList.add('kay'); fabKapat(); clearTimeout(kayZ); kayZ = setTimeout(() => fab.classList.remove('kay'), 700); }, { capture: true, passive: true });
+  const dg = (id, t, ip, f) => { const b = el('button', null, t); if (id) b.id = id; b.title = ip; b.addEventListener('click', () => { fabKapat(); f(); }); altK.appendChild(b); return b; };
   dg('oa-b-odak', '🎯', 'Odak modu', () => { A.odak = A.odak ? 0 : 1; ayarYaz(); odakKur(); toast(A.odak ? '🎯 Odak modu açık' : 'Odak modu kapalı'); });
   dg('oa-b-yeni', '＋', 'Ortadaki paragrafı karta çevir', () => {
     const p = (A.odak && cur) || ortadaki(); if (!p) { toast('Önce bir paragrafa getir'); return; }

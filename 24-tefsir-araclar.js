@@ -102,8 +102,10 @@
         govde = 'Yapay zekâ taslağı (düzeltin):\n' + c.metin;
       } catch (e) { toast('Taslak yazılamadı: ' + e.message); }
     }
-    const P = window.NotDefteri.duzenle(null, { tur: 'kiyas', ayet: [{ sure: s, bas: a, bit: a }], kaynaklar: kay, renk: 'turuncu', baslik: '⚖ ' + sureAd(s) + ' ' + s + ':' + a + ' — kıyas', govde });
-    kiyas = []; ciz();
+    window.NotDefteri.konuSor((konu) => {
+      window.NotDefteri.duzenle(null, { tur: 'kiyas', ayet: [{ sure: s, bas: a, bit: a }], kaynaklar: kay, renk: 'turuncu', baslik: '⚖ ' + sureAd(s) + ' ' + s + ':' + a + ' — kıyas', govde, etiket: konu ? [konu] : [] });
+      kiyas = []; ciz();
+    });
   }
 
   window.TefsirAraclar = { cubuk, kiyasTepsisi: () => kiyas.slice() };

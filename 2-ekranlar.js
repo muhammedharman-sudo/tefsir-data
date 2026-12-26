@@ -2967,7 +2967,7 @@ function kumeOkuDirekt(k, _tumAyetler) {
     refDiv.className = 'okuma-ref';
     refDiv.textContent = _ayetAraliklari.length > 1
       ? _ayetAraliklari.length + ' farklı aralık'
-      : (sure ? sure.isim : 'Sûre') + ' ' + k.sure + ':' + k.bas + '–' + k.bit;
+      : (sure ? sure.isim : 'Sûre') + ' ' + k.sure + ':' + k.bas + (k.bit !== k.bas ? '–' + k.bit : '');
 
     const yerImiKey = 'yerimi_kume_' + k.konu.replace(/\s/g, '_');
     const mevcutYerImi = localStorage.getItem(yerImiKey);
@@ -3075,7 +3075,35 @@ function kumeOkuDirekt(k, _tumAyetler) {
         const arBtn = document.createElement('button');
         arBtn.dataset.arIdx = arIdx;
         arBtn.style.cssText = 'padding:5px 12px;background:' + (arIdx === 0 ? 'var(--gold)' : 'var(--paper2)') + ';color:' + (arIdx === 0 ? '#fff' : 'var(--ink)') + ';border:1px solid var(--border);border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.15s;';
-        arBtn.textContent = (s ? s.isim : ar.sure) + ' ' + ar.sure + ':' + ar.bas + '–' + ar.bit;
+        const arRef = (s ? s.isim : ar.sure) + ' ' + ar.sure + ':' + ar.bas + (ar.bit !== ar.bas ? '–' + ar.bit : '');
+        const arEtiketCiz = () => {
+          arBtn.innerHTML = '';
+          if (ar.etiket) {
+            arBtn.style.borderRadius = '14px'; arBtn.style.textAlign = 'left'; arBtn.style.lineHeight = '1.25';
+            const l1 = document.createElement('div'); l1.textContent = ar.etiket; l1.style.cssText = 'font-size:13px;font-weight:700;';
+            const l2 = document.createElement('div'); l2.textContent = arRef; l2.style.cssText = 'font-size:10px;font-weight:400;opacity:.65;margin-top:1px;';
+            arBtn.appendChild(l1); arBtn.appendChild(l2);
+          } else { arBtn.style.borderRadius = '20px'; arBtn.style.textAlign = ''; arBtn.textContent = arRef; }
+        };
+        arEtiketCiz();
+        // Uzun basınca "Adlandır" (yalnız kullanıcı kümelerinde)
+        if (k.id && window.KutKume && window.KutKume.kume) {
+          let lpT = null, lpOldu = false;
+          const lpIptal = () => { clearTimeout(lpT); lpT = null; };
+          arBtn.addEventListener('pointerdown', () => { lpOldu = false; lpIptal(); lpT = setTimeout(() => {
+            lpOldu = true;
+            const y = window.prompt('Bu aralığa isim ver (örn. Hud kıssası).\nBoş bırakırsan isim kalkar, yalnız sûre:âyet görünür.', ar.etiket || '');
+            if (y === null) return;
+            const ad = y.trim();
+            try { window.KutKume.kume.aralikEtiket(k.id, arIdx, ad); } catch (e) {}
+            if (ad) ar.etiket = ad; else delete ar.etiket;
+            arEtiketCiz();
+          }, 550); });
+          ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach((o) => arBtn.addEventListener(o, lpIptal));
+          arBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+          arBtn.title = 'Uzun bas: aralığı adlandır';
+          arBtn.addEventListener('click', (e) => { if (lpOldu) { e.stopImmediatePropagation(); e.preventDefault(); lpOldu = false; } }, true);
+        }
         arBtn.onclick = () => {
           arWrap.querySelectorAll('button').forEach(b => {
             b.style.background = 'var(--paper2)';

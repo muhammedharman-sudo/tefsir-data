@@ -56,6 +56,12 @@
     '.tt-md h4{margin:0 0 12px;font-family:"Playfair Display","Source Serif 4",serif;font-size:17px;display:flex;justify-content:space-between;align-items:center}.tt-md h4 button{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}' +
     '.tt-md .tt-l{font-size:12.5px;color:var(--muted);margin:14px 0 6px;letter-spacing:.04em}.tt-md .tt-sat{display:flex;gap:6px;flex-wrap:wrap}.tt-md .tt-p{padding:9px 13px;border-radius:999px;border:1px solid var(--border);background:var(--paper);color:var(--ink);font:600 13.5px "Source Serif 4",serif;cursor:pointer}.tt-md .tt-p.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}' +
     '.tt-md input[type=range]{width:100%;accent-color:var(--gold)}.tt-md .tt-on{margin-top:14px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--paper);font-size:var(--tt-fs);line-height:var(--tt-lh)}';
+  /* dipnot kutusu: turkuaz (tema başına ton) */
+  c += '.tt-ayet .tt-dip{background:rgba(23,163,152,.13);border-left:4px solid #17a398}.tt-ayet .tt-dip b{color:#0b6e68}' +
+    'html[data-tt="nadiri"] .tt-ayet .tt-dip{background:rgba(23,163,152,.11);border-left-color:#14948a}' +
+    'html[data-tt="sepya"] .tt-ayet .tt-dip{background:rgba(24,143,134,.17);border-left-color:#17887f}html[data-tt="sepya"] .tt-ayet .tt-dip b{color:#0a5a54}' +
+    'html[data-tt="gece"] .tt-ayet .tt-dip{background:rgba(64,200,190,.15);border-left-color:#4fd1c5}html[data-tt="gece"] .tt-ayet .tt-dip b{color:#7be0d6}' +
+    '@media (prefers-color-scheme:dark){html[data-tt="oto"] .tt-ayet .tt-dip{background:rgba(64,200,190,.15);border-left-color:#4fd1c5}html[data-tt="oto"] .tt-ayet .tt-dip b{color:#7be0d6}}';
   css.textContent = c; document.head.appendChild(css);
 
   function uygula() {

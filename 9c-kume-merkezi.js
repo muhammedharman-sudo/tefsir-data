@@ -184,7 +184,7 @@
       topluB.appendChild(hepsi); topluB.appendChild(sifir); g.appendChild(topluB);
       if (tp <= 400) {
         c.ayetler.forEach((r) => {
-          if (c.ayetler.length > 1) g.appendChild(el('div', 'km-ay-baslik', sureAd(r.sure) + ' ' + r.sure + ':' + r.bas + '–' + r.bit));
+          if (c.ayetler.length > 1) g.appendChild(el('div', 'km-ay-baslik', (r.etiket ? r.etiket + ' · ' : '') + sureAd(r.sure) + ' ' + r.sure + ':' + r.bas + (r.bit !== r.bas ? '–' + r.bit : '')));
           const gr = el('div', 'km-ay-grid');
           for (let a = r.bas; a <= r.bit; a++) {
             const kk = r.sure + ':' + a; const b = el('button', 'km-ay' + (okunan.has(kk) ? ' sec' : ''), String(a));

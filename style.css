@@ -3097,3 +3097,10 @@ button.km-etiket{cursor:pointer;}.km-etiket-oner{background:var(--paper2,var(--p
 .kk-kare-ad{font-family:'Playfair Display',serif;font-weight:700;font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
 .kk-kare-yazar{margin-top:6px;font-size:12.5px;font-style:italic;color:var(--muted,#777);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .kk-kare-ayet{margin-top:auto;padding-top:8px;font-size:12px;color:var(--muted,#777);}
+
+/* ── Dipnot kutusu: turkuaz (açık temalar + koyu tema ayrı ton) ── */
+:root { --dip-bg: rgba(23,163,152,.14); --dip-kenar: #17a398; --dip-no: #0b6e68; }
+[data-tema="dark"] { --dip-bg: rgba(64,200,190,.16); --dip-kenar: #4fd1c5; --dip-no: #7be0d6; }
+[data-tema="yesil"] { --dip-bg: rgba(23,150,160,.15); --dip-kenar: #1596a0; --dip-no: #0a5f66; }
+.dipnot-kutu { background: var(--dip-bg) !important; border-left: 4px solid var(--dip-kenar) !important; }
+.dipnot-kutu > span:first-child { color: var(--dip-no) !important; }
