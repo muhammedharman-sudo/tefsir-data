@@ -79,7 +79,7 @@
   /* Tam sayfa not açıkken âyet penceresi ve altındaki sayfalar notun ÖNÜNDE açılsın (z-index) */
   (function onPlan() {
     const st = document.createElement('style'); st.id = 'nsy-onplan';
-    st.textContent = 'body.nsy-var .modal-overlay.open{z-index:10060 !important}body.nsy-var .atif-mini-modal{z-index:10065}body.nsy-var .kb-ov,body.nsy-var .kut-sheet-ov{z-index:10070 !important}';
+    st.textContent = 'body.nsy-var .modal-overlay.open{z-index:10060 !important}body.nsy-var .atif-mini-modal{z-index:10065}body.nsy-var .ke-ov{z-index:10070}';
     document.head.appendChild(st);
     const guncelle = () => { try { document.body.classList.toggle('nsy-var', !!document.querySelector('.nsy')); } catch (e) {} };
     const basla = () => { new MutationObserver(guncelle).observe(document.body, { childList: true }); guncelle(); };

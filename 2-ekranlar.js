@@ -166,6 +166,7 @@ function _iliskiliModalRender(sNo, aNo) {
 let aktifCuz = 0;
 let aramaStr = '';
 let aktifTipFiltre = '';
+let aktifTasnif = ''; // 1c-sure-tasnif-data.js: başlangıç tasnifi kodu
 const onizlemeCache = {};
 
 // ════════════════════════════════════════
@@ -253,7 +254,8 @@ function cuzSecDropdown(sel){
   sureListesiRender();
 }
 function tipSecDropdown(sel){
-  aktifTipFiltre = sel.value;
+  if (String(sel.value).indexOf('t:') === 0) { aktifTasnif = sel.value.slice(2); aktifTipFiltre = ''; }
+  else { aktifTasnif = ''; aktifTipFiltre = sel.value; }
   sureListesiRender();
 }
 function aramaYap(val){
@@ -362,10 +364,11 @@ function sureListesiRender(){
     kaynakListe = kaynakListe.slice().sort((a,b) => a.isim.localeCompare(b.isim, 'tr'));
   }
 
-  const filtreli = kaynakListe.filter((s)=>{
+  const tasnifK = aktifTasnif && typeof SURE_TASNIF !== 'undefined' ? SURE_TASNIF.find((t) => t.kod === aktifTasnif) : null;
+  let filtreli = kaynakListe.filter((s)=>{
     const sNo = s.mushafNo;
     const cuzOk = aktifCuz===0 || s.cuz===aktifCuz;
-    const tipOk = !aktifTipFiltre || s.tip===aktifTipFiltre;
+    const tipOk = (!aktifTipFiltre || s.tip===aktifTipFiltre) && (!tasnifK || tasnifK.set.has(sNo));
     if (_aramaAyetHedef) return cuzOk && tipOk && sNo === _aramaAyetHedef.sNo;
     const araOk = !aramaStr ||
       s.isim.toLowerCase().includes(aramaStr) ||
@@ -373,6 +376,22 @@ function sureListesiRender(){
       String(sNo).includes(aramaStr);
     return cuzOk && tipOk && araOk;
   });
+
+  // Başlangıç tasnifi seçiliyse: bilgi kutusu, mushaf sırasında alt gruplar
+  let altGrupNo = null;
+  if (tasnifK) {
+    const kutu = document.createElement('div');
+    kutu.style.cssText = 'margin:0 0 10px;padding:10px 12px;border-left:3px solid var(--gold);background:rgba(184,144,47,.09);border-radius:0 10px 10px 0;font-family:"Source Serif 4",serif;';
+    kutu.innerHTML = '<div style="font-weight:700;font-size:14px;color:var(--ink)"></div><div style="font-size:12.5px;line-height:1.5;opacity:.8;margin-top:3px"></div>';
+    kutu.children[0].textContent = tasnifK.ikon + ' ' + tasnifK.ad + ' sûreler · ' + tasnifK.hepsi.length;
+    kutu.children[1].textContent = tasnifK.ozet + (tasnifK.not ? ' Not: ' + tasnifK.not : '');
+    list.appendChild(kutu);
+    if (aktifSiralama === 'mushaf' && tasnifK.alt.length > 1) {
+      const gi = (n) => tasnifK.alt.findIndex((a) => a.s.indexOf(n) >= 0);
+      filtreli = filtreli.slice().sort((a, b) => (gi(a.mushafNo) - gi(b.mushafNo)) || (a.mushafNo - b.mushafNo));
+      altGrupNo = gi;
+    }
+  }
 
   if(filtreli.length===0){
     list.innerHTML = '<div class="bos-durum"><div class="ic">🔍</div>Sonuç bulunamadı</div>';
@@ -383,8 +402,20 @@ function sureListesiRender(){
   let oncekiHarf = '';
   let oncekiYil = null;
 
+  let oncekiAlt = -2;
   filtreli.forEach(s=>{
     const sNo = s.mushafNo || (SURELER.indexOf(s)+1);
+
+    if (altGrupNo) {
+      const g = altGrupNo(sNo);
+      if (g !== oncekiAlt) {
+        oncekiAlt = g;
+        const ab = document.createElement('div');
+        ab.style.cssText = 'padding:10px 4px 4px;font-family:"Playfair Display",serif;font-size:15px;font-weight:700;color:var(--gold2);border-bottom:1px solid var(--border);margin-bottom:6px;';
+        ab.textContent = (tasnifK.alt[g] || {}).ad || '';
+        if (ab.textContent) { if (/[\u0600-\u06FF]/.test(ab.textContent)) ab.style.direction = 'rtl'; list.appendChild(ab); }
+      }
+    }
 
     if (aktifSiralama === 'alfa') {
       const harf = s.isim.charAt(0).toLocaleUpperCase('tr');
