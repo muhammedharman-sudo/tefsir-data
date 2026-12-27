@@ -13,7 +13,7 @@
       const alt = kart.querySelector('.sk-kart-metin');
       if (alt && window.TefsirKarsilastir && window.TefsirKarsilastir.klasorAc) {
         const b = document.createElement('button'); b.className = 'sk-kart-tefsir'; b.textContent = '📖 Tefsirde';
-        b.onclick = (e) => { e.stopPropagation(); const items = []; for (let a = k.bas; a <= k.bit; a++) items.push({ s: sNo, a }); window.TefsirKarsilastir.klasorAc(items, k.konu); };
+        b.onclick = (e) => { e.stopPropagation(); const items = []; const sn = (typeof SURELER !== 'undefined' && SURELER[sNo - 1]) ? SURELER[sNo - 1].isim : 'Sûre ' + sNo; const ref = sn + ' ' + sNo + ':' + k.bas + (k.bit !== k.bas ? '–' + k.bit : ''); for (let a = k.bas; a <= k.bit; a++) items.push({ s: sNo, a, r: ref }); window.TefsirKarsilastir.klasorAc(items, k.konu); };
         alt.appendChild(b);
       }
     } catch (e) {}

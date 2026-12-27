@@ -43,6 +43,7 @@
     '.tk-md button.tk-tamam{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-size:15px}' +
     '.tk-ara button.tk-alimbtn{background:var(--ink);color:var(--gold2);border-color:var(--ink);padding:9px 14px;font-size:14px}' +
     '.tk-kl{display:flex;align-items:center;gap:8px;background:rgba(184,144,47,.14);border:1px solid rgba(184,144,47,.4);border-radius:14px;padding:8px 10px 8px 12px;margin:0 0 10px;font-size:14px}.tk-kl .ad{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tk-kl .say{font-weight:700;color:var(--gold);white-space:nowrap}.tk-kl button{border:0;background:none;color:var(--ink);font-size:16px;padding:4px 8px;cursor:pointer}' +
+    '.tk-kb{margin:-4px 0 10px;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(184,144,47,.07);border-radius:0 10px 10px 0}.tk-kb .b{font-weight:700;font-size:15px;color:var(--ink);line-height:1.3}.tk-kb .r{font-size:11.5px;opacity:.65;margin-top:2px}.tk-kb .k{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.02em;margin-bottom:1px}.tk-lg{margin:10px 2px 2px;padding:6px 10px;border-radius:9px;background:rgba(184,144,47,.14);font-weight:700;font-size:13px;color:var(--ink)}.tk-lg small{display:block;font-weight:400;opacity:.65;font-size:11px}' +
     '.tk-ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.tk-pb{font-family:"Playfair Display","Source Serif 4",serif;font-size:17px;font-weight:700}.tk-px{border:0;background:none;color:var(--muted);font-size:20px;padding:4px 8px;cursor:pointer}' +
     '.tk-parama{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--paper2);color:var(--ink);font-size:16px;margin-bottom:8px}' +
     '.tk-peylem{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.tk-peylem button{padding:7px 11px;border-radius:16px;border:1px solid var(--border);background:none;color:var(--ink);font-size:13px;cursor:pointer}' +
@@ -208,7 +209,8 @@
     const ov = el('div', 'tk-md'); const k = el('div'); ov.appendChild(k);
     const kapat = () => ov.remove(); ov.addEventListener('click', (e) => { if (e.target === ov) kapat(); });
     const bas = el('div', 'tk-ph'); bas.appendChild(el('div', 'tk-pb', '📂 ' + K.ad)); const x = el('button', 'tk-px', '✕'); x.onclick = kapat; bas.appendChild(x); k.appendChild(bas);
-    K.items.forEach((it, i) => { const b = el('button', 'tk-ks', null); b.style.cssText = 'display:block;width:100%;text-align:left;padding:11px 12px;margin:4px 0;border-radius:11px;border:1px solid var(--border);background:' + (i === K.i ? 'rgba(184,144,47,.16)' : 'none') + ';color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer'; b.textContent = (i === K.i ? '● ' : '') + (i + 1) + '. ' + sureAdi(it.s) + ' ' + it.s + ':' + it.a; b.onclick = () => { kapat(); klasorGit(i); }; k.appendChild(b); });
+    let sonBas = null;
+    K.items.forEach((it, i) => { const bas2 = (it.k || '') + '|' + (it.t || it.r || ''); if ((it.t || it.r) && bas2 !== sonBas) { sonBas = bas2; const lg = el('div', 'tk-lg', (it.k ? it.k + ' › ' : '') + (it.t || it.r)); if (it.t && it.r) lg.appendChild(el('small', null, it.r)); k.appendChild(lg); } const b = el('button', 'tk-ks', null); b.style.cssText = 'display:block;width:100%;text-align:left;padding:11px 12px;margin:4px 0;border-radius:11px;border:1px solid var(--border);background:' + (i === K.i ? 'rgba(184,144,47,.16)' : 'none') + ';color:var(--ink);font-family:inherit;font-size:15px;cursor:pointer'; b.textContent = (i === K.i ? '● ' : '') + (i + 1) + '. ' + sureAdi(it.s) + ' ' + it.s + ':' + it.a; b.onclick = () => { kapat(); klasorGit(i); }; k.appendChild(b); });
     document.body.appendChild(ov);
   }
 
@@ -226,6 +228,14 @@
       const lb = el('button', null, '☰'); lb.title = 'Listeden seç'; lb.onclick = klasorListesi; sr.appendChild(lb);
       const xb = el('button', null, '✕'); xb.title = 'Klasör modundan çık'; xb.onclick = () => { klasorCik(); tefsirlerEkraniRender(); }; sr.appendChild(xb);
       ic.appendChild(sr);
+      const cu = K.items[ix];
+      if (cu && (cu.t || cu.r)) { // aralık başlığı: isim varsa isim, yoksa sûre:âyet
+        const kb = el('div', 'tk-kb');
+        if (cu.k) kb.appendChild(el('div', 'k', cu.k));
+        kb.appendChild(el('div', 'b', cu.t || cu.r));
+        if (cu.t && cu.r) kb.appendChild(el('div', 'r', cu.r));
+        ic.appendChild(kb);
+      }
     }
     const kok = el('div', 'tk-ana'); ic.appendChild(kok);
 
@@ -318,5 +328,5 @@
     return r;
   };
 
-  window.TefsirKarsilastir = { durum: () => ({ sNo: S.sNo, aNo: S.aNo, klasor: S.klasor }), metinler: () => { const o = []; sirali().forEach((a) => { if (!acikMi(a)) return; const e = girdi(a, S.sNo, S.aNo); if (e) o.push({ alim: a, ad: ad(a), grup: e.grup, meal: e.meal || '', tefsir: e.tefsir || '' }); }); return o; }, klasorAc: (items, ad, i0) => { const g = []; const gor = {}; (items || []).forEach((x) => { const a = x.s + ':' + x.a; if (!gor[a] && x.s >= 1 && x.s <= 114 && x.a >= 1) { gor[a] = 1; g.push({ s: x.s, a: x.a }); } }); if (!g.length) return false; S.klasor = { ad: ad || 'Klasör', items: g, i: Math.max(0, Math.min(g.length - 1, i0 || 0)) }; S.sNo = g[S.klasor.i].s; S.aNo = g[S.klasor.i].a; kaydetDurum(); klasorKaydet(); lsS('tk_mod', 'karsi'); if (typeof tabGec === 'function') tabGec('tefsirler'); else tefsirlerEkraniRender(); return true; }, klasorCik: () => { klasorCik(); }, ac: (sNo, aNo) => { klasorCik(); S.sNo = sNo; S.aNo = aNo || 1; kaydetDurum(); lsS('tk_mod', 'karsi'); if (typeof tabGec === 'function') tabGec('tefsirler'); else tefsirlerEkraniRender(); } };
+  window.TefsirKarsilastir = { durum: () => ({ sNo: S.sNo, aNo: S.aNo, klasor: S.klasor }), metinler: () => { const o = []; sirali().forEach((a) => { if (!acikMi(a)) return; const e = girdi(a, S.sNo, S.aNo); if (e) o.push({ alim: a, ad: ad(a), grup: e.grup, meal: e.meal || '', tefsir: e.tefsir || '' }); }); return o; }, klasorAc: (items, ad, i0) => { const g = []; const gor = {}; (items || []).forEach((x) => { const a = x.s + ':' + x.a; if (!gor[a] && x.s >= 1 && x.s <= 114 && x.a >= 1) { gor[a] = 1; const q = { s: x.s, a: x.a }; if (x.t) q.t = x.t; if (x.r) q.r = x.r; if (x.k) q.k = x.k; g.push(q); } }); if (!g.length) return false; S.klasor = { ad: ad || 'Klasör', items: g, i: Math.max(0, Math.min(g.length - 1, i0 || 0)) }; S.sNo = g[S.klasor.i].s; S.aNo = g[S.klasor.i].a; kaydetDurum(); klasorKaydet(); lsS('tk_mod', 'karsi'); if (typeof tabGec === 'function') tabGec('tefsirler'); else tefsirlerEkraniRender(); return true; }, klasorCik: () => { klasorCik(); }, ac: (sNo, aNo) => { klasorCik(); S.sNo = sNo; S.aNo = aNo || 1; kaydetDurum(); lsS('tk_mod', 'karsi'); if (typeof tabGec === 'function') tabGec('tefsirler'); else tefsirlerEkraniRender(); } };
 })();

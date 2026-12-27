@@ -17,19 +17,22 @@
   }
   const tefsirNotlari = () => (window.Vurgu ? window.Vurgu.notlar('T|') : []);
 
+  /* Tefsir metninden alınan notu tam sayfa aç (Notlarım ve Tefsir Defteri ortak kullanır) */
+  function tefsirNotAc(key, g, sonra) {
+    const x = tefsirNotlari().map((v) => ({ v, k: window.Vurgu.kaynakAdi(v.key) })).find((y) => y.k && y.v.key === key && y.v.g === g); if (!x) return;
+    const yen = () => { try { window.NotSayfa.tazele(); } catch (e) {} try { if (sonra) sonra(); } catch (e) {} };
+    window.NotSayfa.ac({ baslik: '📝 Not', rozet: x.k.alim + ' · ' + x.k.sure + ' ' + x.k.grup, adAlani: true, ad: x.v.b || '', metin: x.v.n, detay: false, gitAd: 'Tefsirde göster',
+      onKaydet: (r) => { window.Vurgu.notYaz(key, g, r.metin, r.ad); yen(); }, onSil: () => { window.Vurgu.notYaz(key, g, ''); yen(); },
+      onGit: () => { window.NotSayfa.kapatListeler(); if (window.AlintiNot) window.AlintiNot.kaynagiAc(x.k.kaynak); } });
+  }
+
   function tefsirGrubuAc(alim) {
     const hepsi = () => tefsirNotlari().map((v) => ({ v, k: window.Vurgu.kaynakAdi(v.key) })).filter((x) => x.k && x.k.alim === alim);
     window.NotSayfa.liste({
       baslik: '📜 ' + kisalt(alim, 24), bos: 'Bu tefsirde not yok.', anahtar: 'tefsirnot',
       gorunumler: [{ kod: 'sure', ad: '📖 Sûreye göre', grup: (c) => c.sure }, { kod: 'tarih', ad: '🕒 Tarihe göre' }],
       getir: () => hepsi().map((x) => ({ id: x.v.key + '#' + x.v.g, sure: x.k.sure, rozet: x.k.sure + ' · ' + x.k.grup, baslik: x.v.b || kisalt(x.v.q, 90), ozet: x.v.n.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim(), alt: new Date(x.v.t).toLocaleDateString('tr-TR'), etiketler: [] })),
-      onAc: (id) => {
-        const i = id.lastIndexOf('#'); const key = id.slice(0, i), g = id.slice(i + 1);
-        const x = hepsi().find((y) => y.v.key === key && y.v.g === g); if (!x) return;
-        window.NotSayfa.ac({ baslik: '📝 Not', rozet: x.k.alim + ' · ' + x.k.sure + ' ' + x.k.grup, adAlani: true, ad: x.v.b || '', metin: x.v.n, detay: false, gitAd: 'Tefsirde göster',
-          onKaydet: (r) => { window.Vurgu.notYaz(key, g, r.metin, r.ad); }, onSil: () => window.Vurgu.notYaz(key, g, ''),
-          onGit: () => { window.NotSayfa.kapatListeler(); if (window.AlintiNot) window.AlintiNot.kaynagiAc(x.k.kaynak); } });
-      },
+      onAc: (id) => { const i = id.lastIndexOf('#'); tefsirNotAc(id.slice(0, i), id.slice(i + 1)); },
     });
   }
 
@@ -40,7 +43,7 @@
       getir: async () => {
         const o = [];
         o.push({ ikon: '📖', ad: 'Âyet notlarım', alt: 'Sûre ve âyetlere yazdıklarım', say: ayetNotSayisi(), f: () => { window.NotSayfa.kapatListeler(); if (typeof tabGec === 'function') tabGec('notlar'); } });
-        const nd = window.NotDefteri ? window.NotDefteri.notlar().length : 0;
+        const nd = (window.NotDefteri ? window.NotDefteri.notlar().length : 0) + tefsirNotlari().length;
         o.push({ ikon: '📔', ad: 'Tefsir defterim', alt: 'Kıyas, yapay zekâ ve kendi notlarım', say: nd, f: () => { window.NotSayfa.kapatListeler(); if (window.NotDefteri) window.NotDefteri.ac(); } });
         const tn = tefsirNotlari();
         o.push({ ikon: '📜', ad: 'Tefsir notlarım', alt: 'Tefsir metninde seçip yazdıklarım', say: tn.length, f: () => {
@@ -62,5 +65,5 @@
       },
     });
   }
-  window.Notlarim = { ac };
+  window.Notlarim = { ac, tefsirNotAc };
 })();

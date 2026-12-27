@@ -76,6 +76,15 @@
   .nsy-bosmsj{padding:30px 20px;text-align:center;color:var(--muted,#888);font-size:14px;line-height:1.6;grid-column:1/-1}
   .nsy-sari{border-left-color:#e0b400}.nsy-yesil{border-left-color:#3f9b5b}.nsy-mavi{border-left-color:#3d7dca}.nsy-pembe{border-left-color:#d4558a}.nsy-turuncu{border-left-color:#e07a2a}.nsy-mor{border-left-color:#8a5bc2}
   `;
+  /* Tam sayfa not açıkken âyet penceresi ve altındaki sayfalar notun ÖNÜNDE açılsın (z-index) */
+  (function onPlan() {
+    const st = document.createElement('style'); st.id = 'nsy-onplan';
+    st.textContent = 'body.nsy-var .modal-overlay.open{z-index:10060 !important}body.nsy-var .atif-mini-modal{z-index:10065}body.nsy-var .kb-ov,body.nsy-var .kut-sheet-ov{z-index:10070 !important}';
+    document.head.appendChild(st);
+    const guncelle = () => { try { document.body.classList.toggle('nsy-var', !!document.querySelector('.nsy')); } catch (e) {} };
+    const basla = () => { new MutationObserver(guncelle).observe(document.body, { childList: true }); guncelle(); };
+    if (document.body) basla(); else document.addEventListener('DOMContentLoaded', basla);
+  })();
   (function stil() { if ($('nsy-css')) return; const s = document.createElement('style'); s.id = 'nsy-css'; s.textContent = CSS; document.head.appendChild(s); })();
 
   const listeler = []; // açık listeler (tazele için)

@@ -497,11 +497,12 @@
     sonKonuYaz: (id) => { try { localStorage.setItem('ka_son_klasor', id); } catch (e) {} },
   };
   // ── Tefsirde karşılaştırma için âyet dizileri ──
-  function ayetDizisi(c) { const o = []; (c.ayetler || []).forEach((r) => { for (let a = r.bas; a <= r.bit && a - r.bas < 500; a++) o.push({ s: r.sure, a }); }); return o; }
+  function aralikRef(r) { return sureAd(r.sure) + ' ' + r.sure + ':' + r.bas + (r.bit !== r.bas ? '–' + r.bit : ''); }
+  function ayetDizisi(c, kumeAdiYaz) { const o = []; (c.ayetler || []).forEach((r) => { const ref = aralikRef(r); for (let a = r.bas; a <= r.bit && a - r.bas < 500; a++) { const q = { s: r.sure, a, r: ref }; if (r.etiket) q.t = r.etiket; if (kumeAdiYaz && c.baslik) q.k = c.baslik; o.push(q); } }); return o; }
   function konuAyetleri(konuId) {
     const k = konular().find((x) => x.id === konuId); if (!k) return null;
     const tum = tumKumeler(); const o = [];
-    (k.uyeler || []).forEach((key) => { const c = tum.find((x) => x.key === key); if (c) ayetDizisi(c).forEach((x) => o.push(x)); });
+    (k.uyeler || []).forEach((key) => { const c = tum.find((x) => x.key === key); if (c) ayetDizisi(c, true).forEach((x) => o.push(x)); });
     return { ad: (k.emoji || '📁') + ' ' + k.ad, items: o };
   }
   function tefsirdeAc(items, ad) {
