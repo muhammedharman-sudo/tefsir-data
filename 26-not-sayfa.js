@@ -37,6 +37,8 @@
   .nsy-turler::-webkit-scrollbar{display:none}
   .nsy-tur{flex:0 0 auto;border:1px solid var(--border,#ddd);background:transparent;color:var(--ink,#222);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
   .nsy-tur.sec{background:var(--gold,#b8892b);color:#fff;border-color:var(--gold,#b8892b)}
+  .nsy-ad{width:100%;box-sizing:border-box;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--paper,#fff);color:var(--ink,#222);padding:11px 12px;font:700 17px 'Playfair Display','Source Serif 4',serif;margin-bottom:10px;outline:none}.nsy-ad:focus{border-color:var(--gold,#b8892b)}
+  .nsy-kay{font-size:13px;line-height:1.5;border-left:3px solid var(--gold,#b8892b);padding:4px 8px;margin:6px 0;background:var(--paper2,#f6f3ec);border-radius:0 8px 8px 0}.nsy-kay button{float:right;border:0;background:none;color:var(--muted,#888);font-size:15px;cursor:pointer}
   .nsy-oku{font-size:var(--nsy-fs,17px);line-height:1.9;min-height:120px;padding:2px 0}
   .nsy-bos{color:var(--muted,#888);font-style:italic}
   .nsy-ta{width:100%;box-sizing:border-box;min-height:46vh;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--paper,#fff);color:var(--ink,#222);padding:12px;font-size:var(--nsy-fs,17px);line-height:1.8;font-family:inherit;resize:none;outline:none}
@@ -122,9 +124,10 @@
     o = o || {}; yaziBoyu(0);
     const ov = el('div', 'nsy'); ov.setAttribute('role', 'dialog');
     let duzenle = !!o.yeni || !String(o.metin || '').trim();
-    let tur = o.tur || ''; let kirli = false;
+    let tur = o.tur || ''; let kirli = !!o.kirli;
     const gercekKapat = () => { ov.remove(); if (o.onKapat) { try { o.onKapat(); } catch (e) {} } tazele(); };
     const kapat = (sorulsun) => {
+      if (sorulsun && kirli && o.otoKaydet) { kaydetB.onclick(); return; }
       if (sorulsun && kirli) { onay('Kaydedilmemiş değişiklikler var. Kapatılsın mı?', gercekKapat, 'Kapat'); return; }
       gercekKapat();
     };
@@ -139,7 +142,9 @@
     // gövde
     const gov = el('div', 'nsy-gov'); ov.appendChild(gov);
     if (o.rozet) gov.appendChild(el('span', 'nsy-rozet', o.rozet));
-    if (o.alinti) { const q = el('div', 'nsy-alinti', o.alinti); q.title = 'Dokun: tamamını göster / daralt'; q.onclick = () => q.classList.toggle('ac'); gov.appendChild(q); }
+    let adEl = null;
+    if (o.adAlani) { adEl = el('input', 'nsy-ad'); adEl.placeholder = o.adYer || 'Not adı (isteğe bağlı)'; adEl.value = o.ad || ''; adEl.addEventListener('input', () => { kirli = true; }); gov.appendChild(adEl); }
+    else if (o.alinti) { const q = el('div', 'nsy-alinti', o.alinti); q.title = 'Dokun: tamamını göster / daralt'; q.onclick = () => q.classList.toggle('ac'); gov.appendChild(q); }
     if (o.turler && o.turler.length) {
       const tr = el('div', 'nsy-turler');
       const dugmeler = [];
@@ -165,9 +170,10 @@
     if (o.renkler && o.renkler.length) {
       const rs = el('div', 'nsy-renkler'); rs.style.cssText = 'display:flex;gap:8px;align-items:center;margin:8px 0 2px;flex-wrap:wrap';
       rs.appendChild(el('span', 'nsy-yardim', 'Renk:'));
-      o.renkler.forEach(([kod, sinif, ad]) => {
-        const b = el('button', sinif, kod === 'yok' ? '∅' : ''); b.title = ad; b.type = 'button';
+      o.renkler.forEach(([kod, sinif, ad, hex]) => {
+        const b = el('button', sinif, kod === 'yok' || kod === '' ? '∅' : ''); b.title = ad; b.type = 'button'; if (hex) b.style.background = hex;
         b.style.cssText = 'width:30px;height:30px;border-radius:50%;border:2px solid ' + (renk === kod ? 'var(--ink,#222)' : 'transparent') + ';cursor:pointer;padding:0';
+        if (hex) b.style.background = hex;
         b.onclick = () => { renk = kod; kirli = true; rs.querySelectorAll('button').forEach((x) => { x.style.borderColor = 'transparent'; }); b.style.borderColor = 'var(--ink,#222)'; };
         rs.appendChild(b);
       });
@@ -175,6 +181,18 @@
     }
     det.appendChild(et); det.appendChild(ay);
     det.appendChild(el('div', 'nsy-yardim', 'Âyet bağı, metindeki atıflardan önerilir; düzeltebilirsiniz. Bağlı not, o âyetin ilgili konular listesinde de görünür.'));
+    let sabit = !!o.sabit;
+    if (o.sabit !== undefined) {
+      const sb = el('button', 'nsy-tur', sabit ? '📌 Sabit' : '📍 Sabitle'); sb.type = 'button'; sb.style.marginTop = '6px';
+      sb.onclick = () => { sabit = !sabit; sb.textContent = sabit ? '📌 Sabit' : '📍 Sabitle'; kirli = true; };
+      det.appendChild(sb);
+    }
+    let kaynaklar = (o.kaynaklar || []).map((x) => Object.assign({}, x));
+    if (o.kaynaklar !== undefined && kaynaklar.length) {
+      const kk = el('div'); kk.appendChild(el('div', 'nsy-yardim', 'Kaynaklar'));
+      const kCiz = () => { kk.querySelectorAll('.nsy-kay').forEach((x) => x.remove()); kaynaklar.forEach((x, i) => { const d = el('div', 'nsy-kay'); const b = el('button', null, '✕'); b.title = 'Kaynağı çıkar'; b.onclick = () => { kaynaklar.splice(i, 1); kirli = true; kCiz(); }; d.appendChild(b); d.appendChild(el('b', null, x.ad || 'Kaynak')); d.appendChild(document.createTextNode(' ' + (x.metin || ''))); kk.appendChild(d); }); };
+      kCiz(); det.appendChild(kk);
+    }
     if (o.detay !== false) gov.appendChild(det);
     if (o.ekBilgi) gov.appendChild(el('div', 'nsy-yardim', o.ekBilgi));
     // araç çubuğu
@@ -197,12 +215,12 @@
     function gorunum() {
       oku.style.display = duzenle ? 'none' : ''; ta.style.display = duzenle ? '' : 'none'; arac.style.display = duzenle ? '' : 'none';
       kaydetB.style.display = duzenle ? '' : 'none'; duzB.style.display = duzenle ? 'none' : '';
-      if (duzenle) { setTimeout(() => { try { ta.focus(); } catch (e) {} }, 60); } else rozetCiz();
+      if (duzenle) { setTimeout(() => { try { if (adEl && !o.metin && !ta.value) { adEl.focus(); } else { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); ta.scrollTop = ta.scrollHeight; } } catch (e) {} }, 60); } else rozetCiz();
     }
     duzB.onclick = () => { duzenle = true; gorunum(); };
     oku.addEventListener('dblclick', () => { duzenle = true; gorunum(); });
     kaydetB.onclick = () => {
-      const v = { metin: ta.value.trim(), tur, etiket: et.value, ayet: ay.value, renk };
+      const v = { metin: ta.value.trim(), tur, etiket: et.value, ayet: ay.value, renk, ad: adEl ? adEl.value.trim() : '', sabit, kaynaklar };
       if (!ayDokunuldu && !v.ayet && o.ayetOner) { try { v.ayet = o.ayetOner(v.metin) || ''; } catch (e) {} }
       let r; try { r = o.onKaydet && o.onKaydet(v); } catch (e) { alert('Kaydedilemedi: ' + e.message); return; }
       if (r === false) return;

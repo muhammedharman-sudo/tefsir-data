@@ -193,7 +193,7 @@
     if (listeP && listeP.ov.parentNode) listeP.ov.remove();
     listeDurum = { ara: '', f: 'tumu' };
     kapaliGrup.clear();
-    listeP = pencere('📔 Not Defteri', () => { listeP = null; });
+    listeP = pencere('📔 Not Defteri', () => { listeP = null; }, true);
     if (baslangic && baslangic.ayet) listeDurum.ayet = baslangic.ayet;
     listeCiz();
   }
@@ -257,7 +257,38 @@
   }
 
   /* ── düzenleyici ── */
+
+  /* ── Not düzenleyici: Kütüphane'deki tam sayfa not sistemi (not araçları, ad alanı) ── */
   function duzenle(id, ilk) {
+    if (!window.NotSayfa) return duzenleEski(id, ilk);
+    let n = id ? S.notlar[id] : null; const yeniMi = !n;
+    if (!n) n = { id: yeniId(), baslik: '', govde: '', renk: '', ayet: (ilk && ilk.ayet) || [], etiket: [], sabit: false, tur: (ilk && ilk.tur) || 'not', kaynaklar: (ilk && ilk.kaynaklar) || [], surum: [], ts: Date.now(), g: Date.now() };
+    if (ilk) Object.assign(n, ilk);
+    const kayitliGovde = n.govde; let sonSurum = 0;
+    const tur = n.tur === 'kiyas' ? '⚖ Kıyas notu' : n.tur === 'yz' ? '🤖 Yapay zekâ notu' : '✍ Kendi notum';
+    return window.NotSayfa.ac({
+      baslik: yeniMi ? '📝 Yeni not' : '📝 Not', rozet: tur,
+      adAlani: true, ad: n.baslik || '', adYer: 'Not adı',
+      metin: n.govde || '', yeni: yeniMi, otoKaydet: true, kirli: yeniMi && !!(n.govde || n.baslik),
+      renk: n.renk || '', renkler: RENKLER.map(([kod, ad, hex]) => [kod, '', ad, hex]),
+      sabit: !!n.sabit, kaynaklar: n.kaynaklar || [],
+      etiket: (n.etiket || []).map((t) => '#' + t).join(' '), etiketOner: konuOnerileri(),
+      ayet: ayetYaz(n.ayet || []),
+      onKaydet: (v) => {
+        const et = Array.from(new Set(String(v.etiket || '').split(/[\s,;]+/).map((t) => t.replace(/^#+/, '').toLocaleLowerCase('tr')).filter(Boolean)));
+        const ay = ayetCoz(v.ayet);
+        const bos = !v.ad && !v.metin.trim() && !ay.length && !(v.kaynaklar || []).length;
+        if (bos && !S.notlar[n.id]) return;
+        if (kayitliGovde !== v.metin && kayitliGovde && String(kayitliGovde).trim()) { (n.surum = n.surum || []).push({ t: kayitliGovde, g: Date.now() }); if (n.surum.length > 20) n.surum.shift(); }
+        n.baslik = v.ad; n.govde = v.metin; n.etiket = et; n.ayet = ay; n.renk = v.renk || ''; n.sabit = !!v.sabit; n.kaynaklar = v.kaynaklar || [];
+        n.g = Date.now(); n.sil = false; S.notlar[n.id] = n; degisti();
+      },
+      onSil: yeniMi ? null : () => { sil(n.id); },
+      onKapat: () => { yenileListe(); },
+    });
+  }
+
+  function duzenleEski(id, ilk) {
     let n = id ? S.notlar[id] : null; const yeniMi = !n;
     if (!n) n = { id: yeniId(), baslik: '', govde: '', renk: '', ayet: (ilk && ilk.ayet) || [], etiket: [], sabit: false, tur: (ilk && ilk.tur) || 'not', kaynaklar: (ilk && ilk.kaynaklar) || [], surum: [], ts: Date.now(), g: Date.now() };
     if (ilk) Object.assign(n, ilk);

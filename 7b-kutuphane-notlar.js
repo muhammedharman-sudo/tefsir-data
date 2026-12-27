@@ -461,14 +461,15 @@
     const yeniMi = !!n.yeni;
     NotSayfa.ac({
       baslik: yeniMi ? '📝 Yeni not' : '📝 Not', rozet: n.kad,
-      alinti: kisalt(alinti(n), 700), 
-      metin: n.metin || '', tur: n.tur || '', turler: TURLER,
+      
+      adAlani: true, ad: n.baslik || '', adYer: 'Not adı (isteğe bağlı)',
+      metin: yeniMi && !n.metin ? '> ' + alinti(n).replace(/\s*\n+\s*/g, ' ') + '\n\n' : (n.metin || ''), kirli: yeniMi, tur: n.tur || '', turler: TURLER,
       renk: n.renk || 'yok', renkler: RENKLER.map((r) => [r, 'kut-vur-' + r, RENK_AD[r]]).concat([['yok', 'kut-vur-yok', 'Renk yok (yalnız işaret)']]),
       etiket: (n.etiket || []).map((t) => '#' + t).join(' '), etiketOner: tumEtiketler().map((x) => x[0]),
       ayet: ayetYaz(n.ayet) || ayetOner(alinti(n), n.metin), ayetOner: (m) => ayetOner(alinti(n), m),
       yeni: yeniMi, gitAd: 'Kitapta göster',
       onKaydet: (v) => {
-        n.metin = v.metin; n.etiket = etiketTemizle(v.etiket); if (v.renk) n.renk = v.renk; if (v.tur) n.tur = v.tur; else delete n.tur;
+        n.metin = v.metin; n.baslik = v.ad || ''; n.etiket = etiketTemizle(v.etiket); if (v.renk) n.renk = v.renk; if (v.tur) n.tur = v.tur; else delete n.tur;
         n.ayet = ayetCoz(v.ayet); n.g = Date.now();
         delete n.yeni; S.notlar[n.id] = n;
         kopar(n.id); notuUygula(n, IC().K.acik && IC().K.acik.url === n.kitap ? IC().K.acik.ayr : null);
@@ -481,7 +482,7 @@
   function kartVeri(n) {
     const t = n.tur && TUR[n.tur] ? TUR[n.tur].e + ' ' + TUR[n.tur].a : '';
     const a = (n.ayet || [])[0];
-    return { id: n.id, kitap: n.kad || '', rozet: [t, n.kad].filter(Boolean).join(' · '), baslik: kisalt(alinti(n), 90), ozet: n.metin ? n.metin.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim() : '', alt: tarih(n.ts), renk: n.renk && n.renk !== 'yok' ? n.renk : '', etiketler: n.etiket || [], ayet: a ? ayetAd(a[0]) + ' ' + a[0] + ':' + (a[2] !== a[1] ? a[1] + '-' + a[2] : a[1]) + ((n.ayet || []).length > 1 ? ' +' + ((n.ayet || []).length - 1) : '') : '' };
+    return { id: n.id, kitap: n.kad || '', rozet: [t, n.kad].filter(Boolean).join(' · '), baslik: n.baslik || kisalt(alinti(n), 90), ozet: n.metin ? n.metin.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim() : '', alt: tarih(n.ts), renk: n.renk && n.renk !== 'yok' ? n.renk : '', etiketler: n.etiket || [], ayet: a ? ayetAd(a[0]) + ' ' + a[0] + ':' + (a[2] !== a[1] ? a[1] + '-' + a[2] : a[1]) + ((n.ayet || []).length > 1 ? ' +' + ((n.ayet || []).length - 1) : '') : '' };
   }
   function kitapNotlariAc() {
     if (!window.NotSayfa) return kitapNotlariEski();

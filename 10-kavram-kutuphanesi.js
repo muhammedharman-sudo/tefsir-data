@@ -326,6 +326,7 @@
     const oner = m.s ? [{ sure: m.s, bas: m.a || 1, bit: m.z || m.a || 1 }] : [];
     window.NotSayfa.ac({
       baslik: yeni ? '📝 Yeni not' : '📝 Not', rozet: '🧩 ' + m.b,
+      adAlani: true, ad: n && n.baslik && n.baslik !== m.b ? n.baslik : '', kirli: !n && !!ilkMetin,
       metin: n ? n.govde : (ilkMetin || ''), yeni,
       etiket: n ? (n.etiket || []).map((t) => '#' + t).join(' ') : '', ayet: n ? ND().ayetYaz(n.ayet) : (m.s && m.a ? ND().ayetYaz(oner) : ''),
       gitAd: 'Makaleyi aç',
@@ -333,8 +334,8 @@
         const et = Array.from(new Set(String(v.etiket || '').split(/[\s,;]+/).map((t) => t.replace(/^#+/, '').toLocaleLowerCase('tr')).filter(Boolean)));
         const ay = ND().ayetCoz(v.ayet);
         if (!v.metin && !et.length && !ay.length) return false;
-        if (n) ND().guncelle(n.id, { govde: v.metin, etiket: et, ayet: ay });
-        else ND().yeni({ baslik: m.b, govde: v.metin, etiket: et, ayet: ay, tur: 'not', kaynaklar: [{ ad: m.b + ' (' + (KAYNAK_KISA[m.k] || m.k) + ')', metin: '', url: NURL(m) }] });
+        if (n) ND().guncelle(n.id, { baslik: v.ad || m.b, govde: v.metin, etiket: et, ayet: ay });
+        else ND().yeni({ baslik: v.ad || m.b, govde: v.metin, etiket: et, ayet: ay, tur: 'not', kaynaklar: [{ ad: m.b + ' (' + (KAYNAK_KISA[m.k] || m.k) + ')', metin: '', url: NURL(m) }] });
       },
       onSil: n ? () => ND().sil(n.id) : null,
       onGit: n ? () => { window.NotSayfa.kapatListeler(); oku(m); } : null,
@@ -371,7 +372,7 @@
     const m = idx ? idx.maddeler.find((x) => String(x.i) === String(id)) : null;
     const veriler = () => {
       const o = tumKavramNotlari().filter((n) => (n.kaynaklar || []).some((k) => k.url === 'kavram:' + id)).map(kartVeri);
-      if (window.Vurgu) window.Vurgu.notlar('K|').filter((v) => v.key === 'K|' + id).forEach((v) => o.push({ id: 'v:' + v.g, rozet: '✂ Seçili metin', baslik: kisalt(v.q, 90), ozet: v.n.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim(), alt: new Date(v.t).toLocaleDateString('tr-TR'), etiketler: [] }));
+      if (window.Vurgu) window.Vurgu.notlar('K|').filter((v) => v.key === 'K|' + id).forEach((v) => o.push({ id: 'v:' + v.g, rozet: '✂ Seçili metin', baslik: v.b || kisalt(v.q, 90), ozet: v.n.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim(), alt: new Date(v.t).toLocaleDateString('tr-TR'), etiketler: [] }));
       return o;
     };
     window.NotSayfa.liste({
@@ -380,8 +381,8 @@
       onAc: (nid) => {
         if (String(nid).slice(0, 2) === 'v:') {
           const g = nid.slice(2); const v = window.Vurgu.notlar('K|').find((x) => x.key === 'K|' + id && x.g === g); if (!v) return;
-          window.NotSayfa.ac({ baslik: '📝 Not', rozet: '🧩 ' + (m ? m.b : ''), alinti: v.q, metin: v.n, detay: false, gitAd: 'Makalede göster',
-            onKaydet: (x) => { window.Vurgu.notYaz(v.key, v.g, x.metin); }, onSil: () => window.Vurgu.notYaz(v.key, v.g, ''),
+          window.NotSayfa.ac({ baslik: '📝 Not', rozet: '🧩 ' + (m ? m.b : ''), adAlani: true, ad: v.b || '', metin: v.n, detay: false, gitAd: 'Makalede göster',
+            onKaydet: (x) => { window.Vurgu.notYaz(v.key, v.g, x.metin, x.ad); }, onSil: () => window.Vurgu.notYaz(v.key, v.g, ''),
             onGit: m ? () => { window.NotSayfa.kapatListeler(); oku(m); } : null });
         } else { const n = ND().kavramNotlari().find((x) => x.id === nid); if (n && m) notEditoru(m, n); }
       },

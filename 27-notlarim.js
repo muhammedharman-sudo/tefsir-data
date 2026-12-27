@@ -22,12 +22,12 @@
     window.NotSayfa.liste({
       baslik: '📜 ' + kisalt(alim, 24), bos: 'Bu tefsirde not yok.', anahtar: 'tefsirnot',
       gorunumler: [{ kod: 'sure', ad: '📖 Sûreye göre', grup: (c) => c.sure }, { kod: 'tarih', ad: '🕒 Tarihe göre' }],
-      getir: () => hepsi().map((x) => ({ id: x.v.key + '#' + x.v.g, sure: x.k.sure, rozet: x.k.sure + ' · ' + x.k.grup, baslik: kisalt(x.v.q, 90), ozet: x.v.n.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim(), alt: new Date(x.v.t).toLocaleDateString('tr-TR'), etiketler: [] })),
+      getir: () => hepsi().map((x) => ({ id: x.v.key + '#' + x.v.g, sure: x.k.sure, rozet: x.k.sure + ' · ' + x.k.grup, baslik: x.v.b || kisalt(x.v.q, 90), ozet: x.v.n.replace(/[#>*\-{}\[\]]+/g, ' ').replace(/\s+/g, ' ').trim(), alt: new Date(x.v.t).toLocaleDateString('tr-TR'), etiketler: [] })),
       onAc: (id) => {
         const i = id.lastIndexOf('#'); const key = id.slice(0, i), g = id.slice(i + 1);
         const x = hepsi().find((y) => y.v.key === key && y.v.g === g); if (!x) return;
-        window.NotSayfa.ac({ baslik: '📝 Not', rozet: x.k.alim + ' · ' + x.k.sure + ' ' + x.k.grup, alinti: x.v.q, metin: x.v.n, detay: false, gitAd: 'Tefsirde göster',
-          onKaydet: (r) => { window.Vurgu.notYaz(key, g, r.metin); }, onSil: () => window.Vurgu.notYaz(key, g, ''),
+        window.NotSayfa.ac({ baslik: '📝 Not', rozet: x.k.alim + ' · ' + x.k.sure + ' ' + x.k.grup, adAlani: true, ad: x.v.b || '', metin: x.v.n, detay: false, gitAd: 'Tefsirde göster',
+          onKaydet: (r) => { window.Vurgu.notYaz(key, g, r.metin, r.ad); }, onSil: () => window.Vurgu.notYaz(key, g, ''),
           onGit: () => { window.NotSayfa.kapatListeler(); if (window.AlintiNot) window.AlintiNot.kaynagiAc(x.k.kaynak); } });
       },
     });

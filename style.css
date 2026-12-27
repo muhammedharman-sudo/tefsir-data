@@ -2846,7 +2846,7 @@ body{
 .kb-grup .kb-kart-satir:empty{display:none;}
 
 /* ── Metne işaret (!, —, ●, ?, ★, ➜) ── */
-.kut-vur-yok{background:transparent;border-bottom:2px dotted var(--gold);}
+.kut-vur-yok{background:transparent;}
 .kutn-renk.kut-vur-yok{background:var(--paper);border:1px dashed var(--border);color:var(--muted);font-size:13px;}
 .kut-is::before{content:attr(data-is);display:inline-block;margin-right:.3em;font-weight:900;font-family:'Source Serif 4',serif;user-select:none;-webkit-user-select:none;pointer-events:none;}
 .kut-is-unlem::before{color:#c0392b;}.kut-is-tire::before{color:#a07830;}.kut-is-nokta::before{color:#2f6db5;}

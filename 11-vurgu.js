@@ -13,7 +13,7 @@
     'mark.vg[data-m]::before{content:attr(data-m) " ";color:var(--gold);font-weight:700;font-style:normal}' +
     '.vg-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:9998;display:none;gap:8px;align-items:center;padding:8px 10px;background:var(--ink,#222);border-radius:26px;box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:96vw}' +
     '.vg-bar button{border:0;background:none;color:#fff;font-size:18px;line-height:1;min-width:34px;height:34px;border-radius:50%;cursor:pointer;padding:0}' +
-    'mark.vg[data-n]::after{content:" 📝";font-size:.8em}.vg-bar{flex-wrap:wrap;justify-content:center;user-select:none;-webkit-user-select:none}.vg-nt{flex-basis:100%;color:#fff;font-size:13px;line-height:1.4;max-width:280px;padding:2px 6px 4px;opacity:.9;white-space:pre-wrap}' +
+    'mark.vg[data-n]::after{content:" 📝";font-size:.8em}.vg-bar{flex-wrap:wrap;justify-content:center;user-select:none;-webkit-user-select:none}.vg-nt{max-height:5.6em;overflow:auto;flex-basis:100%;color:#fff;font-size:13px;line-height:1.4;max-width:280px;padding:2px 6px 4px;opacity:.9;white-space:pre-wrap}' +
     '.vg-md{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}.vg-md>div{background:var(--paper,#fff);color:var(--ink,#222);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px;max-height:80vh;overflow:auto}.vg-md textarea{width:100%;min-height:110px;font-size:16px;padding:10px;border:1px solid var(--border,#ccc);border-radius:10px;background:var(--paper2,#fff);color:inherit;box-sizing:border-box}.vg-md button{font-size:15px;padding:10px 14px;margin:8px 8px 0 0;border-radius:10px;border:1px solid var(--border,#ccc);background:none;color:inherit}.vg-md button.vg-ok{background:var(--ink,#222);color:#fff}.vg-md q{display:block;margin:0 0 10px;font-style:italic;opacity:.85}' +
     '.vg-bar .vg-r{border:2px solid rgba(255,255,255,.6)}.vg-bar .vg-sil{font-size:13px;width:auto;padding:0 10px;border-radius:17px;background:rgba(255,255,255,.15)}';
   document.head.appendChild(css);
@@ -182,6 +182,30 @@
   }
   const yeniId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
+
+  /* ── tam sayfa not: yeni seçim veya var olan vurgunun notu ── */
+  function notSayfaAc(m0) {
+    const k = m0.ctx.key;
+    const kay = m0.tur === 'duzenle' ? (liste(k).find((r) => r.g === m0.g && !r.d && r.n) || liste(k).find((r) => r.g === m0.g && !r.d) || {}) : {};
+    const onc = kay.n || '', ad0 = kay.b || '';
+    const alinti = m0.tur === 'yeni' ? m0.parcalar.map((p) => p.q).join(' … ') : liste(k).filter((r) => r.g === m0.g && !r.d).map((r) => r.q).join(' … ');
+    const yaz = (n, ad) => {
+      const t = Date.now();
+      if (m0.tur === 'yeni') { const g = yeniId(); m0.parcalar.forEach((p, i) => liste(k).push({ id: g + '.' + i, g, q: p.q, pre: p.pre, c: 'yok', m: '', n: i === 0 ? n : '', b: i === 0 ? (ad || '') : '', t })); const sel = window.getSelection(); if (sel) sel.removeAllRanges(); }
+      else { const h = liste(k).filter((r) => r.g === m0.g && !r.d); h.forEach((r) => { r.n = ''; r.b = ''; r.t = t; }); if (h[0]) { h[0].n = n; h[0].b = ad || ''; } kaldir(m0.ctx.kok, m0.g); }
+      kaydet(); uygulaHepsi();
+    };
+    if (window.NotSayfa) {
+      window.NotSayfa.ac({
+        baslik: '📝 Not', rozet: kaynakAdi(m0.ctx), adAlani: true, ad: ad0, adYer: 'Not adı (isteğe bağlı)',
+        metin: onc || ('> ' + alinti.replace(/\s*\n+\s*/g, ' ') + '\n\n'), yeni: !onc, detay: false, kirli: !onc,
+        onKaydet: (v) => { yaz(v.metin, v.ad); },
+        onSil: onc ? () => yaz('', '') : null,
+        onKapat: () => { try { const sel = window.getSelection(); if (sel) sel.removeAllRanges(); } catch (e) {} },
+      });
+    } else notSor(alinti, onc, (n) => yaz(n, ''));
+  }
+
   bar.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || !mod) return;
     const ctx = mod.ctx, k = ctx.key;
@@ -193,26 +217,7 @@
     }
     if (b.dataset.a === 'kume') { const metin = mod.tur === 'yeni' ? mod.parcalar.map((p) => p.q).join(' ') : liste(k).filter((r) => r.g === mod.g && !r.d).map((r) => r.q).join(' '); gizle(); if (window.KumeyeEkle) window.KumeyeEkle.metinleAc(metin); else alert('Kümeye ekleme modülü yüklenmedi.'); return; }
     if (b.dataset.a === 'kav') { const metin = mod.tur === 'yeni' ? mod.parcalar.map((p) => p.q).join(' … ') : liste(k).filter((r) => r.g === mod.g && !r.d).map((r) => r.q).join(' … '); const kay = kaynakAdi(ctx); gizle(); if (ctx.key.slice(0, 2) === 'K|' && window.KavramMakalePasaj) { const kok = ctx.kok; const kd = kok.dataset || {}; let kaynak = ''; try { const m0 = kok.parentElement && kok.parentElement.querySelector('.kk-meta'); kaynak = m0 ? ((/^(Kalkan|Kavramlar|Ansiklopedi|Yeni eklenenler)/.exec(m0.textContent) || [])[1] || '') : ''; } catch (e) {} window.KavramMakalePasaj.ekle({ metin, id: ctx.key.slice(2), baslik: kd.vb || '', kaynak: ({ 'Kalkan': 'kalkan', 'Kavramlar': 'kavramlar', 'Ansiklopedi': 'ansiklopedi', 'Yeni eklenenler': 'yeni' })[kaynak] || '' }); return; } kavramaEkle(metin, kay); return; }
-    if (b.dataset.a === 'not') {
-      const m0 = mod; const onc = m0.tur === 'duzenle' ? ((liste(k).find((r) => r.g === m0.g && !r.d && r.n) || {}).n || '') : '';
-      const alinti = m0.tur === 'yeni' ? m0.parcalar.map((p) => p.q).join(' … ') : liste(k).filter((r) => r.g === m0.g && !r.d).map((r) => r.q).join(' … ');
-      gizle();
-      const yaz = (n) => {
-        const t = Date.now();
-        if (m0.tur === 'yeni') { const g = yeniId(); m0.parcalar.forEach((p, i) => liste(k).push({ id: g + '.' + i, g, q: p.q, pre: p.pre, c: 'yok', m: '', n: i === 0 ? n : '', t })); const sel = window.getSelection(); if (sel) sel.removeAllRanges(); }
-        else { const h = liste(k).filter((r) => r.g === m0.g && !r.d); h.forEach((r) => { r.n = ''; r.t = t; }); if (h[0]) h[0].n = n; kaldir(m0.ctx.kok, m0.g); }
-        kaydet(); uygulaHepsi();
-      };
-      if (window.NotSayfa) {
-        window.NotSayfa.ac({
-          baslik: '📝 Not', rozet: kaynakAdi(m0.ctx), alinti, metin: onc, yeni: !onc, detay: false,
-          onKaydet: (v) => { if (!v.metin) { if (m0.tur === 'yeni') return; } yaz(v.metin); },
-          onSil: onc ? () => yaz('') : null,
-          onKapat: () => { try { const sel = window.getSelection(); if (sel) sel.removeAllRanges(); } catch (e) {} },
-        });
-      } else notSor(alinti, onc, yaz);
-      return;
-    }
+    if (b.dataset.a === 'not') { const m0 = mod; gizle(); notSayfaAc(m0); return; }
     if (mod.tur === 'yeni') {
       const c = b.dataset.c || 'yok', m = b.dataset.m || '';
       const g = yeniId(); const t = Date.now();
@@ -245,7 +250,16 @@
     if (bar.contains(e.target)) return;
     const m = e.target.closest && e.target.closest('mark.vg');
     const sel = window.getSelection();
-    if (m && (!sel || sel.isCollapsed)) { const ctx = baglamBul(m); if (ctx) { goster({ tur: 'duzenle', ctx, g: m.dataset.g }); return; } }
+    if (m && (!sel || sel.isCollapsed)) {
+      const ctx = baglamBul(m);
+      if (ctx) {
+        // 📝 simgesine dokunuldu mu? (işaret, vurgunun son satırının sağ ucunda)
+        let ikon = false;
+        if (m.hasAttribute('data-n')) { try { const rs = m.getClientRects(); const r = rs[rs.length - 1]; const fs = parseFloat(getComputedStyle(m).fontSize) || 16; ikon = r && e.clientX >= r.right - fs * 1.8 && e.clientY >= r.top - 4 && e.clientY <= r.bottom + 4; } catch (x) {} }
+        if (ikon) { gizle(); notSayfaAc({ tur: 'duzenle', ctx, g: m.dataset.g }); return; }
+        goster({ tur: 'duzenle', ctx, g: m.dataset.g }); return;
+      }
+    }
     if (mod && mod.tur === 'duzenle') gizle();
   });
 
@@ -257,13 +271,13 @@
         if (onek && key.slice(0, 2) !== onek) return;
         const gr = {};
         canli(key).forEach((r) => { (gr[r.g] = gr[r.g] || []).push(r); });
-        Object.keys(gr).forEach((g) => { const n = (gr[g].find((r) => r.n) || {}).n; if (n) o.push({ key, g, q: gr[g].map((r) => r.q).join(' … '), n, t: Math.max.apply(null, gr[g].map((r) => r.t || 0)) }); });
+        Object.keys(gr).forEach((g) => { const n = (gr[g].find((r) => r.n) || {}).n; if (n) o.push({ key, g, q: gr[g].map((r) => r.q).join(' … '), n, b: (gr[g].find((r) => r.b) || {}).b || '', t: Math.max.apply(null, gr[g].map((r) => r.t || 0)) }); });
       });
       return o.sort((a, b) => b.t - a.t);
     },
-    notYaz(key, g, metin) {
+    notYaz(key, g, metin, baslik) {
       const h = canli(key).filter((r) => r.g === g); if (!h.length) return false;
-      const t = Date.now(); h.forEach((r) => { r.n = ''; r.t = t; }); h[0].n = String(metin || '');
+      const t = Date.now(); h.forEach((r) => { r.n = ''; r.b = ''; r.t = t; }); h[0].n = String(metin || ''); h[0].b = String(baslik || '');
       document.querySelectorAll('mark.vg[data-g="' + g + '"]').forEach((m) => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); p.removeChild(m); p.normalize(); });
       kaydet(); uygulaHepsi(); return true;
     },
