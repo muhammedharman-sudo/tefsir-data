@@ -967,12 +967,18 @@
         if (q && !N(h.t).includes(q)) return;
         const b = el('button', 'kut-ic-oge kut-ic-l' + Math.min(5, h.lv) + (h.id === aktifId ? ' kut-aktif' : ''), h.t);
         b.onclick = () => { sheetKapat(); konumaGit(h.pi, true); konumuKaydet(); };
-        liste.appendChild(b);
+        if (!window.KutNot || !window.KutNot.baslikNotuAc) { liste.appendChild(b); return; }
+        const sat = el('div', 'kut-ic-sat'); const say = window.KutNot.baslikNotSay(h.pi);
+        const nb = el('button', 'kut-ic-not' + (say ? ' var' : ''), say ? '📝 ' + say : '＋📝'); nb.title = say ? 'Başlık notunu aç' : 'Bu başlığa not ekle';
+        nb.onclick = (e) => { e.stopPropagation(); window.KutNot.baslikNotuAc(h.pi); };
+        sat.appendChild(b); sat.appendChild(nb); liste.appendChild(sat);
       });
       if (!liste.children.length) liste.appendChild(el('div', 'kut-yardim', 'Eşleşen başlık yok.'));
     };
     ara.oninput = () => cizliste(ara.value);
     cizliste('');
+    const yenile = () => { if (!liste.isConnected) { document.removeEventListener('kutnot:degisti', yenile); return; } cizliste(ara.value); };
+    document.addEventListener('kutnot:degisti', yenile);
     const g = sheetAc('İçindekiler (' + heads.length + ')', ic);
     setTimeout(() => { const a = liste.querySelector('.kut-aktif'); if (a) a.scrollIntoView({ block: 'center' }); }, 30);
   }

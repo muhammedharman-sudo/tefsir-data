@@ -184,7 +184,7 @@
 
 
   /* ── tam sayfa not: yeni seçim veya var olan vurgunun notu ── */
-  function notSayfaAc(m0) {
+  function notSayfaAc(m0, bitti) {
     const k = m0.ctx.key;
     const kay = m0.tur === 'duzenle' ? (liste(k).find((r) => r.g === m0.g && !r.d && r.n) || liste(k).find((r) => r.g === m0.g && !r.d) || {}) : {};
     const onc = kay.n || '', ad0 = kay.b || '';
@@ -201,7 +201,7 @@
         metin: onc || ('> ' + alinti.replace(/\s*\n+\s*/g, ' ') + '\n\n'), yeni: !onc, detay: false, kirli: !onc,
         onKaydet: (v) => { yaz(v.metin, v.ad); },
         onSil: onc ? () => yaz('', '') : null,
-        onKapat: () => { try { const sel = window.getSelection(); if (sel) sel.removeAllRanges(); } catch (e) {} },
+        onKapat: () => { try { const sel = window.getSelection(); if (sel) sel.removeAllRanges(); } catch (e) {} if (bitti) { try { bitti(); } catch (e) {} } },
       });
     } else notSor(alinti, onc, (n) => yaz(n, ''));
   }
@@ -264,7 +264,22 @@
   });
 
   /* ── Dışa açık API (Notlarım merkezi için): seçili metne bağlı notlar ── */
+  // İçindekiler başlığı için not: başlık metnine bağlı (renksiz) not kaydı
+  function baslikBul(kok, hedef) {
+    const ctx = baglamBul(kok); if (!ctx || !hedef) return null;
+    const { d, metin } = metinDugumleri(kok);
+    const x = d.find((z) => hedef.contains(z.n) && z.n.data.trim() && !(z.n.parentElement && z.n.parentElement.closest('.kk-sec-ok')));
+    if (!x) return null;
+    const q = x.n.data.trim(), ofs = x.s + x.n.data.indexOf(q);
+    const kayit = liste(ctx.key).find((r) => !r.d && r.q === q && r.n);
+    return { ctx, q, pre: metin.slice(Math.max(0, ofs - 30), ofs), kayit };
+  }
   window.Vurgu = {
+    baslikNotuVar(kok, hedef) { const b = baslikBul(kok, hedef); return !!(b && b.kayit); },
+    baslikNotu(kok, hedef, bitti) {
+      const b = baslikBul(kok, hedef); if (!b) return false;
+      notSayfaAc(b.kayit ? { tur: 'duzenle', ctx: b.ctx, g: b.kayit.g } : { tur: 'yeni', ctx: b.ctx, parcalar: [{ q: b.q, pre: b.pre }] }, bitti); return true;
+    },
     notlar(onek) { // onek: 'K|' (Kavram) veya 'T|' (Tefsir); [{key, g, q, n, t}]
       const o = [];
       Object.keys(VERI).forEach((key) => {

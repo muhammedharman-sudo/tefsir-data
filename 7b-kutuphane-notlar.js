@@ -37,7 +37,7 @@
   const notlar = () => canli().filter((n) => !salt(n));
   function yerelYaz() { lsYaz(ANAHTAR, JSON.stringify(S)); }
   function degisti() {
-    yerelYaz(); lsYaz(KIRLI, '1'); durum = 'bekliyor'; durumYaz();
+    yerelYaz(); lsYaz(KIRLI, '1'); durum = 'bekliyor'; durumYaz(); try { document.dispatchEvent(new Event('kutnot:degisti')); } catch (e) { /* sessiz */ }
     clearTimeout(zamanSenk); zamanSenk = setTimeout(senkron, 4000);
   }
 
@@ -261,6 +261,14 @@
     const k = IC().K.acik;
     return { id: yeniId(), kitap: k.url, kad: k.ad, seg, renk: 'yok', metin: '', etiket: [], ayet: [], ts: Date.now(), g: Date.now(), yeni: true };
   }
+  // ── İçindekiler: başlığa not (özet çalışma) ──
+  function baslikSeg(pi) {
+    const k = IC() && IC().K.acik; const e = k && k.els[pi]; if (!e) return null;
+    const tam = e.textContent; let o = 0, z = tam.length; while (o < z && /\s/.test(tam[o])) o++; while (z > o && /\s/.test(tam[z - 1])) z--;
+    return z > o ? [{ pi, o, q: tam.slice(o, z) }] : null;
+  }
+  function baslikNotlari(pi) { const k = IC() && IC().K.acik; if (!k) return []; return notlar().filter((n) => n.kitap === k.url && n.seg && n.seg[0] && n.seg[0].pi === pi).sort((a, b) => b.ts - a.ts); }
+  function baslikNotuAc(pi) { const l = baslikNotlari(pi); if (l.length) { notAc(l[0].id); return true; } const seg = baslikSeg(pi); if (!seg) return false; notFormu(taslak(seg)); return true; }
   function yeniNot(seg) { const n = taslak(seg); delete n.yeni; S.notlar[n.id] = n; return n; }
 
   function notFormuEski(n) {
@@ -683,5 +691,5 @@
     const n = { id: yeniId(), kitap: url, kad, seg: [{ pi, o: 0, q }], renk: 'yok', metin: String(metin || '').trim(), etiket: etiket || [], ayet: [], ts: Date.now(), g: Date.now() };
     S.notlar[n.id] = n; degisti(); if (ayr) { notuUygula(n, ayr); } listeleriTazele(); return n;
   }
-  window.KutNot = { kitapGruplari, kitabinNotlariAc, etiketNotlari, konuSayfasi, kitapNotlari, yzNotuEkle, konularAc, tekrarAc, TURLER, okumaHazir, notAc, kitapNotlariAc, defterAc, ayetNotlari, notKarti, senkron, ara, _durum: () => ({ S, durum }) };
+  window.KutNot = { baslikNotuAc, baslikNotSay: (pi) => baslikNotlari(pi).length, kitapGruplari, kitabinNotlariAc, etiketNotlari, konuSayfasi, kitapNotlari, yzNotuEkle, konularAc, tekrarAc, TURLER, okumaHazir, notAc, kitapNotlariAc, defterAc, ayetNotlari, notKarti, senkron, ara, _durum: () => ({ S, durum }) };
 })();

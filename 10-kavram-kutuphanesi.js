@@ -220,7 +220,7 @@
       const hepsi = el('button', 'kk-toc-b', '⇅ Tüm başlıkları aç / kapat'); hepsi.style.fontWeight = '600';
       hepsi.onclick = () => { const l = Array.from(kutu.querySelectorAll('details.kk-sec')); const ac = l.some((x) => !x.open); l.forEach((x) => { x.open = ac; }); try { localStorage.setItem('kk_sec_kip', ac ? 'ac' : 'kapat'); } catch (e) {} };
       d.appendChild(hepsi);
-      eslesen.forEach((e, i) => { const b = el('button', 'kk-toc-b', e.metin); b.onclick = () => { const h = kutu.querySelector('#kk-h' + i); if (h) { if (h.tagName === 'DETAILS') h.open = true; h.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }; d.appendChild(b); });
+      eslesen.forEach((e, i) => { const b = el('button', 'kk-toc-b', e.metin); b.onclick = () => { const h = kutu.querySelector('#kk-h' + i); if (h) { if (h.tagName === 'DETAILS') h.open = true; h.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }; d.appendChild(tocSatir(b, kutu, () => kutu.querySelector('#kk-h' + i + ' > summary'))); });
       tocEl = d; frag.appendChild(d);
     } else { on.forEach(ekle); }
     govde.forEach((x, j) => {
@@ -245,6 +245,15 @@
     return { hash: false, baslikRanklari: Array.from(bas.keys()).map((j) => govde[j].r) };
   }
 
+  // İçindekiler satırı: başlık düğmesi + 📝 not (başlığa bağlı özet notu)
+  function tocSatir(b, kutu, hedef) {
+    if (!window.Vurgu || !window.Vurgu.baslikNotu) return b;
+    const w = el('div', 'kk-toc-sat'); const n = el('button', 'kk-toc-not');
+    const yaz = () => { const h = hedef(); const v = h && window.Vurgu.baslikNotuVar(kutu, h); n.textContent = v ? '📝' : '＋📝'; n.classList.toggle('var', !!v); n.title = v ? 'Başlık notunu aç' : 'Bu başlığa not ekle'; };
+    n.onclick = (e) => { e.stopPropagation(); const h = hedef(); if (h) window.Vurgu.baslikNotu(kutu, h, yaz); };
+    w.appendChild(b); w.appendChild(n); setTimeout(yaz, 0); return w;
+  }
+
   // Elle işaretli (#n) başlıklı makale: iç içe açılır bölümler + girintili içindekiler
   function hashCiz(kutu, B, tb, paraEl, notlar, kaydir) {
     const ilkH = B.find((x) => x.h);
@@ -267,7 +276,7 @@
       basliklar.forEach((h, i) => {
         const b = el('button', 'kk-toc-b', h.s); b.style.paddingLeft = (4 + (h.h - 1) * 16) + 'px';
         b.onclick = () => { const q = kutu.querySelector('#kk-h' + i); if (q) { let u = q; while (u && u !== kutu) { if (u.tagName === 'DETAILS') u.open = true; u = u.parentElement; } q.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
-        d.appendChild(b);
+        d.appendChild(tocSatir(b, kutu, () => kutu.querySelector('#kk-h' + i + ' > summary')));
       });
       tocEl = d;
     }
