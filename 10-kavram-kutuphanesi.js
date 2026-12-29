@@ -246,11 +246,22 @@
   }
 
   // İçindekiler satırı: başlık düğmesi + 📝 not (başlığa bağlı özet notu)
+  // Başlığın altındaki konu metni: önce kendi paragrafları; yoksa alt başlıklarıyla birlikte (en çok ~6000 karakter)
+  function bolumGovde(sm) {
+    const det = sm && sm.parentElement; if (!det || det.tagName !== 'DETAILS') return [];
+    const al = (kap, derin) => { const o = []; Array.from(kap.children).forEach((c) => {
+      if (c.tagName === 'SUMMARY') return;
+      if (c.tagName === 'DETAILS') { if (derin) { const s2 = c.querySelector(':scope > summary'); if (s2) o.push('**' + s2.textContent.replace(/[▾▸↑]/g, '').trim() + '**'); o.push(...al(c, true)); } return; }
+      const t = (c.textContent || '').replace(/\s+/g, ' ').trim(); if (!t) return; o.push(c.classList.contains('kk-madde') ? '• ' + t : t); }); return o; };
+    let o = al(det, false); if (!o.length) o = al(det, true);
+    const out = []; let n = 0; for (const t of o) { if (n + t.length > 6000) { out.push('…(devamı makalede)'); break; } out.push(t); n += t.length; }
+    return out;
+  }
   function tocSatir(b, kutu, hedef) {
     if (!window.Vurgu || !window.Vurgu.baslikNotu) return b;
     const w = el('div', 'kk-toc-sat'); const n = el('button', 'kk-toc-not');
     const yaz = () => { const h = hedef(); const v = h && window.Vurgu.baslikNotuVar(kutu, h); n.textContent = v ? '📝' : '＋📝'; n.classList.toggle('var', !!v); n.title = v ? 'Başlık notunu aç' : 'Bu başlığa not ekle'; };
-    n.onclick = (e) => { e.stopPropagation(); const h = hedef(); if (h) window.Vurgu.baslikNotu(kutu, h, yaz); };
+    n.onclick = (e) => { e.stopPropagation(); const h = hedef(); if (h) window.Vurgu.baslikNotu(kutu, h, yaz, () => bolumGovde(h)); };
     w.appendChild(b); w.appendChild(n); setTimeout(yaz, 0); return w;
   }
 

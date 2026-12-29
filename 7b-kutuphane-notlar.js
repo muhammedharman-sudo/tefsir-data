@@ -268,7 +268,23 @@
     return z > o ? [{ pi, o, q: tam.slice(o, z) }] : null;
   }
   function baslikNotlari(pi) { const k = IC() && IC().K.acik; if (!k) return []; return notlar().filter((n) => n.kitap === k.url && n.seg && n.seg[0] && n.seg[0].pi === pi).sort((a, b) => b.ts - a.ts); }
-  function baslikNotuAc(pi) { const l = baslikNotlari(pi); if (l.length) { notAc(l[0].id); return true; } const seg = baslikSeg(pi); if (!seg) return false; notFormu(taslak(seg)); return true; }
+  // Başlığın altındaki konu metni: bir sonraki başlığa kadar; hiç metin yoksa (alt başlığa geçiyorsa) aynı/üst seviyeli başlığa kadar
+  function bolumMetni(pi, sinir) {
+    const ayr = IC().K.acik.ayr, P = ayr.paras, H = ayr.heads; const h = H.find((x) => x.pi === pi); if (!h) return { p: [], kesik: false };
+    const topla = (bit) => { const o = []; for (let i = pi + 1; i < bit && i < P.length; i++) { const q = P[i]; if (q && q.t && q.t.trim()) o.push(q.k === 'h' ? '**' + q.t.trim() + '**' : q.t.trim()); } return o; };
+    const sonraki = H.find((x) => x.pi > pi); let o = topla(sonraki ? sonraki.pi : P.length);
+    if (!o.length) { const ust = H.find((x) => x.pi > pi && x.lv <= h.lv); o = topla(ust ? ust.pi : P.length); }
+    let n = 0, kesik = false; const out = [];
+    for (const t of o) { if (n + t.length > sinir) { kesik = true; if (!out.length) out.push(t.slice(0, sinir)); break; } out.push(t); n += t.length; }
+    return { p: out, kesik };
+  }
+  function baslikNotuAc(pi) {
+    const l = baslikNotlari(pi); if (l.length) { notAc(l[0].id); return true; }
+    const seg = baslikSeg(pi); if (!seg) return false; const n = taslak(seg);
+    const b = bolumMetni(pi, 6000);
+    if (b.p.length) n.metin = '> ' + seg[0].q + '\n>\n' + b.p.map((x) => '> ' + x).join('\n>\n') + (b.kesik ? '\n>\n> …(devamı kitapta)' : '') + '\n\n';
+    notFormu(n); return true;
+  }
   function yeniNot(seg) { const n = taslak(seg); delete n.yeni; S.notlar[n.id] = n; return n; }
 
   function notFormuEski(n) {

@@ -198,7 +198,7 @@
     if (window.NotSayfa) {
       window.NotSayfa.ac({
         baslik: '📝 Not', rozet: kaynakAdi(m0.ctx), adAlani: true, ad: ad0, adYer: 'Not adı (isteğe bağlı)',
-        metin: onc || ('> ' + alinti.replace(/\s*\n+\s*/g, ' ') + '\n\n'), yeni: !onc, detay: false, kirli: !onc,
+        metin: onc || m0.on || ('> ' + alinti.replace(/\s*\n+\s*/g, ' ') + '\n\n'), yeni: !onc, detay: false, kirli: !onc,
         onKaydet: (v) => { yaz(v.metin, v.ad); },
         onSil: onc ? () => yaz('', '') : null,
         onKapat: () => { try { const sel = window.getSelection(); if (sel) sel.removeAllRanges(); } catch (e) {} if (bitti) { try { bitti(); } catch (e) {} } },
@@ -276,9 +276,10 @@
   }
   window.Vurgu = {
     baslikNotuVar(kok, hedef) { const b = baslikBul(kok, hedef); return !!(b && b.kayit); },
-    baslikNotu(kok, hedef, bitti) {
+    baslikNotu(kok, hedef, bitti, govdeFn) { // govdeFn() → başlığın altındaki konu metni (paragraf dizisi); yeni notun içine alıntı olarak konur
       const b = baslikBul(kok, hedef); if (!b) return false;
-      notSayfaAc(b.kayit ? { tur: 'duzenle', ctx: b.ctx, g: b.kayit.g } : { tur: 'yeni', ctx: b.ctx, parcalar: [{ q: b.q, pre: b.pre }] }, bitti); return true;
+      let on = ''; if (!b.kayit && govdeFn) { try { const g = govdeFn() || []; if (g.length) on = '> ' + b.q + '\n>\n' + g.map((x) => '> ' + x).join('\n>\n') + '\n\n'; } catch (e) { on = ''; } }
+      notSayfaAc(b.kayit ? { tur: 'duzenle', ctx: b.ctx, g: b.kayit.g } : { tur: 'yeni', ctx: b.ctx, parcalar: [{ q: b.q, pre: b.pre }], on }, bitti); return true;
     },
     notlar(onek) { // onek: 'K|' (Kavram) veya 'T|' (Tefsir); [{key, g, q, n, t}]
       const o = [];
