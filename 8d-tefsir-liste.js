@@ -123,10 +123,39 @@
       uzunBasma(b, ad, g);
       (g === 'not' ? notlar : tefsirler).push(b);
     });
-    const yeni = (liste) => { const d = document.createElement('div'); d.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;'; liste.forEach((b) => d.appendChild(b)); return d; };
+    const AP = window.AlimProfil;
+    const secAlim = (typeof _tefsirlerSecimi2 !== 'undefined' && _tefsirlerSecimi2.alim) || '';
+    // Çipler → avatarlı kartlar (aynı onclick; uzun basma korunur) + 👤 öz geçmiş/not düğmesi
+    const kartYap = (b) => {
+      const ad0 = adOf(b), gad = (b.textContent || '').replace(/^🔗\s*/, '').trim();
+      const w = document.createElement('div'); w.className = 'alim-kart'; w.dataset.ad = gad.toLocaleLowerCase('tr');
+      b.className = 'alim-kart-ana' + (ad0 === secAlim ? ' sec' : ''); b.removeAttribute('style'); b.innerHTML = '';
+      if (AP) b.appendChild(AP.avatar(ad0, 34));
+      const m = document.createElement('span'); m.className = 'alim-sat-met';
+      const n = document.createElement('span'); n.className = 'alim-ad'; n.textContent = AP ? AP.ad(ad0) : gad; m.appendChild(n);
+      const rz = AP ? AP.rozet(ad0) : null; if (rz && (rz.bio || rz.not)) { const r = document.createElement('span'); r.className = 'alim-rz'; r.textContent = [rz.bio ? 'ℹ️' : '', rz.not ? '📝 ' + rz.not : ''].filter(Boolean).join(' · '); m.appendChild(r); }
+      b.appendChild(m); w.appendChild(b);
+      if (AP) { const i = document.createElement('button'); i.className = 'alim-kart-i'; i.textContent = '👤'; i.title = 'Öz geçmiş ve notlar'; i.onclick = (e) => { e.stopPropagation(); AP.ac(ad0, { tefsirGit: () => b.click() }); }; w.appendChild(i); }
+      return w;
+    };
+    const yeni = (liste) => { const d = document.createElement('div'); d.className = 'alim-izg'; liste.forEach((b) => d.appendChild(kartYap(b))); return d; };
     kap.innerHTML = ''; kap.style.display = 'block';
-    if (tefsirler.length) { kap.appendChild(etiket('📚 Tefsirler (' + tefsirler.length + ')', false)); kap.appendChild(yeni(tefsirler)); }
-    if (notlar.length) { kap.appendChild(etiket('📝 Notlarım — âyet altına eklediklerim (' + notlar.length + ')', tefsirler.length > 0)); kap.appendChild(yeni(notlar)); }
+    const liste = document.createElement('div'); liste.className = 'alim-liste';
+    const arama = document.createElement('input'); arama.className = 'kb-input alim-ara'; arama.placeholder = 'Âlim / kaynak ara…';
+    arama.oninput = () => { const q = arama.value.toLocaleLowerCase('tr').trim(); liste.querySelectorAll('.alim-kart').forEach((k) => { k.style.display = !q || k.dataset.ad.includes(q) ? '' : 'none'; }); };
+    if (secAlim) { // seçili âlim varsa liste katlanır: üstte özet çubuğu, "Değiştir" ile açılır
+      const ozet = document.createElement('div'); ozet.className = 'alim-ozet';
+      if (AP) ozet.appendChild(AP.avatar(secAlim, 36));
+      const t = document.createElement('div'); t.className = 'alim-ozet-ad'; t.textContent = AP ? AP.ad(secAlim) : secAlim; ozet.appendChild(t);
+      if (AP) { const pb = document.createElement('button'); pb.className = 'kv-mini'; pb.textContent = '👤 Öz geçmiş'; pb.onclick = () => AP.ac(secAlim); ozet.appendChild(pb); }
+      const dg = document.createElement('button'); dg.className = 'kv-mini'; dg.textContent = 'Değiştir ▾'; ozet.appendChild(dg);
+      liste.style.display = 'none'; dg.onclick = () => { const ac = liste.style.display === 'none'; liste.style.display = ac ? '' : 'none'; dg.textContent = ac ? 'Gizle ▴' : 'Değiştir ▾'; };
+      kap.appendChild(ozet);
+    }
+    liste.appendChild(arama);
+    if (tefsirler.length) { liste.appendChild(etiket('📚 Tefsirler (' + tefsirler.length + ')', false)); liste.appendChild(yeni(tefsirler)); }
+    if (notlar.length) { liste.appendChild(etiket('📝 Notlarım — âyet altına eklediklerim (' + notlar.length + ')', tefsirler.length > 0)); liste.appendChild(yeni(notlar)); }
+    kap.appendChild(liste);
     const ipucu = document.createElement('div');
     ipucu.textContent = 'İpucu: bir kaynağı diğer gruba taşımak için adına uzun bas.';
     ipucu.style.cssText = 'font-size:11px;color:var(--muted);margin-top:8px;opacity:.8;';
