@@ -462,24 +462,104 @@
     });
     return { hek: [...hek.values()], nad: [...nad.values()] };
   }
+  // ── Metnime ekle ────────────────────────────────────────────
+  // Kartlardaki alıntı, kaynak künyesiyle Metnim’in ilgili başlığının altına eklenir (metin aynen, değiştirilmeden).
+  const METIN_BASLIK = { hadis: 'Hadislerde', tefsir: 'Âlimlere göre', kitap: 'Kitaplardan', ayet: 'Kur’ân’da kullanımı' };
+  const ISKELET = ['Tanım', 'Kur’ân’da kullanımı', 'Hadislerde', 'Âlimlere göre', 'Kitaplardan', 'Sonuç'];
+  const reKac = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const baslikVar = (m, b) => new RegExp('^##\\s+' + reKac(b) + '\\s*$', 'm').exec(m || '');
+  function metneEkle(ctx, bolum, govde, kunye) {
+    const k = ctx.k; govde = String(govde || '').replace(/\s*\[\d+\]/g, '').trim();
+    if (!govde) { toast('Eklenecek metin yok'); return false; }
+    const m0 = (k.metin || '').replace(/\s+$/, '');
+    const duz = (x) => x.replace(/\n>\s?/g, ' ').replace(/\s+/g, ' ');
+    if (duz(m0).includes(govde.replace(/\s+/g, ' ').slice(0, 50))) { toast('Bu alıntı metninde zaten var'); return false; }
+    const blok = govde.split(/\n+/).map((x) => x.trim()).filter(Boolean).map((x) => '> ' + x).join('\n>\n') + (kunye ? '\n>\n> — *' + kunye + '*' : '');
+    const bas = METIN_BASLIK[bolum]; let m = m0;
+    if (bas) {
+      const mm = baslikVar(m, bas);
+      if (mm) { const bit = mm.index + mm[0].length; const nx = m.slice(bit).search(/\n##\s/); const kes = nx < 0 ? m.length : bit + nx;
+        m = m.slice(0, kes).replace(/\s+$/, '') + '\n\n' + blok + '\n' + (kes < m.length ? '\n' + m.slice(kes).replace(/^\n+/, '') : ''); }
+      else m = (m ? m + '\n\n' : '') + '## ' + bas + '\n\n' + blok + '\n';
+    } else m = (m ? m + '\n\n' : '') + blok + '\n';
+    k.metin = m; kaydet(k); if (ctx.ustYenile) ctx.ustYenile();
+    toast('✍️ Metnime eklendi' + (bas ? ' · ' + bas : '')); return true;
+  }
+  // Eksik iskelet başlıklarını, var olan metni bozmadan kendi sırasına göre yerleştirir
+  function iskeletTamamla(m) {
+    m = String(m || '').replace(/\s+$/, '');
+    ISKELET.forEach((b, i) => {
+      if (baslikVar(m, b)) return; const yeni = '## ' + b + '\n\n'; let yer = -1;
+      for (let j = i + 1; j < ISKELET.length && yer < 0; j++) { const mm = baslikVar(m, ISKELET[j]); if (mm) yer = mm.index; }
+      if (yer >= 0) m = m.slice(0, yer) + yeni + m.slice(yer); else m = (m ? m + '\n\n' : '') + yeni.replace(/\n+$/, '');
+    });
+    return m + '\n';
+  }
+  function metneBtn(ctx, bolum, getir) {
+    const b = el('button', 'kv-mini kv-metnime', '✍️ Metnime ekle');
+    b.onclick = async () => { b.disabled = true; try { const r = await getir(); if (r && metneEkle(ctx, bolum, r.metin, r.kunye)) b.textContent = '✓ Metnime eklendi'; } catch (e) { toast('Eklenemedi'); } b.disabled = false; };
+    return b;
+  }
+
+  // ── Hadisler ────────────────────────────────────────────────
+  const HADIS_KAYNAK = [['Buhârî', /Buh[âa]r[îi]/i], ['Müslim', /M[üu]slim/i], ['Tirmizî', /Tirmiz[îi]/i], ['Ebû Dâvûd', /Eb[ûu] D[âa]v[ûu]d/i], ['Nesâî', /Nes[âa][îi]/i], ['İbn Mâce', /[İIi]bn M[âa]ce/i], ['Ahmed b. Hanbel', /Ahmed|Müsned/i], ['Dârimî', /D[âa]rim[îi]/i], ['Beyhakî', /Beyhak[îi]/i], ['Taberânî', /Taber[âa]n[îi]/i], ['Hâkim', /H[âa]kim/i], ['Mâlik', /M[âa]lik|Muvatta/i], ['İbn Hibbân', /[İIi]bn Hibb[âa]n/i]];
+  function hadisRozet(s) { s = String(s || ''); let en = null; HADIS_KAYNAK.forEach(([ad, re]) => { const m = re.exec(s); if (m && (!en || m.index < en.i)) en = { ad, i: m.index }; }); return en ? en.ad : 'Diğer'; }
+  const hekId = (h) => 'hek|' + h.no; const nadId = (alim, r) => 'nad|' + alim + '|' + String(r.tr || '').slice(0, 40);
+  function hekParca(h) { let govde = h.metin, kaynak = ''; const m = h.metin.match(/^(.*?\S)\s+([^.]{2,60}\.)$/); if (m && hadisRozet(m[2]) !== 'Diğer') { govde = m[1]; kaynak = m[2].replace(/\.$/, ''); } return { govde, kaynak }; }
+  function hadisOgeleri(KH, t, bulunan) {
+    const o = [];
+    const hekOge = (h, ayetler, kel) => { const p = hekParca(h); return { id: hekId(h), kel, ayetler, rozet: hadisRozet(h.metin.slice(-140)), kart: (i, n) => KH.hekKart(h, i, n), metin: p.govde, kunye: (p.kaynak ? p.kaynak + ' · ' : '') + 'Hadis el Kitabı, Hadis ' + h.no }; };
+    t.hek.forEach((x) => o.push(hekOge(x.h, x.ayetler, false)));
+    t.nad.forEach((x) => o.push({ id: nadId(x.alim, x.r), kel: false, ayetler: x.ayetler, rozet: hadisRozet(x.r.kaynak || ''), kart: (i, n) => KH.kart(x.r, i, n, x.alim), metin: x.r.tr, kunye: alimAd(x.alim) + (x.r.kaynak ? ' · ' + kisalt(x.r.kaynak, 160) : '') }));
+    bulunan.forEach((h) => o.push(hekOge(h, h.ayetler || [], true)));
+    return o;
+  }
+  const hadisGor = { v: lsOku('kv_hgor', 'ayet') };
   function tabHadis(ctx, w) {
     const k = ctx.k; const KH = window.KutHadis; if (!KH) { w.appendChild(el('div', 'kut-yardim', 'Hadis modülü yüklenemedi.')); return; }
     const yuk = el('div', 'kut-yardim', '⏳ Hadisler toplanıyor…'); w.appendChild(yuk);
     KH.hekYukle().then(() => {
       yuk.remove();
-      const t = hadisToplaTum(k); const lim = { hek: 25, nad: 25, kel: 25 }; if (hadisSay[k.id] !== t.hek.length + t.nad.length) { hadisSay[k.id] = t.hek.length + t.nad.length; if (ctx.ustYenile) ctx.ustYenile(); }
+      const t = hadisToplaTum(k); if (hadisSay[k.id] !== t.hek.length + t.nad.length) { hadisSay[k.id] = t.hek.length + t.nad.length; if (ctx.ustYenile) ctx.ustYenile(); }
       const kelime = [k.ad].concat(k.kelimeler || []); const var_ = new Set(t.hek.map((x) => x.h.no));
       const bulunan = KH.hekTara(kelime).filter((x) => !var_.has(x.no));
-      const bolum = (ad, liste, kod, yap) => {
-        if (!liste.length) return; const kap = el('div'); w.appendChild(kap);
-        const ciz = () => { kap.innerHTML = ''; kap.appendChild(el('div', 'kv-bolum', ad + ' (' + liste.length + ')')); liste.slice(0, lim[kod]).forEach((x, i) => kap.appendChild(yap(x, i, liste.length)));
-          if (liste.length > lim[kod]) { const d = el('button', 'kv-btn', 'Daha fazla (' + (liste.length - lim[kod]) + ')'); d.onclick = () => { lim[kod] += 30; ciz(); }; kap.appendChild(d); } };
-        ciz();
+      const oge = hadisOgeleri(KH, t, bulunan); const bagli = oge.filter((o) => !o.kel); const kel = oge.filter((o) => o.kel);
+      if (!oge.length) { w.appendChild(el('div', 'kut-yardim', tumAyetler(k).length ? 'Bu âyetler ve anahtar kelimeler için hadis bulunamadı.' : 'Hadisler, kavrama eklediğiniz âyetlerden otomatik gelir. Önce “Âyetler” sekmesinden âyet ekleyin.')); return; }
+      const secId = () => new Set(k.hadisSecme || []);
+      const kontrol = el('div', 'kv-chip-satir'); w.appendChild(kontrol);
+      const kap = el('div'); w.appendChild(kap); const limit = {};
+      const kontrolCiz = () => { kontrol.innerHTML = ''; const sn = oge.filter((o) => secId().has(o.id)).length;
+        [['ayet', '📖 Âyete göre'], ['kaynak', '🏷 Kaynağa göre'], ['secme', '⭐ Seçmeler (' + sn + ')']].forEach(([v, ad]) => kontrol.appendChild(chip(ad, hadisGor.v === v ? 'sec' : '', () => { hadisGor.v = v; lsYaz('kv_hgor', v); kontrolCiz(); ciz(); }))); };
+      const kartYap = (o, i, n) => {
+        const c = o.kart(i, n); const ust = c.querySelector('.hd-ust'); const ilk = ust && ust.firstChild;
+        if (ust) { const r = el('span', 'kv-kayrozet', '🏷 ' + o.rozet); if (ilk && ilk.nextSibling) ust.insertBefore(r, ilk.nextSibling); else ust.appendChild(r); }
+        if (o.ayetler.length) c.appendChild(ayetChipleri(o.ayetler));
+        const s = el('div', 'kv-kart-islem'); const sb = el('button', 'kv-mini', '');
+        const sbYaz = () => { const v = secId().has(o.id); sb.textContent = v ? '⭐ Seçme hadis' : '☆ Seç'; sb.classList.toggle('ok', v); }; sbYaz();
+        sb.onclick = () => { k.hadisSecme = k.hadisSecme || []; const j = k.hadisSecme.indexOf(o.id); if (j >= 0) k.hadisSecme.splice(j, 1); else k.hadisSecme.push(o.id); kaydet(k); sbYaz(); kontrolCiz(); if (hadisGor.v === 'secme') ciz(); };
+        s.appendChild(sb); s.appendChild(metneBtn(ctx, 'hadis', () => ({ metin: o.metin, kunye: o.kunye }))); c.appendChild(s); return c;
       };
-      if (!tumAyetler(k).length && !bulunan.length) w.appendChild(el('div', 'kut-yardim', 'Hadisler, kavrama eklediğiniz âyetlerden otomatik gelir. Önce “Âyetler” sekmesinden âyet ekleyin.'));
-      bolum('📘 Hadis el Kitabı · âyetlere bağlı', t.hek, 'hek', (x, i, n) => { const c = KH.hekKart(x.h, i, n); c.appendChild(ayetChipleri(x.ayetler)); return c; });
-      bolum('📜 Nâdirî · âyetlere bağlı', t.nad, 'nad', (x, i, n) => { const c = KH.kart(x.r, i, n, x.alim); c.appendChild(ayetChipleri(x.ayetler)); return c; });
-      bolum('🔎 Hadis el Kitabı · anahtar kelimeyle bulunan', bulunan, 'kel', (x, i, n) => { const c = KH.hekKart(x, i, n); if (x.ayetler.length) c.appendChild(ayetChipleri(x.ayetler)); return c; });
+      const grupCiz = (baslik, liste) => {
+        const kut = el('div'); kap.appendChild(kut);
+        const yap = () => { kut.innerHTML = ''; kut.appendChild(el('div', 'kv-bolum', baslik + ' (' + liste.length + ')')); const lim = limit[baslik] || 10;
+          liste.slice(0, lim).forEach((o, i) => kut.appendChild(kartYap(o, i, liste.length)));
+          if (liste.length > lim) { const d = el('button', 'kv-btn', 'Daha fazla (' + (liste.length - lim) + ')'); d.onclick = () => { limit[baslik] = lim + 20; yap(); }; kut.appendChild(d); } };
+        yap();
+      };
+      const ciz = () => {
+        kap.innerHTML = '';
+        if (hadisGor.v === 'secme') { const l = oge.filter((o) => secId().has(o.id)); if (!l.length) { kap.appendChild(el('div', 'kut-yardim', 'Henüz seçme hadis yok. Kartlardaki “☆ Seç” ile önemli hadisleri işaretleyin; “Kitap gibi oku”da yalnız bunlar yer alır.')); return; } grupCiz('⭐ Seçme hadisler', l); return; }
+        if (hadisGor.v === 'kaynak') {
+          const g = new Map(); bagli.forEach((o) => { if (!g.has(o.rozet)) g.set(o.rozet, []); g.get(o.rozet).push(o); });
+          [...g.entries()].sort((a, b) => (a[0] === 'Diğer') - (b[0] === 'Diğer') || b[1].length - a[1].length).forEach(([ad, l]) => grupCiz('🏷 ' + ad, l));
+        } else {
+          const g = new Map(); bagli.forEach((o) => { const x = sirala(o.ayetler.flatMap((y) => ayetCoz(y)))[0] || ''; if (!g.has(x)) g.set(x, []); g.get(x).push(o); });
+          const sirali = sirala([...g.keys()].filter(Boolean)); if (g.has('')) sirali.push('');
+          sirali.forEach((x) => grupCiz(x ? '📖 ' + ayetAd(x) : '📖 Diğer', g.get(x)));
+        }
+        if (kel.length) grupCiz('🔎 Anahtar kelimeyle bulunan', kel);
+      };
+      kontrolCiz(); ciz();
     });
   }
 
@@ -511,34 +591,51 @@
   async function tefsirHazirla(sureler) { for (const s of sureler) { try { if (typeof _bellekTefsirKaynakliMi === 'function' && _bellekTefsirKaynakliMi(s)) continue; await _bellekTefsirSureHazirla(s); } catch (e) {} } }
   const alimSuz = { v: null }; // null = hepsi; yoksa seçili müfessir adları
   async function kaynaklarBekle() { for (let i = 0; i < 100 && window._kaynaklarYukleniyor; i++) await new Promise((r) => setTimeout(r, 600)); }
+  const tefGor = { kiyas: lsOku('kv_tkiyas', false) };
+  function tefsirKarti(ctx, y, x, sb, sadece, yenile) {
+    const k = ctx.k; const [s, a] = parca(x); const id = y.alim + '|' + x;
+    const c = el('div', 'kv-tefsir-kart'); const h = el('div', 'kv-tefsir-ust'); h.appendChild(el('span', 'kv-tefsir-ad', alimAd(y.alim)));
+    const pb = el('button', 'kv-mini' + (sb.has(id) ? ' ok' : ''), sb.has(id) ? '⭐' : '☆'); pb.title = 'Kavram tefsirine sabitle';
+    pb.onclick = () => { k.tefsirSabit = k.tefsirSabit || []; const var_ = k.tefsirSabit.some((z) => z.alim + '|' + z.s + ':' + z.a === id);
+      if (var_) { k.tefsirSabit = k.tefsirSabit.filter((z) => z.alim + '|' + z.s + ':' + z.a !== id); sb.delete(id); } else { k.tefsirSabit.push({ alim: y.alim, s, a }); sb.add(id); }
+      kaydet(k); const v = sb.has(id); pb.textContent = v ? '⭐' : '☆'; pb.classList.toggle('ok', v); if (sadece && yenile) yenile(); };
+    h.appendChild(pb); c.appendChild(h);
+    const KIS = 650; let tam = false; const t = el('div', 'kv-tefsir-metin', kisalt(y.metin, KIS)); c.appendChild(t);
+    if (y.metin.length > KIS) { const dd = el('button', 'kv-link', 'Tamamını göster'); dd.onclick = () => { tam = true; t.textContent = y.metin; dd.remove(); }; c.appendChild(dd); }
+    const is = el('div', 'kv-kart-islem'); is.appendChild(metneBtn(ctx, 'tefsir', () => ({ metin: tam ? y.metin : kisalt(y.metin, 1500) + (y.metin.length > 1500 ? ' (devamı tefsirde)' : ''), kunye: alimAd(y.alim) + ' · ' + ayetAd(x) }))); c.appendChild(is);
+    return c;
+  }
   function tabTefsir(ctx, w) {
     const k = ctx.k; const keys = sirala(tumAyetler(k)); if (!keys.length) { w.appendChild(el('div', 'kut-yardim', 'Önce “Âyetler” sekmesinden âyet ekleyin; her âyetin tefsir görüşleri burada toplanır.')); return; }
     const sabitSet = () => new Set((k.tefsirSabit || []).map((x) => x.alim + '|' + x.s + ':' + x.a));
     const yuk = el('div', 'kut-yardim', window._kaynaklarYukleniyor ? '⏳ Tefsir kaynakları GitHub’dan yükleniyor, lütfen bekleyin…' : '⏳ Tefsir kaynakları hazırlanıyor…'); w.appendChild(yuk);
     kaynaklarBekle().then(() => tefsirHazirla([...new Set(keys.map((x) => parca(x)[0]))])).then(() => {
       if (!yuk.isConnected) return; yuk.remove(); let sadece = false;
-      const sayac = {}; const tumu = {}; keys.forEach((x) => { const [s, a] = parca(x); tefsirMetinleri(s, a).forEach((y) => { sayac[y.alim] = (sayac[y.alim] || 0) + 1; }); });
+      const sayac = {}; keys.forEach((x) => { const [s, a] = parca(x); tefsirMetinleri(s, a).forEach((y) => { sayac[y.alim] = (sayac[y.alim] || 0) + 1; }); });
       let alimler = []; try { alimler = _alimTefsirListesiGetir().filter((a) => !nadiriAlimleri().has(a)); } catch (e) {}
       const alimBar = el('div', 'kv-chip-satir'); w.appendChild(alimBar);
-      const ust = el('div', 'kv-form-satir'); const f = chip('⭐ Yalnız sabitlenenler', '', () => { sadece = !sadece; f.classList.toggle('sec', sadece); ciz(); }); ust.appendChild(f); w.appendChild(ust);
+      const ust = el('div', 'kv-form-satir');
+      const fk = chip('⚖️ Kıyasla', tefGor.kiyas ? 'sec' : '', () => { tefGor.kiyas = !tefGor.kiyas; lsYaz('kv_tkiyas', tefGor.kiyas); fk.classList.toggle('sec', tefGor.kiyas); if (tefGor.kiyas && alimSuz.v && alimSuz.v.length > 3) alimSuz.v = alimSuz.v.slice(0, 3); ipucu(); barCiz(); ciz(); });
+      const f = chip('⭐ Yalnız sabitlenenler', '', () => { sadece = !sadece; f.classList.toggle('sec', sadece); ciz(); });
+      ust.appendChild(fk); ust.appendChild(f); w.appendChild(ust);
+      const ip = el('div', 'kut-yardim'); w.appendChild(ip);
+      const ipucu = () => { ip.style.display = tefGor.kiyas ? '' : 'none'; ip.textContent = 'Kıyas: en çok 3 âlim seçin, yan yana görün (kaydırın). Seçmezseniz her âyette ilk 3 kaynak gösterilir.'; }; ipucu();
       const kap = el('div'); w.appendChild(kap);
       const secili = (a) => !alimSuz.v || alimSuz.v.includes(a);
       const barCiz = () => { alimBar.innerHTML = ''; if (!alimler.length) { alimBar.appendChild(el('div', 'kut-yardim', 'Hiç tefsir kaynağı yüklü değil. Tefsir sekmesi → ⚙️ Kaynak Ekle ile ekleyin.')); return; }
         alimBar.appendChild(chip('Hepsi', !alimSuz.v ? 'sec' : '', () => { alimSuz.v = null; barCiz(); ciz(); }));
-        alimler.forEach((a) => alimBar.appendChild(chip(alimAd(a) + ' · ' + (sayac[a] || 0), (alimSuz.v && alimSuz.v.includes(a)) ? 'sec' : '', () => { const l = new Set(alimSuz.v || []); if (l.has(a)) l.delete(a); else l.add(a); alimSuz.v = l.size ? [...l] : null; barCiz(); ciz(); }))); };
+        alimler.forEach((a) => alimBar.appendChild(chip(alimAd(a) + ' · ' + (sayac[a] || 0), (alimSuz.v && alimSuz.v.includes(a)) ? 'sec' : '', () => { const l = new Set(alimSuz.v || []); if (l.has(a)) l.delete(a); else { l.add(a); if (tefGor.kiyas && l.size > 3) l.delete([...l][0]); } alimSuz.v = l.size ? [...l] : null; barCiz(); ciz(); }))); };
       const ciz = () => {
         kap.innerHTML = ''; const sb = sabitSet(); let gosterilen = 0;
         keys.forEach((x) => {
-          const [s, a] = parca(x); const l = tefsirMetinleri(s, a); const lf = l.filter((y) => secili(y.alim) && (!sadece || sb.has(y.alim + '|' + x))); if (!lf.length) return; gosterilen++;
-          const d = el('details', 'kv-tefsir'); d.appendChild(el('summary', '', ayetAd(x) + ' · ' + lf.length + ' kaynak')); let dolu = false;
+          const [s, a] = parca(x); const l = tefsirMetinleri(s, a); let lf = l.filter((y) => secili(y.alim) && (!sadece || sb.has(y.alim + '|' + x)));
+          if (tefGor.kiyas) lf = lf.slice(0, 3); if (!lf.length) return; gosterilen++;
+          const d = el('details', 'kv-tefsir'); d.appendChild(el('summary', '', ayetAd(x) + ' · ' + (tefGor.kiyas ? lf.map((y) => alimAd(y.alim)).join(' | ') : lf.length + ' kaynak'))); let dolu = false;
           d.ontoggle = () => { if (!d.open || dolu) return; dolu = true;
-            lf.forEach((y) => { const c = el('div', 'kv-tefsir-kart'); const h = el('div', 'kv-tefsir-ust'); h.appendChild(el('span', 'kv-tefsir-ad', alimAd(y.alim)));
-              const p = sb.has(y.alim + '|' + x); const pb = el('button', 'kv-mini' + (p ? ' ok' : ''), p ? '⭐' : '☆'); pb.title = 'Kavram tefsirine sabitle';
-              pb.onclick = () => { const id = y.alim + '|' + x; if (sabitSet().has(id)) k.tefsirSabit = k.tefsirSabit.filter((z) => z.alim + '|' + z.s + ':' + z.a !== id); else k.tefsirSabit.push({ alim: y.alim, s, a }); kaydet(k); ciz(); };
-              h.appendChild(pb); c.appendChild(h); const t = el('div', 'kv-tefsir-metin', kisalt(y.metin, 1400));
-              c.appendChild(t); if (y.metin.length > 1400) { const dd = el('button', 'kv-link', 'Tamamını göster'); dd.onclick = () => { t.textContent = y.metin; dd.remove(); }; c.appendChild(dd); } d.appendChild(c); });
+            if (tefGor.kiyas) { const sat = el('div', 'kv-kiyas'); lf.forEach((y) => { const sut = el('div', 'kv-kiyas-s'); sut.appendChild(tefsirKarti(ctx, y, x, sb, sadece, ciz)); sat.appendChild(sut); }); d.appendChild(sat); }
+            else lf.forEach((y) => d.appendChild(tefsirKarti(ctx, y, x, sb, sadece, ciz)));
           };
-          kap.appendChild(d);
+          kap.appendChild(d); if (gosterilen === 1 && tefGor.kiyas) d.open = true;
         });
         if (!gosterilen) kap.appendChild(el('div', 'kut-yardim', sadece ? 'Henüz sabitlediğiniz tefsir yok.' : 'Seçili kaynaklarda bu âyetler için tefsir bulunamadı.'));
       }; barCiz(); ciz();
@@ -546,6 +643,14 @@
   }
 
   // ── Kitaplar ────────────────────────────────────────────────
+  async function kitapMetneEkle(ctx, ref, b) {
+    let metin = ref.sel || ''; const kunye = ref.kad + (ref.yol ? ' › ' + ref.yol.split(' › ').slice(-2).join(' › ') : '');
+    if (!metin) {
+      const c = await KA().refCoz(ref); if (c.yok) { toast('Kitap cihazda yok; Kütüphane’den indirin.'); return; }
+      const bm = bolumMetni(c.ayr, c.pi, 2500); metin = bm.govde || bm.baslik || ref.q || ''; if (bm.kesildi) metin += ' (devamı kitapta)';
+    }
+    if (metneEkle(ctx, 'kitap', metin, kunye) && b) b.textContent = '✓ Metnime eklendi';
+  }
   function tabKitap(ctx, w) {
     const k = ctx.k;
     const ar = el('div', 'kv-form-satir');
@@ -556,7 +661,7 @@
     w.appendChild(el('div', 'kv-bolum', '📌 Kavrama eklenen pasajlar (' + (k.kitapRefs || []).length + ')'));
     const l = el('div'); w.appendChild(l);
     if (!(k.kitapRefs || []).length) l.appendChild(el('div', 'kut-yardim', 'Henüz pasaj yok. Arama yapıp ekleyin ya da aşağıdan âyetlere atıf yapan pasajları görün.'));
-    else KA().gruplu(l, k.kitapRefs.map((ref) => ({ ref, islemler: [{ t: '✕ Çıkar', f: () => { k.kitapRefs = k.kitapRefs.filter((x) => x !== ref); kaydet(k); ctx.yenile(); } }] })), true);
+    else KA().gruplu(l, k.kitapRefs.map((ref) => ({ ref, islemler: [{ t: '✍️ Metnime ekle', f: (b) => kitapMetneEkle(ctx, ref, b) }, { t: '✕ Çıkar', f: () => { k.kitapRefs = k.kitapRefs.filter((x) => x !== ref); kaydet(k); ctx.yenile(); } }] })), true);
     if (window.KavramMakalePasaj) { try { window.KavramMakalePasaj.bolum(k, ctx, w); } catch (e) {} }
     w.appendChild(el('div', 'kv-bolum', '📍 Bu âyetlere atıf yapan pasajlar'));
     const at = el('div'); w.appendChild(at); const keys = tumAyetler(k);
@@ -567,7 +672,7 @@
       keys.slice(0, 120).forEach((x) => { const [s, a] = parca(x); try { KA().tersBul(s, a, a).forEach((h) => { const an = h.url + '#' + h.pi; if (!toplam.has(an)) toplam.set(an, { url: h.url, kad: h.kad, pi: h.pi, say: 0 }); toplam.get(an).say++; }); } catch (e) {} });
       const sirali = [...toplam.values()].sort((a, b) => b.say - a.say).slice(0, 40); const ogeler = [];
       for (const h of sirali) { const v = await KA().kitapYukle(h.url); if (!v) continue; const ref = KA().refYap(h.url, h.kad, v.ayr, h.pi); const var_ = (k.kitapRefs || []).some((x) => x.url === ref.url && x.pi === ref.pi && (x.sel || '') === (ref.sel || ''));
-        ogeler.push({ ref, rozet: h.say + ' âyet', islemler: [{ t: var_ ? '✓ Ekli' : '＋ Ekle', f: (b) => { if ((k.kitapRefs || []).some((x) => x.url === ref.url && x.pi === ref.pi && (x.sel || '') === (ref.sel || ''))) return; k.kitapRefs.push(ref); kaydet(k); b.textContent = '✓ Ekli'; } }] }); }
+        ogeler.push({ ref, rozet: h.say + ' âyet', islemler: [{ t: '✍️ Metnime ekle', f: (b) => kitapMetneEkle(ctx, ref, b) }, { t: var_ ? '✓ Ekli' : '＋ Ekle', f: (b) => { if ((k.kitapRefs || []).some((x) => x.url === ref.url && x.pi === ref.pi && (x.sel || '') === (ref.sel || ''))) return; k.kitapRefs.push(ref); kaydet(k); b.textContent = '✓ Ekli'; } }] }); }
       at.innerHTML = ''; if (!ogeler.length) at.appendChild(el('div', 'kut-yardim', 'Kitaplarınızda bu âyetlere atıf yapan paragraf bulunamadı (kitaplar cihazda yüklü olmalı).')); else KA().gruplu(at, ogeler, false);
     };
   }
@@ -596,9 +701,10 @@
   function tabMetin(ctx, w) {
     const k = ctx.k; let onizle = false;
     const tb = el('div', 'kv-form-satir');
-    const ta = el('textarea', 'kb-input kv-yazi'); ta.rows = 14; ta.placeholder = 'Kendi tefsirini yaz…\n\n## Başlık\n- madde\n**kalın**\n> alıntı'; ta.value = k.metin || '';
+    const ta = el('textarea', 'kb-input kv-yazi'); ta.rows = 14; ta.placeholder = 'Kendi tefsirini yaz…\n\n## Başlık\n- madde\n**kalın**\n> alıntı'; ta.value = k.metin || ''; ta.placeholder = 'Kendi tefsirini yaz…\n\n“📐 İskelet” ile Tanım / Kur’ân’da kullanımı / Hadislerde / Âlimlere göre / Sonuç başlıklarını ekleyebilir, kartlardaki “✍️ Metnime ekle” ile alıntı getirebilirsin.';
     const ekle = (on, son) => { const a = ta.selectionStart, b = ta.selectionEnd; const secim = ta.value.slice(a, b); ta.value = ta.value.slice(0, a) + on + secim + (son || '') + ta.value.slice(b); ta.focus(); ta.dispatchEvent(new Event('input')); };
-    [['## Başlık', () => ekle('\n## ')], ['• Madde', () => ekle('\n- ')], ['B', () => ekle('**', '**')], ['❝ Alıntı', () => ekle('\n> ')], ['📖 Âyet', () => { const v = prompt('Âyet (ör. 2:153):'); const l = v ? ayetCoz(v) : []; if (l.length) ekle('\n> ' + (ayetMetni(...parca(l[0])).meal || '') + ' (' + ayetAd(l[0]) + ')\n'); }]].forEach(([ad, f]) => { const b = el('button', 'kv-mini', ad); b.onclick = f; tb.appendChild(b); });
+    [['📐 İskelet', () => { const m = ta.value; const eksik = ISKELET.filter((b) => !baslikVar(m, b)); if (!eksik.length) { toast('İskeletin tüm başlıkları zaten var'); return; }
+      ta.value = iskeletTamamla(m); ta.dispatchEvent(new Event('input')); toast('📐 ' + eksik.length + ' başlık eklendi'); }], ['## Başlık', () => ekle('\n## ')], ['• Madde', () => ekle('\n- ')], ['B', () => ekle('**', '**')], ['❝ Alıntı', () => ekle('\n> ')], ['📖 Âyet', () => { const v = prompt('Âyet (ör. 2:153):'); const l = v ? ayetCoz(v) : []; if (l.length) ekle('\n> ' + (ayetMetni(...parca(l[0])).meal || '') + ' (' + ayetAd(l[0]) + ')\n'); }]].forEach(([ad, f]) => { const b = el('button', 'kv-mini', ad); b.onclick = f; tb.appendChild(b); });
     const on = el('button', 'kv-mini', '👁 Önizle'); tb.appendChild(on); w.appendChild(tb);
     const prev = el('div', 'kv-md'); prev.style.display = 'none'; w.appendChild(ta); w.appendChild(prev);
     ta.oninput = () => { k.metin = ta.value; clearTimeout(ta._t); ta._t = setTimeout(() => kaydet(k), 600); };
@@ -622,7 +728,7 @@
         if (o.meal && m.meal) { blok.push({ t: 'ayet', v: m.meal, k: ayetAd(x) }); md.push('> ' + m.meal + ' — *' + ayetAd(x) + '*\n'); }
         else if (!m.meal && !(o.arapca && m.ar)) { blok.push({ t: 'ayet', v: '', k: ayetAd(x) }); md.push('- ' + ayetAd(x) + '\n'); } });
     });
-    if (o.hadis && window.KutHadis) { try { await window.KutHadis.hekYukle(); const t = hadisToplaTum(k); if (t.hek.length || t.nad.length) { blok.push({ t: 'h2', v: 'Hadisler' }); md.push('## Hadisler\n');
+    if (o.hadis && window.KutHadis) { try { await window.KutHadis.hekYukle(); const t = hadisToplaTum(k); const sc = k.hadisSecme || []; if (sc.length) { t.hek = t.hek.filter((x) => sc.includes(hekId(x.h))); t.nad = t.nad.filter((x) => sc.includes(nadId(x.alim, x.r))); } if (t.hek.length || t.nad.length) { blok.push({ t: 'h2', v: sc.length ? 'Seçme hadisler' : 'Hadisler' }); md.push('## ' + (sc.length ? 'Seçme hadisler' : 'Hadisler') + '\n');
       t.hek.slice(0, 60).forEach((x) => { blok.push({ t: 'hadis', v: x.h.metin, k: 'Hadis el Kitabı · Hadis ' + x.h.no }); md.push('> ' + x.h.metin + ' — *Hadis el Kitabı, Hadis ' + x.h.no + '*\n'); });
       t.nad.slice(0, 40).forEach((x) => { const v = [x.r.tr].join(''); blok.push({ t: 'hadis', v, k: alimAd(x.alim) + (x.r.kaynak ? ' · ' + x.r.kaynak : '') }); md.push('> ' + v + ' — *' + alimAd(x.alim) + '*\n'); }); } } catch (e) {} }
     if (o.tefsir && (k.tefsirSabit || []).length) { await tefsirHazirla([...new Set(k.tefsirSabit.map((x) => x.s))]); blok.push({ t: 'h2', v: 'Müfessirlerden' }); md.push('## Müfessirlerden\n');
