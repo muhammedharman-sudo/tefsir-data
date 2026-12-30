@@ -260,7 +260,7 @@ According to these facts, we think sura names should also be considered as a rec
 
 Keywords: Quran, Sura, Name, Commantary 1
 
-GİRİŞ
+#1 GİRİŞ
 
 Kur’ân-ı Kerîm, nüzûlünden günümüze kadar pek çok çalışmanın kaynağı olduğu gibi bundan sonra da Kur’ân çalışmalarına kaynaklık etmeye devam edecektir. Değişen zaman, şartlar ve bilginin artışı, Kur’ân’a farklı açılardan bakıp onu yorumlamaya kapı aralayacaktır. Tefsir ilmi bir taraftan yeni yorumlarla zenginleşirken, diğer taraftan da tefsir külliyatı içinde zamana bağlı yorumlardan eskimiş olanlar ayıklanacak, eksik kalan hususlar tamamlanacak, böylece ilimler ve beşerî tecrübedeki ilerlemelerin de katkısıyla karşımıza iki şey çıkacaktır:
 
@@ -646,7 +646,7 @@ Faruk Tuncer’e göre, sûre ile ismi arasında bir münasebet olduğunu düş�
 
 24
 
-BÖLÜM 1: SÛRE KAVRAMI VE KUR’ÂN-I KERÎM SÛRELERİ
+#1 BÖLÜM 1: SÛRE KAVRAMI VE KUR’ÂN-I KERÎM SÛRELERİ
 
 1.1. Sûre Kavramının Tahlîli 1.1.1. Lügat Anlamı
 
@@ -918,7 +918,7 @@ Sonuç olarak elimizdeki mushaflarda bulunan, sûrelerin müstakil birer sûre o
 
 37 konusunda farklı görüşler vardır. Bazılarına göre tevkıfî demek, vahiy doğrultusunda Resûl-i Ekrem tarafından belirlenmesi anlamına gelir.191 Bazılarına göre ise önemli oranda vahiy, kısmen de Peygamber kaynaklı olduğun varsayılabilir.192 Bazıları ise Kur’ân’ın sûrelere ayrılmasının ve Kur’ân’ın tüm sûrelerinin müstakil birer sûre olarak belirlenmesinin tevkîfîliği, Hz. Peygamber (a.s.) tarafından yapılmış olması manasına gelir.193 Buna göre başlangıçları ve sonları açısından Kur’ân-ı Kerîm’in her bir sûresinin bilinmesi hususunda ictihâda yer yoktur.
 
-1.2.3. Kur’ân’ın Sûrelere Ayrılması
+#3 1.2.3. Kur’ân’ın Sûrelere Ayrılması
 
 Sûrelere ve âyetlere bölünmesi, diğer kitaplarda bulunmayan Kur’ân’a has özelliklerdendir. Kur’ân, Hz. Peygamber (a.s.) tarafından, isimleriyle birlikte yüz on dört sûreye ayrılmıştı.194 Hz. Ömer ile Hişam b. Hakîm arasında meydana gelen Furkân sûresinin âyetleri hususundaki ihtilaftan da anlaşıldığı üzere Hz. Peygamber (a.s.) zamanında Kur’ân-ı Kerîm, belirli sûrelere ayrılmıştı.195 Kur’ân-ı Kerîm, her bir konunun müstakil olarak işlendiği bâblar ve fasıllar şeklinde nâzil olmamıştır. Bilakis Kur’ân, durum ve şartlara göre farklı zamanlarda gönderilen haber, mesaj ve emirlerin toplanıp bir araya getirilmesi yoluyla oluşmuştur. Mutlak Mâlik olan Hz. Allah, peygamberine, kullarını hidayete erdirmek ve doğru yola iletrmek üzere şartların ve zamanın gereklerine göre sûreleri, peyderpey indirmiştir.
 
@@ -976,7 +976,7 @@ Sûrelere ve âyetlere bölünmesi, diğer kitaplarda bulunmayan Kur’ân’a h
 
 212 Henâî, Esmâü’s-süveri’l-Kur’âniyye, s. 19.
 
-40 1.2.4. Sûrelerin Sıralanışı
+#3 40 1.2.4. Sûrelerin Sıralanışı
 
 Kur’ân-ı Kerîm, yirmi üç yılda peyderpey nâzil olmuştur. Bazen bir sûre bir defada nâzil olduğu gibi bazen de herhangi bir sûrenin bir âyeti yahut âyet grupları farklı zamanlarda indirilmiştir.
 
@@ -1120,7 +1120,7 @@ Müslümanlar, on dört asırdır bunu kabul etmiş ve bununla amel etmiştir. �
 
 47 ve karışıklığın çıkmasına mani olmak vaciptir, gereklidir.262 Bugün dünyada mevcut bütün mushaflarda sûrelerin tertibi aynıdır.
 
-1.2.5. Sûrelerin Sayısı
+#3 1.2.5. Sûrelerin Sayısı
 
 İlim adamlarının görüş birliği ettiğine göre Kur’ân-ı Kerîm, ilk sûresi Fâtiha, son sûresi Nâs olmak üzere yüz on dört sûreden oluşmaktadır.263 Sahâbenin çoğunluğu, Kur’ân’ın cem‘edildiği esnada sûrelerin yüz on dört tane olduğu hususunda herhangi bir tereddüt yaşamamış ve anlaşmazlığa düşmemişlerdir.264 Kur’ân, Hz. Peygamber (a.s.) döneminde tamamıyla bilinmektedir ve sûrelerin sayısı hakkında hiç kimsenin şüphesi yoktur.265 Bununla birlikte bir kısım âlimler, Kur’ân’daki sûrelerin sayılarının 112, 113 veya 115 olduğunu ifade eden;266 fakat müslüman toplumun kabul etmediği farklı görüşler belirtmişlerdir:
 
@@ -1284,11 +1284,11 @@ Efdaliyyet, âyetleri okuyanın mâna üstünlüğü karşısında duyduğu infi
 
 Rablerine saygılı olanların ondan tüyleri diken diken olur. Sonra tüyleri de kalpleri de Allah’ın zikrine yatışır, yumuşar.”321 âyetinde açıklanan özelliğe sahiptir.322 Bu meselenin kaynağı şüphesiz Hz. Peygamber (a.s.)’den rivayet edilen ve “Sûrelerin en hayırlısı, sûrelerin en faziletlisi, sûrelerin en büyüğü” vb. ifadelerle başlayıp, her birinde farklı sûrelere işaret eden hadislerin varlığıdır.323 Sonuç olarak şunu söyleyebiliriz ki, Kur’ân’daki âyet veya sûreler arasındaki üstünlük ancak fazilet açısından olabilir.
 
-1.2.7. Sûrelerin Tasnîfi
+#3 1.2.7. Sûrelerin Tasnîfi
 
 Kur’ân-ı Kerîm sûreleri, uzunlukları ve nâzil oldukları zaman bakımından tasnif edilmişlerdir.
 
-1.2.7.1. Uzunlukları Açısından
+#4 1.2.7.1. Uzunlukları Açısından
 
 Sûreler kemiyet bakımından, uzunluk ve kısalıklarına göre, pratik kolaylık gayesiyle bir taksime uğramış, bazı isimler almış ve gruplara ayrılmışlardır. Buna göre Kur’ân dört 320 Zerkeşî, el-Burhân, I, 523; Suyûtî, el-İtkân, II, 1134.
 
@@ -1542,7 +1542,7 @@ Vahiy ve İlâhî Mesaj’ın statüsü, 2. Âhiret (öldükten sonra dirilme), 
 
 BÖLÜM 2: İSİM KAVRAMI VE KUR’ÂN-I KERÎM SÛRELERİNİN
 
-İSİMLENDİRİLMESİ
+#1 İSİMLENDİRİLMESİ
 
 2.1. İsim Kavramının Tahlîli 2.1.1. Lügat Anlamı
 
@@ -1734,7 +1734,7 @@ Kötü, sevimsiz, çirkin mânalı olanlar.498 2. Güzel mânalı olup daha güz
 
 Peygamber (a.s.)’in yeni doğan çocuklara tevhidi ve Allah’a kulluğu ifade eden isimleri verdiği görülmektedir.
 
-2.2.1.2. İsimlerin Sahibi Üzerindeki Etkileri
+#4 2.2.1.2. İsimlerin Sahibi Üzerindeki Etkileri
 
 İnsanlar verdikleri her ismin ne anlama geldiğini veya niçin o ismi verdiklerini düşünmüşlerdir. Özellikle çocukları için isim seçtiklerinde ya güzel isimler tercih etmişler ya da onların kötü şeylere müptela etmesine neden olacak isimlerden kaçınmışlardır.502 Çocuğun ismi, hayatı boyunca onun ayrılmaz bir parçası olacağından, çocuğun kişiliği ve yaşayışı üzerinde derin ve kapsamlı etkilere sahiptir.503 İsimlerin sahipleri üzerinde bir takım olumlu ve olumsuz etkileri olduğu bir gerçektir.
 
@@ -1844,7 +1844,7 @@ Kur’ân’ın yüz on dört sûresinin tümüne isim verilmesi, bu sûrelerin 
 
 86 derecesinin üstünlüğünü ifade etmek içindir. Zira Kur’ân sûrelerinin isimleri, sûrelerin yüceliğine, üstünlüğüne ve değerine işaret etmektedir.533 Ayrıca sûreleri birbirinden ayıran isimleri olmasaydı, Kur’ân-ı Kerim okuyucusunun Kur’ân’ı tanıması ve tanımlaması oldukça zorlaşırdı. Kur’ân’ın karmaşık olmama ve kolaylığa dayalı belagatinde sûrelere isim verilmesinin yeri büyüktür. Hayatın tüm yönlerini içine alan Kur’ân-ı Kerîm’in ele aldığı konuların çok sayıda olması sebebiyle konular farklı biçim ve üsluplarla ele alınmıştır. Sûre isminin zikredilmesi, herhangi bir olay hakkında inen âyetlerin ve o olayı kuşatan hususların bilinmesini kolaylaştırmaktadır. Sûre isminin bilinmesi tek bir konu hakkında Kur’ân’ın muhtelif sûrelerine dağılmış âyetlerinde anlatılan konuları bir isim altında değerlendirme imkânı sağlamaktadır Şayet sûreler isimlerinden soyutlansa ve ayrı tutulsa, bunların bilinmesi şüphesiz zor olurdu.534 İbn Âşûr’un tesbitine göre sûrelere isim verilmesi, sûreleri incelemeyi, onları öğrenme ve tetkik etmeyi kolaylaştırmaktır.535 Tüm âlimler, sûre isimlerini araştırmaya çok fazla ilgi göstermemişse de bu konuda araştırma yapılması gerektiğini savunan ilim adamları da bulunmaktadır. Nitekim Suyûtî, her bir sûreye ait olan isimlerin iyice incelenmesi gerekir demek suretiyle bu gerçeğe vurgu yapmaktadır.536 Bu bağlamda sûrelere isim verme işi ister tevkîfî ister ictihâdî olsun isimlendirmede bir hikmetin olduğu âşikardır.
 
-2.2.3.1. Sûre İsimlerinin İzafetle Söylenmesi
+#4 2.2.3.1. Sûre İsimlerinin İzafetle Söylenmesi
 
 Sûre isimlerinin Bakara sûresi, Âl-i İmrân sûresi, Nisâ sûresi şeklinde izafetli, izafet yoluyla söylenmesinin caiz olup olmadığı hususunda ilim adamları arasında ihtilaf bulunmaktadır. Buna göre bazı müfessir ve ilim adamlarına göre, sûrelere isim verirken “Sûretü’l-Bakara/Bakara Sûresi” şeklinde izafetle söylenmesi doğru değildir. Onun yerine yalın olarak örneğin “İçinde Bakara geçen sûre” denilmelidir.537 Ebû Abdillah el-Makdisî (ö. 763/1362)’nin nakline göre Ahmed b. Hanbel (ö. 241/855), sûreleri isimlendirirken “Sûretü Kezâ” şeklinde izafetle söylenmesi konusunda tevakkuf etmiş, bu kullanımdan kaçınmıştır; fakat Ebû Hilâl el-Askerî, (ö. 400/1009) sûrelerin 533 Câbirî, Esmâü’s-süveri’l-Kur’âniyye, s. 13.
 
@@ -2186,7 +2186,7 @@ Ayrıca Suyûtî el-İtkân isimli eserinde664 Beyyine sûresinin, Übey b. Kâ�
 
 İslâm Ansiklopedisi’nin “Kur’ân” ve “Sûre” maddelerinin yazarı F. Buhl’a göre yazma nüshalarda sûrenin başında olmayıp sonunda bulunan sûre isimlerinin miladî VIII. asrın ilk yarısından beri tanınmış oldukları muhakkaktır. Fakat bununla beraber bu adların bu asırdan itibaren yazmalara girdiğini ispat etmez.668 Sûrelerin tevkîfî isimlerinin kayda geçiriliş tarihinin, İmam Mushaf’ın tertibi ile eş zamanlı olduğu,669 ilk defa resmî bir şekilde Hz. Osman döneminde tertip edilirken -daha önce bilinen- isimlerinin bu dönemde resmî olarak kaydedilmiş olduğu da ifade edilmiştir.670 Zeyd b. Sâbit’in Tevbe sûresinden iki âyetin Huzeyme el-Ensârî’nin yanında yanında bulduğunu belirtmesi,671 sûre isimlerinin Hz. Ebû Bekir döneminde yapılan ilk cem‘de resmî olarak ifade edildiğinin sağlam bir delili sayılmıştır.672 Nitekim Hz. Osman’a izafe edilen ve VIII. asrın son çeyreğine (hicrî asrın 2. yarısına) ait olduğu tahmin edilen St. Petersburg mushafında673 “Mücâdile/Mücâdele Sûresi” yazılı olduğu görülmektedir.674 Sonuç olarak isimler, sûrelere vahyin nüzûlü sırasında verilmiş ve yer yer sahâbelere ait şahsî mushaflara da yazılmıştır. Fakat sûre isimleri mushaflara devamlı olarak tabiîn zamanında yazılmaya başlanmıştır.
 
-2.2.3.5. Sûre İsimlerinin Tercümesinin Söylenmesi
+#4 2.2.3.5. Sûre İsimlerinin Tercümesinin Söylenmesi
 
 Bazı ilim adamları sûre isimlerinin orijinal lafızlarıyla söylenmesi gerektiğini ifade etmiş ve bu isimleri tercümesinin söylenmesinin doğru olmayacağını belirtmiştir.
 
@@ -2278,7 +2278,7 @@ Hâkka, Müzzemmil, Müddessir, Kıyâme, Mürselât, Nebe’, Nâziât, Abese, 
 
 8. Kur’ân’daki bazı sûreler de vardır ki ismini yukarıdaki yedi çeşitten birisine göre almadığı gibi herhangi belirli bir kurala bağlı olarak da almamıştır. Fâtiha, Kasas, Secde, Fussılet, Şûrâ, Zuhruf, Hadîd, Haşr, Mümtehıne, Saf, Meâric, Cin, İnsân, Beyyine, Kâfirûn, Nasr, İhlâs, Felak, Nâs.692 Ancak yukarıda sayılan hususların nihaî birer kaide olmadığını belirtmemiz gerekmektedir.
 
-2.2.5. Sûre İsimlerinin Kaynağının Tesbiti
+#3 2.2.5. Sûre İsimlerinin Kaynağının Tesbiti
 
 Sûre isimlerin kaynağının tesbiti ifadesinden kasdımız, bunların tevkîfî mi ictihâdî mi olduklarının tesbit edilmesidir. Zira Kur’ân-ı Kerîm sûrelerine verilen isimler konusunda en önemli mesele, bu uygulamanın kaynağı noktasında ortaya çıkmaktadır.
 
@@ -2326,7 +2326,7 @@ Sahâbenin bir konuda ihtilâfa düşmüş olması durumunda yaygın kanaate gö
 
 Konuya girmeden önce şunu belirtmeliyiz ki, sûre isimlerinin tevkîfîliği veya ictihâdîliğini, sûrelerin tüm isimleri açısından değil, bugünkü mushaflarda yazılı bulunan ilk isimleri açısından değerlendireceğiz.
 
-2.2.5.2. Tevkîfî Olduğunu Savunanlar
+#4 2.2.5.2. Tevkîfî Olduğunu Savunanlar
 
 Sûre isimlerinin Hz. Peygamber (a.s.)’e mi yoksa sahâbe veya daha sonraki kuşaklara mı dayandığı konusunda görüş birliği olmadığını belirtmiştik. Sûrelere verilen isimlerin Zerkeşî gibi707 isimlerin tevkîfîliğinin vahye dayandığını kabule meyilli olanların708 yanında Suyutî gibi tevkîfîliğin, hadis ve sahâbeye dayanması yönüyle olduğunu ifade edenler de vardır.709 Tesbit edebildiğimiz kadarıyla sûre isimlerinin tevkîfîliğinin kaynağının Hz. Peygamber (a.s.) olduğunu savunanlar çoğunluktadır. Sûre isimlerinin tevkîfîliğini vahye dayandıran yani sûrelerin isimlerini vahiy yoluyla Cenâb-ı Allah’tan geldiğini kabul eden ilim adamları olmakla birlikte710 cumhur, sûre isimlerinin Hz. Peygamber (a.s.)’in bildirmesiyle tevkîfî olduğunu ve bu konuda ictihâda imkân olmadığını kabul etmektedir.711 Zerkeşî, sûrelerin isimlerinin ictihâdî olmasının zorlama ve olanaksız olduğunu düşünmektedir. O, görüşünü şöyle savunmaktadır: “Sûrelere verilen değişik isimlerin tevkîfî mi olduğu, yoksa sûrenin içeriğindeki münasebetten çıkarılmak suretiyle ictihâdî olarak mı ortaya çıktığı konusu hakkında araştırma yapmak gerekir. Şayet ictihâdî olduklarını kabul edilecek olursa, saha ile ilgili bilgiye sahip olanlar, sûre isimlerinin iştikakını gerektiren ve sûreye uygun düşen tüm mânalardan değişik isimler bulup çıkaracaktır ki böyle bir durum gerçeklikten uzaktır ve kabul edilemez.”712 Buna göre Zerkeşî sûrelere ictihâdla isim verilmesinin kabul edilemeyeceğini bilakis şer‘î olması gerektiğini savunmaktardır. Faruk Tuncer sûre isimlerinin vahiy sahibi tarafından verilerek tevkîfî olduğunu kabul ederken713 Muhittin Akgül ise bu konudaki görüşünü “Sûrelerin isimlerini Cenâb-ı Hakk’ın kendisine bildirmesiyle Allah Resûlü (s.a.s.)
 
@@ -2430,7 +2430,7 @@ Bu bakımdan, sahâbe Kur’ân’ı cem‘ ve telif ederken sûrelerin isimleri
 
 742 Abdülkâdir, Me‘âlimü süveri’l-Kur’âni’l-Kerîm, I, 91.
 
-116 2.2.5.3. İctihâdî Olduğunu Savunanlar
+#4 116 2.2.5.3. İctihâdî Olduğunu Savunanlar
 
 Sûrelere verilen isimlerin tümünün ictihâdî olduğunu savunanlara göre sûrelerin isimlendirilişi tevkîfî değil; tümüyle sahâbe ve daha sonra gelenlerin ictihâdı iledir.743 Buna göre Kur’ân sûrelerinin isimleri, çokca kullanılması ve aralarında yayılması üzerine ilk devirlerdeki müslümanlar tarafından konulmuştur.744 Sûre isimlerinin ictihâdî olduğunu kabul edenler, isimlerin tevkîfî olduğuna dair kuvvetli delillere sahip olmadığımız”,745 “eğer sûrelerin isimleri tevkîfî olsaydı bir sûrenin birden fazla ismi olmazdı”746 gibi gerekçelerle görüşlerini delillendirmektedirler. İsimlerin sahâbe ictihadı ile konulduğunu tartışmaya gerek duymadan “Hicr, sûreye isim olarak Hz. Peygamber (a.s.)’in yakın arkadaşlarınca uygun görülmüştür.”747 ve “Hz. Peygamber (a.s.)’in sahâbîlerine Şuarâ sûresinin ismini ilham eden kelime 224. âyetinde geçmektedir.”748 örneklerinde olduğu gibi uygulamalarıyla gösterenler de vardır.
 
@@ -2568,11 +2568,11 @@ Sûreler ancak bilinen ilk isimleriyle anılabilir.785 Şunu da ifade etmeliyiz 
 
 123 bir hadis tesbit edilememişse doğru olan, sûrenin bu isminin tevkîfî olmadığını söylememizdir.786 Fakat dikkat edilirse burada söz konusu ettiğimiz husus, sûrelerin şu anda mushaflarda bulunan ilk isimleri değildir. Burada kastedilen, birden fazla ismi olan sûrelerin diğer isimleridir. Zira bu isimlerin bir kısmı tevkîfî olduğu gibi diğer bir kısmı da ictihâdîdir.
 
-2.2.6. Farklı Disiplinlerde Sûre İsimleri
+#3 2.2.6. Farklı Disiplinlerde Sûre İsimleri
 
 Bu bölümde, sûrelere verilen isimlerin Tefsir tarihi boyunca herhangi bir değişime uğrayıp uğramadığını, tarihin belirli döneminde eserlerde farklı isimlerin kullanıp kullanılmadığını tesbit ederken konunun daha da berraklaşması adına farklı disiplinlerdeki vakıayı müstakil olarak ele almak istedik. Buna göre tarihi yazma mushaflarda ve farklı mezheplere mensup müfessirlerin tefsirlerinde, bugünkü mushaflardaki kullanımın dışında bir isimlendirmenin -varsa- varlığını inceleyecek mezhepler arasındaki sûrelerin adlandırılmasındaki farklılık ve paralellikleri bulmaya gayret edeceğiz.
 
-2.2.6.1. Mezhebî Ekollerde Sûre İsimleri
+#4 2.2.6.1. Mezhebî Ekollerde Sûre İsimleri
 
 İslâm’da tefsir hareketine hız veren âmillerden biri ve belki de en önemlisi, İslâm’ın birinci asrından itibaren gerek dinî ve gerekse siyasî bir anlayışla zuhur etmeye başlayan fırkalar olmuştur. Her şeyden evvel müslüman olduklarını unutmayan bu fırkalar, yaptıkları işlerin doğruluğunu isbât için Kur’ân’a başvuruyorlardı. Gittikleri yolun doğruluğunu göstermek için âyetleri, kendi görüşlerini teyit edecek şekilde te’vil ediyorlardı. Mutezile, Şîa ve Hâricî fırkalar gibi ortaya çıkan ilk mezheplerin hepsinin Kur’ân’a sarıldığını ve ilk ihtilâfların hepsinin Kur’ân’a rücu ettiğini görmekteyiz.787 Biz de burada farklı mezheplere ait oluşan tefsir külliyatından, sûrelerin isimlendirilişinde farklılık olup olmadığını tesbit etmek üzere her birine mensup müfessirlerin eserlerini inceleyeceğiz. Fakat burada elimizdeki Kur’ân’lardaki ittifak edilen sûre isimlerini değil ihtilâf edilenleri beyan edeceğiz.
 
@@ -2712,7 +2712,7 @@ Farklı disiplinlerdeki sûre isimlerini araştırmamızın amacı, tarihî seyi
 
 128 çok büyük bir oranda ortaklık gözlenmiştir. Sûre isimlerinin kullanımındaki farklılık çok sınırlı sayıda sûrede gerçekleşmiştir. Farklı olarak tercih edilen isimler ise zaten bazı mushaflarda ve Kur’ân’a ait eserlerde veya diğer bazı tefsirlerde de yer yer kullanılmaktadır. Bu isimler bazen sûrenin ilk ismi olarak bazen de ikinci veya üçüncü ismi olarak yer almaktadır. Buna göre farklı disiplinlerde Kur’ân’daki sûrelere verilen isimler bakımından bir ihtilâfın olmadığını, yeni isim türetme çabalarının bulunmadığını ve hatta bir fikir birliğinin olduğunu rahatlıkla ifade edebiliriz.
 
-2.2.6.2. Tarihî Mushaflarda Sûre İsimleri
+#4 2.2.6.2. Tarihî Mushaflarda Sûre İsimleri
 
 Mushaf, Kur’ân-ı Kerîm âyetlerinin iki kapak arasında toplanmasından oluşan kitaptır.
 
@@ -2942,7 +2942,7 @@ Fakat bazı sûrelerin isimleri vardır ki, bu kelimeler ismini aldığı sûred
 
 Bunlar sırasıyla Fâtiha, Enbiyâ ve İhlâs sûreleridir.
 
-2.2.8. Sûre İsimlerinin Muhtevayla İlişkisi
+#3 2.2.8. Sûre İsimlerinin Muhtevayla İlişkisi
 
 Sûrelerin, isimleriyle olan münasebeti münâsebetü’l-Kur’ân yani Kur’ân münasebeti ilminin çeşitlerinden biri olarak kabul edilmiştir. Buna göre sûrelerin ismi ile maksatları arasında bir uygunluk ve bir irtibat bulunmaktadır.880 Her bir sûrenin ismi, sûrenin maksadını açıklamaktadır. Çünkü her bir varlığın ismi ile o varlık arasında bir ilişki 878 Suyûtî, el-İtkân, I, 178.
 
@@ -3000,7 +3000,7 @@ Burada şöyle bir soru akla gelebilir: Uzunluk açısından kısa olan sûreler
 
 İsrâiloğulları’ndan kurban etmeleri istenen şey, gerçekte kalplerine sevgisini içirdikleri sahte tanrılarıydı.897 Böylece İsrâiloğulları’nın içlerinde yer etmiş898 çok yaygın bir şirk şekli olan “bakara”ya tapma sapıklığı, Hz. Mûsâ’nın Allah tarafından gönderilmesiyle, bir sığırın hadiseli boğazlanışıyla ortadan kaldırılmıştır. Sûrenin ismindeki temel espri odur. Şifre doğru kavranırsa bir yönüyle o sûrenin yüzüne de ışık tutmuş olur. Sûrede bir kısım ahkâm da ele alınmıştır. Yani mamaz, oruç, hac ve ubûdiyetin çeşitli kısımları bu sûrede cem edilmiştir. Bununla birlikte sûreye Bakara isminin verilmesi, Allah’a bakaraperestlikle değil, böyle kulluk yapılır mesajını vermektedir. Bu bakımdan geniş ve derin bir bakış açısıyla dikkatlice düşünüldüğünde uzun sûrelerde de isminin, sûrenin anlaşılmasına katkı sağlayacağı görülecektir.
 
-2.2.8.2. İsimlerin Sûrelerdeki Merkezîliği
+#4 2.2.8.2. İsimlerin Sûrelerdeki Merkezîliği
 
 Burada işlenecek husus, “Sûrelere verilen isimler, sûrede asıl vurgulanmak istenen husus mudur?” sorusunun cevabını teşkil edecektir.
 
@@ -3124,11 +3124,11 @@ Enbiyâ kelimesi de Kur’ân’da beş kez zikredilmektedir; fakat bu sûrede h
 
 149 hayvanlarla ilgili İslâm öncesi bazı bâtıl inançlara yapılan atıflardır. Bu bakımdan bu sûreye En‘âm ismi daha uygun düşmektedir.
 
-2.2.9. Sûre İsimleri Arasındaki Münasebet
+#3 2.2.9. Sûre İsimleri Arasındaki Münasebet
 
 Sûreler arasında münasebetin varlığı bazı ilim adamlarınca kabul edilmektedir ve münasebetin varlığını ve şeklini gösteren çalışmalar bulunmaktadır. Fakat acaba sûre isimleri arasında bir ilişki bulunmakta mıdır? Bazı ilim adamları bu soruya olumlu karşılık vermekte ve sûre isimlerinin meziyet ve ayrıcalıklarından birinin de birbirleri arasında bulunan bağlantının varlığı olduğunu düşünmektedirler. Sûre isimleri arasındaki ilişki, genel anlamda sûre isimleri arasındaki münasebet ve nüzûlüne göre sûre arasındaki münasebet şeklinde ele alınabilir.
 
-2.2.9.1. Genel Anlamda
+#4 2.2.9.1. Genel Anlamda
 
 Sûrelerin isimleri arasında bulunan ilişkilerin, aralarındaki bağlantılara göre tasnif edilmesi mümkündür. Örneğin sûre isimleri arasında benzerlik ilişkisi; tekâbül (karşılaştırma, karşı olum) alakası; cüz’îlik-küllîlik bağlantısı; genellik-özellik ilgisi; şümullük ilişkisi ve bunların dışında mümkün olan başka bağlar da vardır. Meselâ, hayvan isimlerini alan Bakara (inek), Nahl (arı), Neml (karınca), Ankebût (örümcek) ve Fîl sûreleri arasında birkaç açıdan tekâbül ilişkisi vardır. Nahl, Neml ve Ankebût isimlerini canlı varlıkların en küçüklerinden alırken Fil ve Bakara ise en büyük varlıklardan almaktadır. Ayrıca Bakara, Neml ve Fîl sûreleri yürüyen hayvanların isimlerini alırken, Nahl ve Ankebût, uçan hayvanların adlarını almıştır.941 Enbiyâ sûresi ile peygamber isimlerini alan Yûnus, Hûd vb. diğer sûreler arasında ve Nisâ ile Meryem sûresi arasında genellik-özellik ilgisi vardır. Enbiyâ ve Nisâ isimleri genelliğe, peygamber isimleri ile Meryem ismi özelliğe işaret eder.
 
@@ -3206,11 +3206,9 @@ Mekke’de ve Medine’de nâzil olan sûreler, içerik açısından birbirlerin
 
 154
 
-BÖLÜM 3: İÇERİKLERİNE İŞARETLERİ AÇISINDAN SÛRE
+#1 BÖLÜM 3: İÇERİKLERİNE İŞARETLERİ AÇISINDAN SÛRE  İSİMLERİNİN TASNİFİ VE VERDİĞİ MESAJLAR
 
-İSİMLERİNİN TASNİFİ VE VERDİĞİ MESAJLAR
-
-3.1. Sûre İsimlerinin Tasnifine Genel Bir Bakış
+#2 3.1. Sûre İsimlerinin Tasnifine Genel Bir Bakış
 
 Kur’ân’ın ilk nâzil olan kelimesi, ilim ve marifetin anahtarı olan “oku” kelimesidir.
 
@@ -3270,21 +3268,21 @@ Araştırma sonucunda, Kur’ân’ın sırasıyla aşağıdaki konulara önem v
 
 Bu bölüm işlenirken tüm sûreler aşağıda belirtilen metoda göre incelenecektir. Burada sûreler ele alınırken öncelikle sûreye giriş olarak sûrenin nerede indiği, kaç âyet olduğu, varsa sûrenin nüzûl sebebi gibi sûre ile ilgili sûreyi tanıtıcı temel bilgiler özet olarak verilmektedir. Sonra sûrenin ilk adı, ismin kaynağı, daha sonra ise sûrenin diğer isimleri başlığında sûrenin tevkîfî ve varsa ictihâdî isimleri ele alınmaktadır ve sûreye bu isimlerin veriliş sebebi belirtilmektedir. Bu arada anlamı kapalı olan sûre isimleri kısaca açıklanmaktadır. Son olarak da sûrenin ilk isminin isimlendirilme sebebi ve verdiği mesajlar üzerinde durulmaktadır.
 
-3.2. İtikadî Konulara İşaret Eden Sûre İsimleri
+#2 3.2. İtikadî Konulara İşaret Eden Sûre İsimleri
 
 Kur’ân’ın ilk hedefi, âyet ve sûreleriyle vurguladığı temel konusu, Hz. Allah, varlık ve insan hakkında sahih bir akide bina etmek olmasına paralel bir şekilde bir kısım sûre isimleri direkt olarak iman ve itikat konularına, ibadet rükünlerine işaret etmektedir.965 İtikada dair konulara işaret eden sûre isimlerini “Ulûhiyyet, Nübüvvet, Âhiret, Kur’ân ve Ruhanî Varlıklar” başlıkları altında ele alacağız.
 
-3.2.1. Ulûhiyyet
+#3 3.2.1. Ulûhiyyet
 
 Ulûhiyyet kelimesi, “ilâh” kelimesinden gelmektedir. İlâh ise kulluk, ibadet etmek, tapmak anlamından “fi‘âl” vezninde mefûl mânasındadır. Yani kendisine tapılan, kulluk 965 Bombâ, Esmâü’l-Kur’âni’l-Kerîm, s. 98.
 
 159 ve ibadet edilen demektir. Şu halde ilâh, tanrı ve mâbud; ulûhiyyet ise mâbudluk, yani tanrılık demektir. Kur’ân-ı Kerîm’in tanıttığı Mutlak Varlığın, her kemali, ulûhiyyet niteliğinde toplanarak ancak Allah’da birleşmiştir. İlâhiyet, yani en büyük sevgi, korku ve saygı, her türlü övgü ve yüceltme ile ibadete hak sahibi demek olan mâbudluk, ancak Allah’a mahsustur.966 Kur’ân’daki bazı sûreler, isimlerini tevhide işaret eden sûrelerden alırken bazıları da Hz. Allah’ın yüceliğini, yaratıcılığını gösteren isim ve sıfatlarından almaktadır.
 
-3.2.1.1. Tevhid
+#4 3.2.1.1. Tevhid
 
 Kur’ân’daki bazı sûreler, isimlerini tevhide delalet eden kelime ve kavramlardan almaktadır. Sözlükte “tek ve bir olmak” anlamındaki vahd kökünden türeyen tevhid “bir şeyin bir ve tek olduğunu kabul etmek” demektir. Allah’ın zâtında, sıfatlarında, mâbud oluşunda bir ve tek olduğunu zihin ve kalp yoluyla kabul etme anlamında bir terimdir.967 Kur’ân’daki bazı sûreler, isimlerini tevhide işaret eden sûrelerden almaktadır. Bunlardan bir kısmı doğrudan tevhide delalet ederken bir kısmı da dolaylı olarak işaret etmektedir. Burada ele alacağımız sûreler; Bakara, En‘âm, Ankebût ve İhlâs sûreleridir.
 
-3.2.1.1.1. Bakara Sûresi
+#5 3.2.1.1.1. Bakara Sûresi
 
 Kur’ân’da 48 sayfalık bir alanı kapsayan, mushaftaki sıralamada 2. sûre olan Bakara sûresi, Hz. Peygamber (a.s.)’in Medine’ye hicretinden sonra ilk inmeye başlayan sûredir.968 Bakara sûresinin büyük bir bölümü Hz. Peygamber (a.s.)’in Medine’de geçirdiği ilk iki yılda nâzil olmuştur.969 Sûre, 286 âyettir. Uzunluk itibariyle Kur’ân-ı Kerîm’in en büyük sûresidir. Hacim itibariyle Kur’ân’ın 1/12’sini teşkil eder.970 İsmi: Sûrenin başka isimleri olmakla birlikte meşhur olan ve mushafta yazılı bulunan ismi, Bakara’dır. Sûrenin adı mushaflarda,971 hadis kitaplarında,972 tefsirlerde973 ve 966 Ulutürk, Veli, Kur’ân-ı Kerîm Allah’ı Nasıl Tanıtıyor?, Nil Yayınları, İzmir 1994, s. 23-24.
 
@@ -3736,7 +3734,7 @@ Yahudiler de Hz. Allah’a bir oğul isnat etmekteydiler. Bunların dışında M
 
 İhlâs sûresi, şirkin her çeşidini pek özlü bir şekilde reddeden1141 ve İslâm’ın tevhid inancını özetleyen kapsamlı bir sûredir.1142 İçinde “İhlâs” kelimesi geçmediği halde ihlâs anlamı içermesinden dolayı İhlâs sûresi adını alan bu sûre, sahih rivayetlerde anlatıldığına göre Kur’ân’ın üçte birine denktir.1143 İhlâs sûresinin, Kur’ân’ın üçte birine denk olduğuna dair yukarıda geçen hadisi yorumlayan âlimlerden bir kısmı, bu denkliği sûreyi okumanın sevabı, bir kısmı da konusu ve mânası yönünden değerlendirmişlerdir. İkinci görüşe göre sûre, Kur’ân’ın üç temel konusundan ilki olan tevhidle alâkalı olup bu sûrenin anlamını iyice kavrayan ve itikadını bu sûrenin öğretisi yönünde oluşturan bir kimse Kur’ân’ın tevhid ve akaid bölümünü de kavrayıp benimsemiş olur.1144 Sonuç olarak sûre, İslâm’ın getirdiği tevhid inancını bütün açıklığıyla ispat edip yerleştirmektedir. Sûre, bütün sıfatları zımnen içine aldığı için böyle bir Allah inancıyla insan ihlâsa yürür. Sûre, muhatabının Allah tasavvurunu şirkten arındırdığı için İhlâs adıyla meşhur olmuştur. İhlâs sûresi, bütünüyle Hz. Allah’ı tanıtan ilâhî bir kartvizit mesabesindedir.1145 Cenâb-ı Allah, kullarına lütuf olarak Kur’ân’daki bazı sûreleri, dikkatleri tevhid gerçeğine çekmek ve insanları uyarmak üzere indirmiştir. Bu değerli amaca hizmet için de bazı sûrelere tevhide işaret eden isimler verilmiştir.
 
-3.2.1.2. Hz. Allah’ın İsim ve Sıfatları
+#4 3.2.1.2. Hz. Allah’ın İsim ve Sıfatları
 
 İsmini Hz. Allah’ın “Esmâ-i Hüsnâ” dediğimiz yüce isimlerinden alan bazı sûreler bulunmaktadır. Esmâ-i hüsnâ, Allah’ın isimleri için kullanılan bir tabirdir. İnsanların büyük çoğunluğu kâinatın bir yaratıcı ve yöneticisinin bulunduğunu kabul etmekle birlikte madde özelliği taşımadığından O’nu duyularıyla idrak etmeleri mümkün değildir. Şu halde yaratıcı ancak kâinat ve insanla olan ilişkisi bakımından tanınabilir.
 
@@ -4244,7 +4242,7 @@ O her canlıyı bir ölçüye göre yapıp hayatının devamını sağlayacak yo
 
 195 el-A‘lâ, Hz. Allah’ın ululuk bildiren isimlerinden kabul edilmiştir.1339 En önemli tevhid özelliklerini taşıması bakımından A‘lâ sûresinin tevhide işaret ettiğini söyleyebiliriz.1340 A‘lâ kelimesi âyette hem “rabb”in, hem de “ism”in sıfatı olabilecek şekilde zikredilmiştir. Buna göre Allah’ın yalnız zâtı değil, isim ve sıfatları da yüce ve mukaddestir. Rabbin mukaddes adını anarken O’nun yüceliğini küçümseyecek anlayış, yorum ve davranışlardan sakınmak gerekir. Kur’ân-ı Kerîm, Allah’ı bir bilmenin bu bakımdan yeterli olmadığını göstermek için onun eşi ve benzeri olmadığını, birliğinin her yönüyle kutsal zâtına mahsus bir birlik olduğunu ortaya koymuş, Allah’ın birliği inancına, Allah’ın eşsiz yüceliği demek olan tenzih ilkesini de eklemiştir.1341 En önemli konusunu ulûhiyyetin oluşturduğu ilâhî dinler içinde İslâmiyet Allah’ın isim ve sıfatlarına ayrı bir önem vermiş, tevhid inancının açık bir şekilde anlaşılabilmesi için yaratanla yaratılmışların niteliklerinin açıklığa kavuşturulmasını son derece gerekli görmüştür. Cenâb-ı Allah’ın zâtının bilinmesi, isimleri ve sıfatlarıyla mümkün olacağından Kur’ân-ı Kerîm’de Allah’ın güzel isimlerinin bulunduğu, O’na bu isimlerle dua, niyaz ve ibadette bulunulması gerektiği, bu konuda doğru yoldan ayrılanlara itibar edilmemesi lâzım geldiği, ayrıca esmâ-i hüsnânın hangisiyle olursa olsun dua edilebileceği1342 belirtilmiştir. Sonuç olarak, Cenâb-ı Allah, kullarına lütuf olarak Kur’ân’daki bazı sûreleri, Cenâb-ı Allah’ı onlara tanıtmak ve vasıflarını bildirmek üzere indirmiştir. Bu değerli amaca hizmet için de bazı sûrelere Hz. Allah’ın birbirinden farklı tecellileri olan yüce isimlerine işaret eden isimler verilmiştir.
 
-3.2.2. Nübüvvet
+#3 3.2.2. Nübüvvet
 
 Nübüvvet kelimesi, Allah ile akıl sahibi kulları arasında dünya ve âhiret hayatlarıyla ilgili ihtiyaçlarının giderilmesi için yapılan elçilik görevi olarak tarif edilmiştir.1343 Nübüvvet dünya ve âhiret mutluluğunu sağlayan hidayet yolunu gösterme amacı taşıdığından bunu gerçekleştirmek için gereken uzun bir sürecin geçmesi hikmetin bir gereğidir. Hz. Âdem’den başlayıp son peygambere kadar uzun dönem içinde çeşitli aralıklarla, bazen de peşpeşe gönderilen peygamberler insanları eğiterek izleri silinmeyen bir kültür süreci oluşturmuştur. Sonuç olarak nübüvvet, Allah ile insanlar 1339 Ulutürk, Kur’ân-ı Kerîm Allah’ı Nasıl Tanıtıyor?, s. 153.
 
@@ -4258,7 +4256,7 @@ Nübüvvet kelimesi, Allah ile akıl sahibi kulları arasında dünya ve âhiret
 
 196 arasında irtibat kuran, insanları hem kendileri hem de evren hakkında bilgilendirip onlara ebedî hayat için hazırlanma yolunu öğreten ilâhî bir müessesedir.1344 Kur’ân’daki bazı sûreler, isimlerini genel anlamda nübüvvete işaret eden sûrelerden alırken bazıları da özel nübüvvete işaret eden sûrelerden almaktadır.
 
-3.2.2.1. Genel Nübüvvet
+#4 3.2.2.1. Genel Nübüvvet
 
 Burada genel anlamıyla peygamberlik müessesesine işaret eden Enbiyâ sûresini ele alacağız.
 
@@ -5100,13 +5098,13 @@ Kevser sûresi, daha önceki sûrelerin, bir sonucu, daha sonraki sûrelerin ise
 
 230 onların çoğu zaman tek başına verdikleri tevhid mücadelesini öğretmek ve yaşantılarının örnek alınmasını sağlamak üzere indirmiştir. Bu değerli amaca hizmet için de bazı sûrelere genelde peygamberlik, özelde de peygamberlere işaret eden isimler verilmiştir.
 
-3.2.3. Âhiret
+#3 3.2.3. Âhiret
 
 Kur’ân’daki bazı sûreler, isimlerini âhirete işaret eden kıyamet, kıyamet öncesi hadiseler, âhiret ve ahvalinden almaktadır. Âhiret dünya hayatını takip eden, ona benzer fakat daha değişik ve ölümsüz bir hayattan, ebediyet âlemine ait çeşitli merhaleler ve hallerden ibarettir.1645 Kur’ân-ı Kerîm’de yüzden fazla terim ve deyim kullanılarak âhiret inancı işlenmekte konuyla ilgili âyetler hem Mekkî hem de Medenî sûrelerde sık sık tekrarlanmaktadır. Bu tekrarın, konunun önemini vurgulamak, sorumluluk duygusunu pekiştirmek, dünya ile âhiret arasındaki psikolojik mesafeyi kısaltarak müminin ruhunu yüceltmek ve hayatını ebedîleştirmek gibi hedeflere yönelik olduğunu söylemek mümkündür. Birçok sûrede kâinatın, özellikle insanın yaratılışından, evrenin idare edilişinden ve hayatın akışından bahseden âyetlerle âhiret hayatını tasvir eden âyetler1646 yan yana yer almıştır.1647 Bazı sûre isimleri kâinatın son bulması, kıyametin kopuşu ve âhirete işaret etmektedir.
 
 İtikada ait konulardan olan “Âhiret”e işaret eden sûre isimleri burada “Kıyamet” ve “Âhiret Ahvali” olmak üzere iki başlıkta işlenecektir.
 
-3.2.3.1. Kıyamet
+#4 3.2.3.1. Kıyamet
 
 Kur’ân-ı Kerîm’deki bazı sûreler isimlerini kıyametin ad ve sıfatlarından alırken bazı sûreler de kıyametin başlangıcı ve ahvalini anlatan hususlardan almaktadır.1648 Kıyamet, dünyanın bağlı olduğu kozmik sistemde meydana gelecek değişimin ardından ölülerin diriltilmesiyle başlayıp ebediyen devam edecek olan âlem olarak tarif edilebilir.1649 Kur’ân’ın altmış yedinci sûresi olan Mülk’ten itibaren yer alan kırk sekiz sûrenin büyük ekseriyetinin en belirgin muhtevası kıyamet konusudur. Kıyamet, semavî dinlerin temel iman esaslarından biri olarak kabul ettikleri bir konu olmanın yanında 1645 Topaloğlu, Bekir, “Âhiret”, DİA, İstanbul 1988, I, 543.
 
@@ -6218,7 +6216,7 @@ Sûrenin içeriğiyle ismini birleştirmek için Tegâbün, bu sûreye isim yap�
 
 Kur’ân-ı Kerîm, diğer ilâhî kitaplarla mukayese edilemeyecek kuvvette âhiret akîdesini telkin etmektedir.2059 Sonuç olarak Cenâb-ı Allah, kullarına lütuf olarak Kur’ân’daki bazı sûreleri, dikkatleri âhiret ve kıyamete çekmek ve insanları uyarmak üzere indirmiş; sûrelerin isimlerini de bu değerli amaca hizmet için getirilmiştir.
 
-3.2.4. Kur’ân
+#3 3.2.4. Kur’ân
 
 Kur’ân’daki bazı sûreler, isimlerini işaret ettikleri Kur’ân’ın isim veya özelliklerinden almaktadır. Kur’ân, Allah tarafından Cebrâil vasıtasıyla mahiyeti bilinmeyen bir şekilde son peygamber Hz. Muhammed (s.a.s.)’e indirilen, mushaflarda yazılan, tevâtürle nakledilen, okunmasıyla ibadet edilen. Fâtiha sûresiyle başlayıp Nâs sûresiyle biten, başkalarının benzerini getirmekten âciz kaldığı Arapça mûciz bir kelâmdır.2060 Kur’ân-ı Kerîm “Allah kelâmı” olarak tanımlanır. Kelâm anlamlı sözü ifade ettiği için bir muhataba yönelik olmayı (hitap) içermektedir. Kur’ân’a muhatap olan insanlar, onu başından itibaren Hz. Peygamber (a.s.)’in kendilerine tebliğ ettiği ve onlara ulaştığı 2054 Yıldırım, Kur’ân-ı Hakîm ve Açıklamalı Meâli, s. 555.
 
@@ -6236,7 +6234,7 @@ Kur’ân’daki bazı sûreler, isimlerini işaret ettikleri Kur’ân’ın is
 
 272 haliyle kavramış ve öylece kabul etmiştir. Kelâmcılar Kur’ân-ı Kerîm’i onun Allah kelâmı olması cihetinden söz konusu ederler. Bu kelâmın Allah’a izafeten kelâm olması onun insan üstü kaynağını gösterir.2061 İtikada ait konulardan olan “Kur’ân”a işaret eden sûre isimleri “Kur’ân’ın Kendisi” ve “Kur’ân’ın İ‘câzı” olmak üzere iki başlıkta ele alınacaktır.
 
-3.2.4.1. Kur’ân’ın Kendisi
+#4 3.2.4.1. Kur’ân’ın Kendisi
 
 Kur’ân-ı Kerîm’in bazı sûrelerinin isimleri, Kur’ân’ın kendi yapı, mahiyet ve kapsayıcılığına işaret etmektedir. Bu açıdan burada Fâtiha, Furkân ve Fussılet sûreleri işlenecektir.
 
@@ -6718,7 +6716,7 @@ Ayrıca Fussılet sûresi, Hz. Allah’ın, en yakın göğü, lambalarla yani y
 
 289 çeşitli bilgilerin ve birbirinden çok farklı konuların yer aldığı Kur’ân’ın benzeri başka bir kutsal kitap yoktur.2251 Genel olarak sûrenin maksadı, Kur’ân-ı Kerîm’den söz etmektir. Bu bakımdan sûrenin ismi ile içeriği arasında sağlam bir irtibatın olduğu açıktır. Çünkü sûrenin adı, muhtevaya işaret etmektedir.2252 Bugün iki milyara yakın insanın tâbi olduğu Kur’ân, ebedî ve değişmeyen ilâhî prensipleriyle, topyekün beşer mutluluğunun ve o mutluluğa ulaştıran en kestirme, en aydınlık yolun göstericisi olarak, eşi benzeri bulunmayan tek kitaptır. Kur’ân sayesinde insan, Allah’a muhatap olma gibi konumların en yükseğine yükselmiştir. Bazı sûre isimlerinin bu özellikleriyle Kur’ân’a işaret etmesi, ona dikkatleri yoğunlaştırması sebebiyle insanlık adına ne denli anlamlı olduğu ortadadır.
 
-3.2.4.2. Kur’ân’ın İ‘câzı
+#4 3.2.4.2. Kur’ân’ın İ‘câzı
 
 Kur’ân-ı Kerîm’in bazı sûreleri, isimlerini Kur’ân’ın i‘câz ve eşsizliğine dolayısıyla Allah kelamı olduğuna işaret eden mukattaa harflerinden almaktadır. Bu bakımdan Meryem, Ankebût ve Rûm (bazılarına göre Kalem) dışındaki sûrelerde hurûf-ı mukattaadan hemen sonra Kur’ân’dan veya aynı anlamda kitaptan söz eden ya da bunlara işaret eden bir âyet yahut âyetler gelmesi oldukça dikkat çekicidir.
 
@@ -7076,7 +7074,7 @@ Son dönemlerde hurûf-ı mukattaanın Kur’ân’ın i‘câzını ortaya koym
 
 Hurûf-ı mukattaanın Kur’ân vahyine dikkat çekmesi için hedeflenen kitlenin belli bir zümre ile sınırlandırılması yerine, Kur’ân’ın indiği dönemdeki müşrikler ve Ehl-i kitab’ın yanı sıra her devirdeki insanlar olduğunu kabul etmek daha isabetlidir.2374 3.2.5. Görülmeyen Varlıklar Kur’ân’daki bazı sûreler, isimlerini gözle görülmeyen fakat varlıkları hakkında şüphe olmayan bazı varlıklardan almaktadır. İtikada ait konulardan olan “Ruhanî Varlıklar”a işaret eden sûre isimleri “Melekler” ve “Cinler” olmak üzere iki başlıkta ele alınacaktır.
 
-3.2.5.1. Melekler
+#4 3.2.5.1. Melekler
 
 Kur’ân-ı Kerîm’in bazı sûreleri, isimlerini gözle görünmeyen melekler ve onların özelliklerine işaret eden kelimelerden almaktadır. Melek, Hz. Allah’ın emirlerine tam itaat eden iyi nitelikteki ruhanî varlıklara verilen addır. Farklı suretlere girebilen ve duyularla algılanamayan nûrânî varlıklar şeklinde de tarif edilen melek,2375 Kur’ân-ı Ke-rîm’de2376 ve tevatür derecesine ulaşan hadislerde2377 inanç esasları arasında sayılmaktadır. Kur’ân’da ayrıca müşriklerin meleklere dişilik izafe edişleri ve Allah’ın 2371 Kutub, Fî zılâli’l-Kur’ân, XXIV, 3107.
 
@@ -7406,11 +7404,11 @@ Allah ile bu gizli varlıklar arasında bir bağ kurarlardı.2488 Câhiliye Arap
 
 Sonuç olarak, Cenâb-ı Allah, kullarına lütuf olarak Kur’ân’daki bazı sûreleri, dikkatler pozitivist ve determinist anlayışlara karşı varlığın sadece maddî ve görünen nesnelerden ibaret olmadığını ortaya koyup manevî ve ruhanî âlemlerin mevcudiyetini ispat etmek üzere indirmiştir. Bu amaca hizmet için de bazı sûrelere meleklere ve cinlere işaret eden isimler verilmiştir.
 
-3.3. Kâinat Varlıklarına İşaret Eden Sûre İsimleri
+#2 3.3. Kâinat Varlıklarına İşaret Eden Sûre İsimleri
 
 Birçok sûrenin, ismini rüzgâr, yıldız, dağ, bitki vb. kevnî ve fiziksel fenomenlerden aldığını görürüz. Bu isimler Yaratıcı’nın yüceliğine delalet etmekte, tevhid inancını kökleştiren ve ibadet edilmeye layık tek varlığın yalnızca Hz. Allah olduğunu gösteren yönleri sebebi ile İtikâdî konulara işaret eden sûre isimleriyle bütünlük arzetmektedir.2497 Yaratılmış var olan şeylerin tamamı, bütün âlemler, mevcudat2498 olarak anlamlandırılan âlem veya kâinat, duyu ya da akıl yoluyla kavranabilen veya mevcudiyeti düşünülebilen, Allah’ın dışındaki varlık ve olayların tamamını ifade eden bir terimdir.2499 Yüce Allah, doğruyu ve gerçeği bulabilmesi için insanı “kevnî âyetler” diye isimlendirilen varlık dünyasındaki fenomenler üzerinde düşünmeye ve aklını kullanmaya davet ve teşvik etmektedir. Kur’ân’da 310 defa gökten, 451 defa yeryüzünden, 262 kez yaratmadan söz edilmekte; bunların Allah’ın varlığına işaret eden ve O’nu tanıtan deliller, âlametler olduğuna dikkat çekilmektedir.2500 Kâinata dair konulara işaret eden sûre isimleri, “Tabiat, İnsan, Zaman ve Olağanüstü Hadiseler” başlıkları altında ele alınacaktır.
 
-3.3.1. Tabiat
+#3 3.3.1. Tabiat
 
 Kur’ân-ı Kerîm’in bazı sûreleri, isimlerini tabiat varlıklarına ait varlıklardan almaktadır.
 
@@ -7726,7 +7724,7 @@ Abdülkâdir, Me‘âlimü süveri’l-Kur’âni’l-Kerîm, II, 342.
 
 Allah Teâlâ güneşe ve güneşin aydınlatmasına yemin etmiştir. Çünkü varlıklar geceleyin adeta ölü gibidirler. Binaenaleyh, sabahın alâmeti doğu ufkunda gözükünce geceleyin uyku ile ölmüş gibi olanlar, diri hale gelmiş olurlar. Bu canlanma, gitgide artmaya, kuvvet kazanmaya ve tekâmül etmeye doğru yönelir; kuşluk vaktinde de doruk noktasına ulaşır.2611 Sonuç olarak Kur’ân’da yeryüzündeki hayatın temel kaynağı olan “güneş” isimli bir sûrenin bulunması dikkat çekicidir. Zira güneş, yakıcı sıcağı ve zehirli ışınlarıyla celal sıfatlarının, hayat kaynağı oluşuyla da cemal sıfatlarının ortak bir tecellisidir.2612 Yüce Allah, göksel cisimlerden olan güneşe ve onun parıltısına, aydınlığına ve ışığına yemin ederek başlamakta, sonra da yine uzaktan yakına metodunu kullanarak güneşten insana inmektedir.2613 Öte yandan sûrenin güneşi ve ışığını güneşten alan ayı şahit tutarak söze başlaması, zımnen Allah’a ve vahye delalet eder. Zira güneş nasıl maddî hayat için ışık ve hayat kaynağıysa, Allah ve peygamberlere gönderilen vahiy de manevî hayat için ışık ve hayat kaynağıdır.2614 Sûrelerin bu adlarla isimlendirilmesi, Cenâb-ı Allah’ın güç ve kuvvetinin büyüklüğüne delalet ederken insanlığı tabii ilimleri öğrenmeye de teşvik etmektedir.
 
-3.3.1.2. Yeryüzüne Ait Olanlar
+#4 3.3.1.2. Yeryüzüne Ait Olanlar
 
 Kur’ân’daki sûre isimlerinden bir kısmı, ismini yeryüzü varlıklarından almaktadır. Bu açıdan burada Nahl, Zâriyât, Tûr, Hadîd, Beled ve Tîn sûreleri işlenecektir.
 
@@ -8144,7 +8142,7 @@ Yazır, Hak Dini Kur’ân Dili, VIII, 5928.
 
 İçinde yaşadığımız âlemin fizik yapısının iyice incelenmesini ister. Tabiat varlıklarını isim olarak alan sûre adları işaret ettikleriyle Allah’ın varlığına, birliğine, hikmet ve kudretine delâlet eden çeşitli deliller gözler önüne serilmektedir. Hz. Allah’ın yarattığı tabiatı iyi inceleyenlerin O’nu lâyıkıyla tanıyıp tazim edecekleri, bu isimlerle bir sonuç halinde bildirilmiş olmaktadır.
 
-3.3.2. İnsan
+#3 3.3.2. İnsan
 
 Kur’ân-ı Kerîm’in bazı sûrelerinin, isimlerini çeşitli şekilleriyle “İnsan”dan aldığını görmekteyiz. İnsan, Arapça ins kelimesinden türetilmiştir. “Beşer, insan topluluğu” anlamına gelen ins, daha ziyade insan türünü ifade etmekte olup bu türün erkek veya dişi her ferdine insî/enesî yahut insân denmektedir. Kur’ân’da insan bütün yönleriyle ele alınmış, konuyla ilgili âyetler onun yaratılışı, mahiyeti ve gayesini bir bütünlük içinde temellendirmiştir. Yer yer, insanın kendini âdeta tanrılaştırıp yaratıcısını unutma ve inkâr etme eğilimi karşısında onun “önemsiz bir su”dan yaratıldığı2769 henüz ruhbeden ilişkisi gerçekleşmeden önceki evrede kendisinin anılmaya değer bir varlık olmadığı, ancak anılabilecek varlık seviyesine Allah tarafından çıkarıldığı2770 hatırlatılır. Âdem’in topraktan, sonraki süreçte onun çocuklarının “önemsiz bir su”dan yaratılmış olması, insana yeniden dirilmeyi mümkün görmesi için yeterli birer delildir.2771 Kâinata ait konulardan olan “İnsan”a işaret eden sûre isimleri “Genel Olarak İnsan” ve “İnançları Bakımından İnsan” olmak üzere iki başlıkta ele alınacaktır.
 
@@ -8746,13 +8744,13 @@ Muhammed (s.a.s.)’e, kâfirlerin taptıkları putlara tapmayacağını bildirm
 
 370 din ve ibadet özgürlüğü çerçevesinde hiç kimsenin bir başkasının ibadetini engelleme hakkının bulunmadığına işaret edilmektedir.2992 Nereden gelip nereye gittiği hep araştırma konusu olmuş insanın çeşitli hallerine işaret eden birtakım sûre isimlerinin Kur’ân’da yer alması, bu sorulara dikkat çekilmesi bakımından oldukça anlamlı olmuştur.
 
-3.3.3. Zaman
+#3 3.3.3. Zaman
 
 Kur’ân-ı Kerîm’in bazı sûreleri, isimlerini zaman kavramından almaktadır. Buna göre, “Meydana gelen olayları sıralamaya yarayan başsız ve sonsuz mücerret kavram” olarak tanımlanan zaman, “çağ, devir, yaşadığımız devir, vakit, elverişli vakit; gün, an; süre, mühlet; yerkabuğunun oluşum devreleri”2993 gibi anlamlara gelmektedir. Zaman ile ilgili daha geniş bilgi, Asr sûresi işlenirken verilecektir.
 
 Kâinata ait konulardan olan “zaman”a işaret eden sûre isimleri, “Genel Olarak Zaman” ve “Belirli Bir Zaman” olmak üzere iki başlıkta ele alınacaktır.
 
-3.3.3.1. Genel Olarak Zaman
+#4 3.3.3.1. Genel Olarak Zaman
 
 Kur’ân’da, belirli zaman parçalarını ifade eden, günün belli vakitlerinin isimlerini ad olarak alan sûreler bulunduğu gibi ismini genel olarak zaman kavramından alan bir sûre de bulunmaktadır ki o da Asr sûresidir.
 
@@ -9086,7 +9084,7 @@ Abdülkâdir, Me‘âlimü süveri’l-Kur’âni’l-Kerîm, II, 430.
 
 Sûre, genel olarak her türlü kötülüklerden Allah’a sığınmayı, yegâne kudret sahibinin Allah olduğunu, O’ndan başka koruyucu olmadığını telkin etmekte ve O’na nasıl dua yapılması gerektiğini öğretmektedir.3110 Zamana işaret eden sûre isimlerini bitirirken belirtmeliyiz ki, saniyeleri, dakikaları, günleri ve haftaları kendimize mal ettiğimiz ölçüde zamanın zevkini duyar ve geçmesini istemeyiz. Hayat, lezzeti duyulup neş’esi hissedildiği, bugünümüz ve yarınlar adına bir şeyler vadettiği nispette tadına doyulmaz bir nimet ise de dikkatsiz ve şuursuzca yaşandığında, insanın sırtında bir yükten farkı yoktur. Bu bakımdan yaşanan zamanın bir daha geri gelmeyeceği gerçeğinden hareketle bazı sûre isimlerinin zamana, onun belirli bölümlerine işaret etmesi, uyarıcılıkları yönünden ve değerinin bilinmesi açısından oldukça anlamlıdır.
 
-3.3.4. Olağanüstü Hadiseler
+#3 3.3.4. Olağanüstü Hadiseler
 
 Kur’ân’daki bazı sûreler isimlerini, genel anlamda olağanüstü olaylardan aldığı gibi Hz.
 
@@ -9656,7 +9654,7 @@ Bu sahadaki yani “Kâinata Ait Konular” bölümündeki sûre isimleri Kur’
 
 405 ibadetlerin edâ şekli ve ayrıntılarından çok o ibadetin mahiyetini, öz ve amacını konu edinen genel ve mücmel ifadeler şeklindedir.3311 İbadetlere dair konulara işaret eden sûre isimlerini “Ferdî İbadetler ve Toplu İbadetler” başlıkları altında ele alınacaktır.
 
-3.4.1. Ferdî İbadetler
+#3 3.4.1. Ferdî İbadetler
 
 Kur’ân’daki sûre isimlerinden bir kısmı, ismini ferdi, tek başına yapılan ibadetlerden almaktadır. Bu bakımdan burada Tevbe ve Secde sûreleri ele alınacaktır.
 
@@ -10054,7 +10052,7 @@ Peygamber (a.s.)’in ilk defa cuma namazı kıldırması hicret esnasında Medi
 
 Sûrenin Cuma isminin işaretlerinden biri de cuma günü, haftanın işlerinin son kontrollerini yapmak sonra da gelecek yeni haftaya hazırlanmaktır.3458 Dinin amelî hükümlerinin ilk halkasını teşkil eden ve dinin dışa akseden simgeleri olarak anılan ibadetler, teşvik unsuru olması ve sürekli hatırlatmaları bakımından bazı sûrelere isim yapılması, oldukça dikkat çekicidir.
 
-3.5. Ahlâkî Konulara İşaret Eden Sûre İsimleri
+#2 3.5. Ahlâkî Konulara İşaret Eden Sûre İsimleri
 
 Bazı sûre isimleri değişik şekil ve yönleriyle ahlâk ve ahlâkî özelliklere işaret etmektedir. Ahlâk, “Huylar, tabiatlar; insanın yaradılışından gelen ve cemiyet içinde yaşanarak kazanılan iyi ve güzel huylar, etik; insanın yaradılışından gelen hususiyetler ile Kur’ân-ı Kerîm ve Sünnet-i Şerif’te sınırları çizilen, insanların iyiliğini ve mutluluğunu hedef alan kaidelerin hayata geçirilmesiyle kazanılan iyi ve güzel davranışlar bütünü”3459 olarak kabul edilmiştir. Başta hadisler olmak üzere İslâmî kaynaklarda hulk ve ahlâk terimleri genellikle iyi ve kötü huyları, fazilet ve reziletleri ifade etmek üzere kullanılmış; ayrıca ahlâk yanında yeme, içme, sohbet, yolculuk gibi günlük hayatın çeşitli alanlarıyla ilgili davranış ve görgü kurallarına, terbiyeli, kibar ve takdire değer davranış biçimlerine, bunlara dair öğüt verici kısa ve hikmetli sözlere ve bu sözlerin derlendiği eserlere edep veya âdâb da denilmiştir.3460 Kur’ân’daki bazı sûreler, isimlerini edep ve ahlâka dair terimlerden almaktadır. Bu açıdan burada dünyaya meyli gösteren Zuhruf, ev adabını anlatan Hucurât, herkese saygı gösterilmesini öğreten Abese, gurur ve kendini beğenmeye işaret eden Tekâsür ve insanlara hakaret etmenin çirkinliğini anlatan Hümeze sûreleri işlenecektir.
 
@@ -10374,7 +10372,7 @@ Tevkîfî İsimleri: Hümeze sûresinin tevkîfî başka bir isminin olduğu bel
 
 Muâmelâta dair konulara işaret eden sûre isimlerini “Siyasî Konular, İktisadî Konular, Hukukî Konular, Askerî Konular, Edebî Konular ve Tarihî Konular” başlıkları altında ele alınacaktır.
 
-3.6.1. Siyasî Konular
+#3 3.6.1. Siyasî Konular
 
 Kur’ân sûreleri içinde ismini siyasî konulara, yönetim tarzına işaret eden bir sûre bulunmaktadır. Siyaset, “bir işi gözetme; halka ait işleri gözeterek yolu ve usulünce yürütme; devlet idaresi, idare; devletlerarası münasebetleri yolu ve usulünce yürütme”3582 şekillerinde tanımlanmıştır. Yönetim, halkı ve Hakk’ı hoşnut etme çizgisinde bir sevk ve idare etme sanatıdır. Hükümetler, halkı, güç ve iktidarlarıyla şerlerden, adaletleriyle de zulümlerden korudukları ölçüde siyasette başarılı sayılır ve istikbal vadedici olurlar.
 
@@ -10618,7 +10616,7 @@ Cezâirî, et-Tıbyân, s. 164; Yazır, Hak Dini Kur’ân Dili, IX, 6162; İbn 
 
 Allah’a hem de yaratılmışlara karşı ödevlerinin bilincinde olup bunları tam bir ihlâs ve samimiyetle yerine getiren, kendisi iyilikler yaptığı gibi herkesin de iyilik yapmasına ön ayak olan, yardımlaşma ve dayanışmanın önünü tıkayan değil, aksine gelişip yaygınlaşmasına, bireyselliği aşarak toplumsal ve kurumsal bir yapı kazanmasına katkıda bulunan insandır. İslâm’ın hâkim kılmak istediği gerçek ahlâk ve üstün insanlık işte budur.3663 Sûreye adını veren âyetin açılımı ve resmettiği insan tipi şöyle olur: Ama (güneş, hava, su, rüzgar ve yağmur) gibi insanlığın ortak malı olan şeyleri dahi esirgerler.3664 Adını “yardımlaşma” mânasına da gelen son âyetinden ve sûreye genel olarak hâkim olan konudan almıştır. Dine ve yapılan işlerin âhirette karşılığının alınacağına iman etmenin esas olduğunu ve toplumda dayanışma ve yardımlaşmanın şart olduğunu vurgular.3665 Bazı sûre isimlerinin, insan hayatındaki vazgeçilmez öneminden dolayı iktisadî ve ticarî konulara işaret etmesi son derece anlamlıdır.
 
-3.6.3. Hukûkî Konular
+#3 3.6.3. Hukûkî Konular
 
 Kur’ân’daki bazı sûreler isimlerini bazı hukukî konulardan almaktadır. Kur’ân-ı Kerîm’de 247 yerde geçen hak kelimesinin çoğulu olan “hukuk”, literatürde genellikle iki anlamda kullanılır. Birincisi, toplum hayatını ve dışa akseden şekliyle beşerî ilişkileri cebrî müeyyidelerle düzene koyan kurallar bütünüdür. Hukukun Türkçe’deki yaygın kullanımı da bu yöndedir. Hukuk kelimesinin ikinci anlamı, hak kelimesinin çoğulu olarak “temelde şâri‘in, görünürde ise dinin, aklın ve hukuk düzeninin tanıdığı yetki, güç ve imtiyazlar” demektir. Bu anlamda hak, objektif hukukun hukuk süjelerine tanıdığı yetkiyi anlatır. Arapça’da hukuk kelimesinin yaygın kullanımı da “haklar” anlamındadır. Hak kavramının hukuk telakkisiyle birlikte beşerî ilişkilerin ve insan toplumlarının tarihi kadar, hatta kavramın fikrî ve felsefî boyutu ölçü alınırsa insanlık tarihi kadar uzun bir geçmişe sahip olduğu söylenebilir. Fert ve toplumların her yönüyle hak ve sorumluluklarının belirlenmesi ve dengelenmesi semavî dinlerin de ana konularından birini teşkil etmiştir.3666 3663 Karaman, Kur’ân Yolu, V, 698.
 
@@ -10912,7 +10910,7 @@ Allah Teâlâ tarafından, eşlerinin hatırına veya onlar sebebiyle kendisini 
 
 Kur’ân’daki bazı sûrelerin isimlerinin hukukî konulara işaret etmesi, Cenâb-ı Allah’ı hoşnut edecek sınırların gösterilmesi ve çağrıştırdıkları bakımından oldukça önemlidir.
 
-3.6.4. Askerî Konular
+#3 3.6.4. Askerî Konular
 
 Uzun hayatı boyunca insanlığı meşgul eden önemli hususlardan bir tanesi de olumlu ve olumsuz sonuçlarıyla savaşlardır. İnsanlık tarihinde bağımsız siyasal organizasyonların kurulup toplumların birbiriyle ilişki kurduğu ilk dönemlerden itibaren çıkar çatışmaları, güç dengeleri ve dinî-ideolojik sebepler ekseninde düşmanca tutumlar gündeme 3762 Karaman, Kur’ân Yolu, V, 402. Geniş bilgi için bk. Taberî, Câmi‘u’l-beyân, XXIII, 83-88; 89-90;
 
@@ -11440,11 +11438,11 @@ Peygamber (a.s.)’e nasip olan bütün fetihlerdir.3947 Sûrede Hz. Peygamber (
 
 3951 İslamoğlu, Kur’an Sûrelerinin Kimliği, s. 545-546.
 
-473 3.7. Tarihî Konulara İşaret Eden Sûre İsimleri
+#2 473 3.7. Tarihî Konulara İşaret Eden Sûre İsimleri
 
 Kur’ân’daki bazı sûreler, isimlerini tarihî bazı olaylardan, kişilerden veya yerlerden almaktadır. Kıssa, Kur’ân-ı Kerîm’de tarihî kişilerle olaylara dair yer alan haberler ve bunlardan bahseden ilimdir ve bir kimse yahut bir şeye ait hadiselerin adım adım, nokta nokta takip edilerek anlatılması hikâye edilmesi ve bu niteliği taşıyan hikâyeyi ifade eder. Kelimenin bu etimolojik anlamı, kıssa türü hikâyede olayın adım adım izlenecek nitelikte önemli ve ilginç olmasıyla doğru ve gerçekçi olması niteliklerini ön plana çıkarır. Kur’ân’da yer alan kıssalar için hikâye kelimesinin kullanılmaması da bu ayırıma dayanır. Zira Kur’ân kıssaları ibret alınacak olan, tarihî doğruluk ve gerçeklik niteliği taşıyan olaylardır. Mahiyetleri itibariyle Kur’ân kıssaları, tarihî kıssalar, Kur’ân’ın nüzûlü sırasında meydana gelen olaylar, gaybî kıssalar olmak üzere üçe ayrılır.3952 Muâmelâta ait konulardan olan “Tarihî Olaylar”a işaret eden sûre isimlerini “Tarihi Olaylar” ve “Tarihî Olay Yerleri” olmak üzere iki başlıkta ele alınacaktır.
 
-3.7.1. Tarihi Olaylar
+#3 3.7.1. Tarihi Olaylar
 
 Kur’ân’daki sûre isimlerinden bir kısmı, ismini tarihî olay, kişi veya topluluklardan almaktadır. Normal şartlarda peygamberlerin kıssalarını anlatan Yûnus, Hûd, Yûsuf, İbrâhîm, Nûh ve Muhammed gibi sûreler tarihi olayları ifade etseler de özel isimle zikredildildikleri ve bu isimler peygamber oldukları için bu sûreleri nübüvvet başlığı altında inceledik. Bu açıdan burada Âl-i İmrân, Lokman, Sebe’, bir Arap topluluğuna işaret eden Kureyş ve Tebbet sûreleri işlenecektir.
 
@@ -12412,7 +12410,7 @@ Tablo 1’in Devamı 94 İnşirâh 8 1 Açılmak, genişlemek, açıp genişletm
 
 507
 
-SONUÇ
+#1 SONUÇ
 
 Sûreler, kitap olarak Kur’ân’ın parçalarını oluşturmakla beraber, her bir sûrenin kendisine ait bir şahsiyeti ve o şahsiyete bağlı kendine özgü bir tarafı vardır. Bu hususiyet, Kur’ân’ın müstakil birer parçaları olmakla birlikte sûrelerin hakkıyla anlaşılabilmeleri adına her bir sûre için Kur’ân’ın tamamını dikkate almayı gerektirir.
 
