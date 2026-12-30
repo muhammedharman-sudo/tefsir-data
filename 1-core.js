@@ -1172,6 +1172,7 @@ function _atifAralikLinkOlustur(sNo, aNo, aNo2, sure, orijinal) {
     e.stopPropagation();
     const ov = document.getElementById('not-okuma-overlay');
     if (ov && ov.style.display !== 'none') _atifMiniModalGoster(sNo, aNo, e);
+    else if (window.AyetGezgin) window.AyetGezgin.ac(sNo, aNo, aNo2);   // aralık: kaydırmalı âyet gezgini
     else ayetDetayAc(sNo, aNo);
   });
   return link;

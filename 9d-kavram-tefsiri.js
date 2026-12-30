@@ -926,12 +926,38 @@
   };
   function ayetKavramlari(key) {
     const S = KA().sayfa('🧩 ' + ayetAd(key)); const g = S.govde;
+    let acikId = null;      // başlık seçicisi açık olan kavram
+    const basligi = (k) => k.basliklar.find((x) => x.ayetler.includes(key));
+    const basligaKoy = (k, b) => { k.basliklar.forEach((x) => { x.ayetler = x.ayetler.filter((y) => y !== key); }); b.ayetler.push(key); kaydet(k); };
     const ciz = () => {
       g.innerHTML = ''; const tum = canli();
       if (!tum.length) g.appendChild(el('div', 'kut-yardim', 'Henüz kavram yok. Kavramlar sekmesinden oluşturabilirsiniz.'));
-      tum.forEach((k) => { const var_ = tumAyetler(k).includes(key); const r = el('div', 'kv-ay-satir'); const ad = el('button', 'kv-ay-ad', k.emoji + ' ' + k.ad); ad.onclick = () => { S.kapat(); kavramAc(k.id, 'ayetler'); }; r.appendChild(ad);
-        const b = el('button', 'kv-mini' + (var_ ? ' ok' : ''), var_ ? '✓ Ekli' : '＋ Ekle'); b.onclick = () => { if (var_) { k.basliklar.forEach((x) => { x.ayetler = x.ayetler.filter((y) => y !== key); }); } else k.basliklar[0].ayetler.push(key); kaydet(k); ciz(); }; r.appendChild(b); g.appendChild(r); });
-      const y = el('button', 'kv-btn', '＋ Yeni kavram oluştur'); y.onclick = () => { const a = prompt('Kavram adı:'); if (a && a.trim()) { const k = yeniKavram(a.trim()); k.basliklar[0].ayetler.push(key); kaydet(k); ciz(); } }; g.appendChild(y);
+      tum.forEach((k) => {
+        const mevcut = basligi(k); const var_ = !!mevcut; const blk = el('div', 'kv-ay-blok');
+        const r = el('div', 'kv-ay-satir'); const ad = el('button', 'kv-ay-ad', k.emoji + ' ' + k.ad); ad.onclick = () => { S.kapat(); kavramAc(k.id, 'ayetler'); }; r.appendChild(ad);
+        const sag = el('div', 'kv-ay-sag');
+        if (var_) {
+          const etiket = el('button', 'kv-mini ok', '✓ ' + (mevcut.id === 'genel' ? 'Genel' : mevcut.ad)); etiket.title = 'Başlığını değiştir'; etiket.onclick = () => { acikId = acikId === k.id ? null : k.id; ciz(); }; sag.appendChild(etiket);
+          const cikar = el('button', 'kv-mini kv-sil', '✕'); cikar.title = 'Kavramdan çıkar'; cikar.onclick = () => { k.basliklar.forEach((x) => { x.ayetler = x.ayetler.filter((y) => y !== key); }); kaydet(k); acikId = null; ciz(); }; sag.appendChild(cikar);
+        } else {
+          const b = el('button', 'kv-mini', '＋ Ekle'); b.onclick = () => { acikId = acikId === k.id ? null : k.id; ciz(); }; sag.appendChild(b);
+        }
+        r.appendChild(sag); blk.appendChild(r);
+        if (acikId === k.id) {
+          const sec = el('div', 'kv-bas-sec'); sec.appendChild(el('div', 'kv-bas-sec-t', var_ ? 'Hangi başlıkta olsun?' : 'Hangi başlığa eklensin?'));
+          const cipler = el('div', 'kv-bas-cipler');
+          k.basliklar.forEach((b) => {
+            const sayi = b.ayetler.length; const aktif = mevcut && mevcut.id === b.id;
+            const c = el('button', 'kv-bas-cip' + (aktif ? ' kv-bas-akt' : ''), '📂 ' + b.ad + (sayi ? ' · ' + sayi : '')); c.type = 'button';
+            c.onclick = () => { if (!aktif) basligaKoy(k, b); toast('“' + k.ad + '” › ' + b.ad + (aktif ? ' (zaten burada)' : ' — eklendi')); acikId = null; ciz(); }; cipler.appendChild(c);
+          });
+          const yb = el('button', 'kv-bas-cip kv-bas-yeni', '＋ Yeni başlık'); yb.type = 'button';
+          yb.onclick = () => soru('Yeni başlık adı (ör. Teşbih, İstiare):', '', (a) => { a = String(a || '').trim(); if (!a) return; let b = k.basliklar.find((x) => x.ad.toLowerCase() === a.toLowerCase()); if (!b) { b = { id: yeniId('b'), ad: a, ayetler: [] }; k.basliklar.push(b); } basligaKoy(k, b); toast('“' + k.ad + '” › ' + b.ad + ' — eklendi'); acikId = null; ciz(); });
+          cipler.appendChild(yb); sec.appendChild(cipler); blk.appendChild(sec);
+        }
+        g.appendChild(blk);
+      });
+      const y = el('button', 'kv-btn', '＋ Yeni kavram oluştur'); y.onclick = () => { const a = prompt('Kavram adı:'); if (a && a.trim()) { const k = yeniKavram(a.trim()); kaydet(k); acikId = k.id; ciz(); } }; g.appendChild(y);
     }; ciz();
   }
 

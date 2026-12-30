@@ -873,13 +873,22 @@
     const parcalar = JSON.parse(x.dataset.p);
     const ayetler = [];
     parcalar.forEach(([a, b]) => { for (let i = a; i <= Math.min(b, a + 60); i++) ayetler.push(i); });
-    if (ayetler.length === 1) { sheetKapat(); ayetAc(s, ayetler[0]); return; }
+    // Kelime işareti için bağlam: hangi kitap + hangi paragraf (veya dipnot)
+    const bagKur = () => {
+      try {
+        const pe = x.closest('[data-pi]'); const dn = x.closest('.kut-dipnot');
+        const yer = dn && dn.dataset.fk ? 'F' + dn.dataset.fk : (pe && pe.dataset.pi !== undefined ? 'P' + pe.dataset.pi : null);
+        if (window.AyetKelime && K.acik && yer) window.AyetKelime.baglamKur({ url: K.acik.url, yer });
+      } catch (e) {}
+    };
+    if (ayetler.length === 1) { sheetKapat(); bagKur(); ayetAc(s, ayetler[0]); return; }
+    if (window.AyetGezgin) { sheetKapat(); bagKur(); window.AyetGezgin.ac(s, ayetler); return; }   // birden çok âyet: kaydırmalı gezgin
     const ic = el('div', 'kut-form');
     ic.appendChild(el('div', 'kut-yardim', sureAdi(s) + ' sûresinde hangi âyeti açalım?'));
     const sar = el('div', 'kut-ayet-liste');
     ayetler.forEach((a) => {
       const b = el('button', 'kut-btn kut-btn-ince', sureAdi(s) + ' ' + s + ':' + a);
-      b.onclick = () => { sheetKapat(); ayetAc(s, a); };
+      b.onclick = () => { sheetKapat(); bagKur(); ayetAc(s, a); };
       sar.appendChild(b);
     });
     ic.appendChild(sar);
@@ -894,7 +903,7 @@
     const f = K.acik && K.acik.ayr.fns[fk];
     if (!f) return;
     const no = fk.split(':')[1];
-    const ic = el('div', 'kut-dipnot');
+    const ic = el('div', 'kut-dipnot'); ic.dataset.fk = fk;
     ic.appendChild(el('b', 'kut-dipnot-no', '[' + no + '] '));
     ic.appendChild(isaretli(f.t, f.at, null));
     ic.addEventListener('click', (ev) => { const at = ev.target.closest('.kut-at'); if (at) atifTikla(at); });

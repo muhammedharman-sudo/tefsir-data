@@ -284,13 +284,18 @@
     const bosSay = tumSatirlar.filter(l => !l.trim()).length;
     const L = [];                       // boş olmayan satırlar (sağ boşluk atılmış)
     tumSatirlar.forEach(l => { if (l.trim()) L.push(l.replace(/\s+$/, '')); });
+    // "Paragraf satırlı" işareti: düzenleme modu, sert satır sonlu kitabı bir kez paragraf-satırlıya çevirince
+    // dosyanın ilk satırına %%paragraf-satirli yazar. Bu satır okuyucuda görünmez ve satır sayımına girmez.
+    const pf = L.length > 0 && L[0].trim() === '%%paragraf-satirli';
+    if (pf) L.shift();
     const rapor = { satir: L.length, uyarilar: [] };
+    rapor.paragrafSatirli = pf;
 
     // Sert satır sonu (hard-wrap) mı?
     const bosOran = bosSay / Math.max(1, L.length);
     const uzSirali = L.map(l => l.length).sort((x, y) => x - y);
     const p95 = uzSirali.length ? uzSirali[Math.floor(uzSirali.length * 0.95)] : 0;
-    const sertSatir = bosOran < 0.3 && p95 < 140;
+    const sertSatir = !pf && bosOran < 0.3 && p95 < 140;
     rapor.sertSatir = sertSatir;
 
     // Dipnot blokları
@@ -465,6 +470,7 @@
         const tamGenislik = l.length >= 68;
         if (!sonrakiVar || !tamGenislik) birikiBitir();
       } else {
+        if (pf && /^\d{1,4}$/.test(L[i].trim())) { sayfaImleri.push(i); continue; }   // sayfa numarası satırı (sert satırlı kitaptaki gibi gizli)
         paras.push({ t: gorunenMetin([L[i]]), k: 'p', li: [i, i], sg: segOf[i] });
       }
     }
@@ -532,6 +538,38 @@
     return { v: 1, paras, heads, fns, atifler, rapor, toc: tocAralik ? { bas: tocAralik.bas, bit: tocAralik.bit } : null, satirSayisi: L.length };
   }
 
+  // Sert satır sonlu (her satır kırılmış) kitabı "paragraf satırlı" biçime çevirir:
+  //  - ayrıştırıcının kendi bulduğu her paragraf TEK satıra birleştirilir (kelime/harf eklenmez, silinmez; yalnız satır sonları boşluk olur)
+  //  - paragraflar arasına boş satır konur; başlık, içindekiler, dipnot ve sayfa numarası satırları olduğu gibi kalır
+  //  - dosyanın ilk satırına %%paragraf-satirli işareti yazılır (okuyucuda görünmez)
+  // ham: ham satırlar dizisi, ayr: aynı metnin ayristir() sonucu. Dönen: yeni satırlar dizisi.
+  function paragrafliYap(ham, ayr) {
+    const L = [];
+    ham.forEach(l => { if (l.trim()) L.push(l.replace(/\s+$/, '')); });
+    const bas = new Map();
+    ayr.paras.forEach(p => { if (p.li) bas.set(p.li[0], p); });
+    const birimler = [];
+    let i = 0;
+    while (i < L.length) {
+      const p = bas.get(i);
+      if (p && p.li[1] >= i) {
+        const sat = L.slice(i, p.li[1] + 1);
+        if (p.k === 'p') {
+          let t = sat[0];
+          for (let j = 1; j < sat.length; j++) t = t.endsWith('­') ? t.slice(0, -1) + sat[j] : t + ' ' + sat[j];
+          birimler.push({ t: 'p', s: [t.replace(/[ \t]+/g, ' ').trim()] });
+        } else birimler.push({ t: 'h', s: sat });
+        i = p.li[1] + 1;
+      } else { birimler.push({ t: 'd', s: [L[i]] }); i++; }
+    }
+    const out = ['%%paragraf-satirli', ''];
+    birimler.forEach((b, k) => {
+      if (k > 0 && (b.t !== 'd' || birimler[k - 1].t !== 'd')) out.push('');
+      b.s.forEach(x => out.push(x));
+    });
+    return out;
+  }
+
   // Ters indeks: "s:a" -> [{pi, hid}] (tek kitap için)
   function tersIndeks(ayr) {
     const idx = {};
@@ -554,7 +592,7 @@
     return idx;
   }
 
-  const KTP = { ayristir, tersIndeks, atifBul, norm, gorunenMetin, sureCoz };
+  const KTP = { ayristir, paragrafliYap, tersIndeks, atifBul, norm, gorunenMetin, sureCoz };
   if (typeof module !== 'undefined' && module.exports) module.exports = KTP;
   else root.KTP = KTP;
 })(typeof window !== 'undefined' ? window : globalThis);

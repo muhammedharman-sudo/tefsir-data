@@ -47,11 +47,12 @@
   const SHY = /­/g;
   const goruntu = (s) => s.replace(SHY, '').replace(/[ \t]+/g, ' ').trim();
   const HASH = /^#([1-5]) +(\S.*)$/;
+  const PF = '%%paragraf-satirli';   // paragraf satırlı kitap işareti (7a-kutuphane-parser.js)
 
   function ayr() { return D.ayr; }
   function haritaKur() {
     const LR = [];
-    D.R.forEach((l, i) => { if (l.trim()) LR.push(i); });
+    D.R.forEach((l, i) => { if (l.trim() && l.trim() !== PF) LR.push(i); });
     D.map = D.ayr.paras.map((p) => (p.li ? [LR[p.li[0]], LR[p.li[1]]] : null));
   }
   function lvDoldur() {
@@ -319,10 +320,8 @@
     if (!K.acik) return;
     if (D && D.url === K.acik.url && D.mod) { kapat(); return; }
     if (D && D.url !== K.acik.url && D.surum !== D.kaydedilen && !confirm('Önceki kitapta kaydedilmemiş değişiklik var; telefonda taslak olarak duruyor. Devam edilsin mi?')) return;
-    if (K.acik.ayr.rapor && K.acik.ayr.rapor.sertSatir) {
-      alert('Bu kitapta satırlar paragraf olarak ayrılmamış (her satır sert kırılmış). Önce paragraf satırlı hale getirilmeli; sonra düzenleyebilirsiniz.');
-      return;
-    }
+    const sertti = !!(K.acik.ayr.rapor && K.acik.ayr.rapor.sertSatir);
+    if (sertti && !confirm('Bu kitapta her satır sert kırılmış (paragraflar satır satır). Düzenleyebilmek için paragrafların tek satır olarak, aralarında boş satırla yazılması gerekir.\n\n• Hiçbir kelime/harf eklenmez ya da silinmez; yalnız satır sonları birleştirilir.\n• Okuma görünümü, başlıklar, dipnotlar ve notlarınızın yerleri aynı kalır.\n• Dosyanın ilk satırına görünmeyen bir işaret (%%paragraf-satirli) yazılır.\n• Değişiklik ancak “Kaydet”e basınca GitHub\'a gider; önceki hâli GitHub geçmişinde durur.\n\nDönüştürülüp düzenleme açılsın mı?')) return;
     const url = K.acik.url, ad = K.acik.ad;
     bildir('✏️ Düzenleme hazırlanıyor…');
     let metin = null, sha = null, taslak = await tGet(url);
@@ -338,21 +337,39 @@
     const eol = metin.indexOf('\r\n') >= 0 ? '\r\n' : '\n';
     const R = metin.replace(/\r\n?/g, '\n').split('\n');
     let a = K.acik.ayr;
-    const bos = R.filter((l) => l.trim()).length;
+    const bos = R.filter((l) => l.trim() && l.trim() !== PF).length;
     if (a.satirSayisi !== bos || (taslak && taslak.kirli && metin === taslak.ham)) {
       bildir('Kitap yeniden ayrıştırılıyor…');
       try { a = await IC().ayristir(metin); } catch (e) { bildir('❌ Ayrıştırılamadı: ' + e.message, true); return; }
       K.acik.ayr = a;
     }
+    let donusturuldu = false;
+    if (a.rapor && a.rapor.sertSatir) {
+      // Sert satırlı kitabı paragraf satırlıya çevir; sonucu yeniden ayrıştırıp paragraf/başlık/dipnot AYNEN korunuyor mu doğrula
+      bildir('Paragraflar birleştiriliyor…');
+      try {
+        const yeniR = window.KTP.paragrafliYap(R, a);
+        const b = await IC().ayristir(yeniR.join('\n'));
+        const ayni = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+        const guvenli = b && b.rapor && !b.rapor.sertSatir && b.rapor.paragrafSatirli
+          && ayni(a.paras.map((q) => [q.k, q.t]), b.paras.map((q) => [q.k, q.t]))
+          && ayni(a.heads.map((h) => [h.t, h.lv, h.pi]), b.heads.map((h) => [h.t, h.lv, h.pi]))
+          && ayni(Object.keys(a.fns).sort().map((x) => [x, a.fns[x].t]), Object.keys(b.fns).sort().map((x) => [x, b.fns[x].t]))
+          && a.atifler.length === b.atifler.length;
+        if (!guvenli) { alert('Bu kitapta otomatik dönüştürme güvenli değil (paragraf yapısı birebir korunamadı). Kitapta hiçbir değişiklik yapılmadı.'); return; }
+        R.length = 0; yeniR.forEach((x) => R.push(x)); a = b; K.acik.ayr = b; donusturuldu = true;
+      } catch (e) { bildir('❌ Dönüştürülemedi: ' + e.message, true); return; }
+    }
     if (a.rapor && a.rapor.sertSatir) { alert('Bu kitap satır satır sert kırılmış; düzenleme için uygun değil.'); return; }
-    D = { url, ad, R, eol, ayr: a, map: [], surum: (taslak && taslak.kirli && metin === taslak.ham) ? 1 : 0, kaydedilen: 0, kaydediyor: false, sha, mod: true };
+    D = { url, ad, R, eol, ayr: a, map: [], surum: (donusturuldu || (taslak && taslak.kirli && metin === taslak.ham)) ? 1 : 0, kaydedilen: 0, kaydediyor: false, sha, mod: true };
     lvDoldur(); haritaKur();
     const ok = $('kut-okuma');
     ok.classList.add('kd-mod');
     if (!ok._kdDinleyici) { ok.addEventListener('click', tikla, true); ok._kdDinleyici = true; }
     IC().okumaCiz(K.acik.mevcutPi || 0, false);
     pilKur(); pilGuncelle();
-    bildir('✏️ Düzenleme açık — bir paragrafa dokunun');
+    if (donusturuldu) { taslakKaydetSoz(); bildir('✅ Paragraf satırlı yapıldı (kaydedilmedi). Düzenleyip “Kaydet”e basın.', true); }
+    else bildir('✏️ Düzenleme açık — bir paragrafa dokunun');
   }
 
   async function kapat() {

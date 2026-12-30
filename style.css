@@ -3257,3 +3257,14 @@ body.ana-acik .bottom-nav{display:none}
 .kv-kg-ust{display:flex;align-items:center;gap:10px;margin:4px 0 10px;flex-wrap:wrap;}
 .kv-kg-ad{font-weight:700;font-size:15px;flex:1;min-width:0;}
 .kv-kg-liste{display:flex;flex-direction:column;gap:10px;}
+
+/* ── teslim29: âyeti kavramda başlığa ekleme ── */
+.kv-ay-blok{border-bottom:1px solid var(--border,#eee);}
+.kv-ay-blok .kv-ay-satir{border-bottom:0;}
+.kv-ay-sag{display:flex;align-items:center;gap:6px;}
+.kv-bas-sec{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--paper2,#f6f3ec);border:1px solid var(--border,#ddd);}
+.kv-bas-sec-t{font:600 12.5px 'Source Serif 4',serif;color:var(--muted,#777);margin-bottom:8px;}
+.kv-bas-cipler{display:flex;flex-wrap:wrap;gap:8px;}
+.kv-bas-cip{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--border,#ccc);background:var(--paper,#fff);color:var(--ink,#222);font:600 14px 'Source Serif 4',serif;cursor:pointer;}
+.kv-bas-cip.kv-bas-akt{background:var(--teal,#2c7a7b);border-color:var(--teal,#2c7a7b);color:#fff;}
+.kv-bas-cip.kv-bas-yeni{border-style:dashed;color:var(--gold,#b8862e);}
