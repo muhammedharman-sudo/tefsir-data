@@ -159,6 +159,7 @@
   }
   function kapatHepsi() { document.querySelectorAll('.kb-ov').forEach((o) => o.remove()); try { IC().sheetKapat(); } catch (e) {} }
   async function refAc(ref) {
+    if (ref.serbest) { toast('Bu pasaj seçtiğiniz metnin kendisidir; kitapta ayrı bir karşılığı yok.'); return; }
     const c = await refCoz(ref);
     if (c.yok) { toast('Bu kitap cihazda yok; Kütüphane’den indirin.'); return; }
     ovKaldir();
@@ -184,17 +185,22 @@
     k.style.setProperty('--kr', kitapRengi(ref.kad));
     const ust = el('button', 'kb-kart-ana');
     const satir = el('div', 'kb-kart-satir');
-    satir.appendChild(el('div', 'kb-kitap', '📘 ' + ref.kad));
+    satir.appendChild(el('div', 'kb-kitap', (ref.serbest ? '' : '📘 ') + ref.kad));
     if (rozet) satir.appendChild(el('span', 'kb-rozet-mini', rozet));
     ust.appendChild(satir);
+    if (ref.baslik) ust.appendChild(el('div', 'kb-pasaj-baslik', '🏷 ' + ref.baslik));
     const yolEl = el('div', 'kb-kirinti');
     const parcalar = (ref.yol || '').split(' › ').filter(Boolean);
-    if (!parcalar.length) yolEl.appendChild(el('span', 'kb-kir', '(başlık öncesi)'));
+    if (!parcalar.length && !ref.serbest) yolEl.appendChild(el('span', 'kb-kir', '(başlık öncesi)'));
     parcalar.forEach((p, i) => { if (i) yolEl.appendChild(el('span', 'kb-kir-ok', '›')); yolEl.appendChild(el('span', 'kb-kir' + (i === parcalar.length - 1 ? ' kb-kir-son' : ''), kisalt(p, 46))); });
     ust.appendChild(yolEl);
     if (ref.sel || ref.q) ust.appendChild(el('div', 'kb-ozet', kisalt(ref.sel || ref.q, ref.sel ? 260 : 100)));
-    ust.appendChild(el('span', 'kb-git', 'Kitapta aç ›'));
-    ust.onclick = () => refAc(ref);
+    ust.appendChild(el('span', 'kb-git', ref.serbest ? 'Tamamını göster ▾' : 'Kitapta aç ›'));
+    ust.onclick = () => {
+      if (!ref.serbest) { refAc(ref); return; }
+      const oz = ust.querySelector('.kb-ozet'); const gt = ust.querySelector('.kb-git'); if (!oz) return;
+      const acik = oz.classList.toggle('kb-ozet-tam'); oz.textContent = acik ? ref.sel : kisalt(ref.sel, 260); if (gt) gt.textContent = acik ? 'Kısalt ▴' : 'Tamamını göster ▾';
+    };
     k.appendChild(ust);
     if (islemler && islemler.length) {
       const s = el('div', 'kb-islem');
@@ -1269,7 +1275,7 @@
     });
   }
 
-  window.KutAra = { ovKaldir, mdYaz, gruplu, refKarti, kitapAra, konuSec, refAc, refYap, refCoz, tersBul, fold, sayfa, toast, kitapYukle };
+  window.KutAra = { kitapRengi, ovKaldir, mdYaz, gruplu, refKarti, kitapAra, konuSec, refAc, refYap, refCoz, tersBul, fold, sayfa, toast, kitapYukle };
   window.KutYZ = { kumeAc, kitapAc, notSentez, yzPanel, kitapNotBlogu, kisaHash, geminiGenis };
   window.kumeYapayZekaAc = kumeAc;
 

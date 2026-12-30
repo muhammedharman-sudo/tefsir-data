@@ -700,11 +700,42 @@
     ekle.onclick = () => KA().konuSec({ baslik: '📚 ' + k.ad + ' — kitaptan pasaj ekle', baslangic: (k.kelimeler && k.kelimeler[0]) || k.ad, ekle: (ref) => { if ((k.kitapRefs || []).some((x) => x.url === ref.url && x.pi === ref.pi && (x.sel || '') === (ref.sel || ''))) return false; k.kitapRefs.push(ref); kaydet(k); setTimeout(() => ctx.yenile(), 50); return true; } });
     ar.appendChild(ekle); w.appendChild(ar); ctx.eylemler = [{ ad: '🔍 Kitaplarda ara ve ekle', f: () => ekle.click() }];
     const kay = el('div'); w.appendChild(kay);
-    w.appendChild(el('div', 'kv-bolum', '📌 Kavrama eklenen pasajlar (' + (k.kitapRefs || []).length + ')'));
-    const l = el('div'); w.appendChild(l);
-    if (!(k.kitapRefs || []).length) l.appendChild(el('div', 'kut-yardim', 'Henüz pasaj yok. Arama yapıp ekleyin ya da aşağıdan âyetlere atıf yapan pasajları görün.'));
-    else KA().gruplu(l, k.kitapRefs.map((ref) => ({ ref, islemler: [{ t: '✍️ Metnime ekle', f: (b) => kitapMetneEkle(ctx, ref, b) }, { t: '✕ Çıkar', f: () => { k.kitapRefs = k.kitapRefs.filter((x) => x !== ref); kaydet(k); ctx.yenile(); } }] })), true);
-    if (window.KavramMakalePasaj) { try { window.KavramMakalePasaj.bolum(k, ctx, w); } catch (e) {} }
+    const kap = el('div', 'kv-kg-kap'); w.appendChild(kap);
+    const baslikDuzenle = (ref) => {
+      const bitti = (v) => { v = String(v || '').trim(); if (v) ref.baslik = v; else delete ref.baslik; kaydet(k); ctx.yenile(); };
+      if (window.NotSayfa && window.NotSayfa.sor) window.NotSayfa.sor('Pasaj başlığı', ref.baslik || '', bitti); else { const v = prompt('Pasaj başlığı:', ref.baslik || ''); if (v !== null) bitti(v); }
+    };
+    const gruplar = () => {
+      const m = new Map();
+      (k.kitapRefs || []).forEach((ref) => { if (!m.has(ref.url)) m.set(ref.url, { key: ref.url, kad: ref.kad, tur: ref.serbest ? 'tefsir' : 'kitap', liste: [] }); m.get(ref.url).liste.push(ref); });
+      if ((k.makaleRefs || []).length) m.set('__makale', { key: '__makale', kad: 'Kavram makaleleri', tur: 'makale', liste: k.makaleRefs });
+      return m;
+    };
+    const kgCiz = () => {
+      kap.innerHTML = ''; const G = gruplar(); const toplam = [...G.values()].reduce((n, g) => n + g.liste.length, 0);
+      if (!G.size) { ctx.kg = null; kap.appendChild(el('div', 'kv-bolum', '📌 Kavrama eklenen pasajlar (0)')); kap.appendChild(el('div', 'kut-yardim', 'Henüz pasaj yok. Arama yapıp ekleyin; kitap, tefsir ya da makale okurken metni seçip 🧩 ile de ekleyebilirsiniz.')); return; }
+      if (ctx.kg && G.has(ctx.kg)) {
+        const g = G.get(ctx.kg);
+        const ust = el('div', 'kv-kg-ust'); const geri = el('button', 'kv-mini', '← Tüm kaynaklar'); geri.onclick = () => { ctx.kg = null; kgCiz(); }; ust.appendChild(geri);
+        ust.appendChild(el('div', 'kv-kg-ad', (g.tur === 'makale' ? '📰 ' : g.tur === 'tefsir' ? '📖 ' : '📘 ') + g.kad + ' · ' + g.liste.length)); kap.appendChild(ust);
+        const l = el('div', 'kv-kg-liste'); kap.appendChild(l);
+        if (g.tur === 'makale') { if (window.KavramMakalePasaj) { try { window.KavramMakalePasaj.bolum(k, ctx, l); } catch (e) {} } return; }
+        g.liste.forEach((ref) => l.appendChild(KA().refKarti(ref, [{ t: '✍️ Metnime ekle', f: (b) => kitapMetneEkle(ctx, ref, b) }, { t: '🏷 ' + (ref.baslik ? 'Başlığı değiştir' : 'Başlık ekle'), f: () => baslikDuzenle(ref) }, { t: '✕ Çıkar', f: () => { k.kitapRefs = k.kitapRefs.filter((x) => x !== ref); kaydet(k); ctx.yenile(); } }])));
+        return;
+      }
+      kap.appendChild(el('div', 'kv-bolum', '📌 Kavrama eklenen pasajlar (' + toplam + ' · ' + G.size + ' kaynak)'));
+      const gr = el('div', 'kv-kg'); kap.appendChild(gr);
+      G.forEach((g) => {
+        const kt = el('button', 'kv-kg-kart'); kt.style.setProperty('--kr', g.tur === 'makale' ? '#3a8aa8' : KA().kitapRengi(g.kad));
+        kt.appendChild(el('div', 'kv-kg-ik', g.tur === 'makale' ? '📰' : g.tur === 'tefsir' ? '📖' : '📘'));
+        kt.appendChild(el('div', 'kv-kg-isim', kisalt(g.kad, 46)));
+        kt.appendChild(el('div', 'kv-kg-say', g.liste.length + ' pasaj'));
+        const bs = g.liste.map((r) => r.baslik || r.bs).filter(Boolean).slice(0, 2); bs.forEach((b) => kt.appendChild(el('div', 'kv-kg-bas', '🏷 ' + kisalt(b, 34))));
+        kt.onclick = () => { ctx.kg = g.key; kgCiz(); try { kap.scrollIntoView({ block: 'start' }); } catch (e) {} };
+        gr.appendChild(kt);
+      });
+    };
+    kgCiz();
     w.appendChild(el('div', 'kv-bolum', '📍 Bu âyetlere atıf yapan pasajlar'));
     const at = el('div'); w.appendChild(at); const keys = tumAyetler(k);
     if (!keys.length) { at.appendChild(el('div', 'kut-yardim', 'Âyet ekledikçe, kitaplarınızda bu âyetlere atıf yapan paragraflar burada çıkar.')); return; }
@@ -861,7 +892,7 @@
         for (const x of t.nad.slice(0, 10)) { const m = kisalt(x.r.tr, 450); if (harf + m.length > 16000) break; harf += m.length; nH++; const id = 'H' + nH; bloklar.push('[' + id + '] HADİS — ' + alimAd(x.alim) + (x.r.kaynak ? ' · ' + kisalt(x.r.kaynak, 80) : '') + '\n' + m); atif[id] = { tip: 'hadis', etiket: alimAd(x.alim), metin: x.r.tr }; } } catch (e) {}
     }
     if (sec.kitap) {
-      let harf = 0; const ekle = async (ref, kayr) => { const v = kayr || await KA().kitapYukle(ref.url); if (!v) return; const P = (v.ayr || v).paras; const c = await KA().refCoz(ref); if (c.yok) return; const bm = ref.sel ? null : bolumMetni(c.ayr, c.pi, 2600); const tam = ref.sel || (bm && bm.govde ? bm.baslik + '\n' + bm.govde : c.ayr.paras[c.pi].t); const t = kisalt(tam, bm && bm.govde ? 2600 : 1300); if (harf + t.length > 16000) return; harf += t.length; nK++; const id = 'K' + nK; bloklar.push('[' + id + '] KİTAP — ' + ref.kad + (ref.yol ? ' › ' + ref.yol : '') + '\n' + t); atif[id] = { tip: 'kitap', ref, etiket: ref.kad + (ref.yol ? ' › ' + ref.yol : ''), metin: kisalt(tam, 700) }; };
+      let harf = 0; const ekle = async (ref, kayr) => { if (ref.serbest) { const tam = ref.sel || ''; const t = kisalt(tam, 1300); if (!tam || harf + t.length > 16000) return; harf += t.length; nK++; const id = 'K' + nK; bloklar.push('[' + id + '] KAYNAK — ' + ref.kad + (ref.yol ? ' › ' + ref.yol : '') + (ref.baslik ? ' (' + ref.baslik + ')' : '') + '\n' + t); atif[id] = { tip: 'kitap', ref, etiket: ref.kad + (ref.yol ? ' › ' + ref.yol : ''), metin: kisalt(tam, 700) }; return; } const v = kayr || await KA().kitapYukle(ref.url); if (!v) return; const P = (v.ayr || v).paras; const c = await KA().refCoz(ref); if (c.yok) return; const bm = ref.sel ? null : bolumMetni(c.ayr, c.pi, 2600); const tam = ref.sel || (bm && bm.govde ? bm.baslik + '\n' + bm.govde : c.ayr.paras[c.pi].t); const t = kisalt(tam, bm && bm.govde ? 2600 : 1300); if (harf + t.length > 16000) return; harf += t.length; nK++; const id = 'K' + nK; bloklar.push('[' + id + '] KİTAP — ' + ref.kad + (ref.yol ? ' › ' + ref.yol : '') + '\n' + t); atif[id] = { tip: 'kitap', ref, etiket: ref.kad + (ref.yol ? ' › ' + ref.yol : ''), metin: kisalt(tam, 700) }; };
       for (const ref of (k.kitapRefs || []).slice(0, 14)) { try { await ekle(ref); } catch (e) {} }
       if (soru) { try { const r = await KA().kitapAra(soru, { kip: 'or', durakSuz: true, limit: 6 }); for (const h of r.hits) { const v = await KA().kitapYukle(h.url); if (!v) continue; await ekle(KA().refYap(h.url, h.kad, v.ayr, h.pi), v); } } catch (e) {} }
       ozet.kitap = nK;
@@ -933,9 +964,13 @@
     const r0 = KA().refYap(acik.url, acik.ad, acik.ayr, seg[0].pi); r0.sel = metin;
     g.appendChild(el('div', 'kv-bolum', 'Seçtiğiniz metin'));
     g.appendChild(el('blockquote', 'kv-d-alinti', kisalt(metin, 300)));
+    g.appendChild(el('div', 'kv-bolum', '🏷 Başlık (isteğe bağlı)'));
+    const bi = el('input', 'kb-input kv-bas-giris'); bi.type = 'text'; bi.placeholder = 'Bu pasaj için kısa bir başlık yazın…'; g.appendChild(bi);
+    const oner = String(r0.yol || '').split(' › ').filter(Boolean).pop();
+    if (oner) { const ob = el('button', 'kv-mini kv-bas-oner', '↑ Bölüm başlığını kullan: ' + kisalt(oner, 40)); ob.onclick = () => { bi.value = oner; }; g.appendChild(ob); }
     const alan = el('div'); g.appendChild(alan);
     let secili = null; let eklenen = null; const sonId = lsOku('kv_son_kavram', '');
-    const ekleRef = (k) => { const r = Object.assign({}, r0); if ((k.kitapRefs || []).some((x) => x.url === r.url && x.pi === r.pi && (x.sel || '') === r.sel)) return null; k.kitapRefs.push(r); kaydet(k); lsYaz('kv_son_kavram', k.id); return r; };
+    const ekleRef = (k) => { const r = Object.assign({}, r0); const bv = bi.value.trim(); if (bv) r.baslik = bv; if ((k.kitapRefs || []).some((x) => x.url === r.url && x.pi === r.pi && (x.sel || '') === r.sel)) return null; k.kitapRefs.push(r); kaydet(k); lsYaz('kv_son_kavram', k.id); return r; };
     const ciz = () => {
       alan.innerHTML = '';
       if (eklenen) {

@@ -861,7 +861,11 @@
     const fn = ev.target.closest('.kut-fn');
     if (fn) return dipnotAc(fn.dataset.fk);
     const vur = ev.target.closest('.kut-vur');
-    if (vur && window.KutNot && !String(window.getSelection && window.getSelection()).length) return window.KutNot.notAc(vur.dataset.nid);
+    if (vur && window.KutNot && !String(window.getSelection && window.getSelection()).length) {
+      // Yalnız vurgu / işaret / biçim varsa not açılmaz (küçük, kendiliğinden kaybolan menü çıkar); metinli not tam sayfa açılır
+      if (window.KutNot.notluMu && !window.KutNot.notluMu(vur.dataset.nid)) return window.KutNot.vurguMenu(vur, ev);
+      return window.KutNot.notAc(vur.dataset.nid);
+    }
   }
 
   function atifTikla(x) {

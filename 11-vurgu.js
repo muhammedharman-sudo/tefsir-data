@@ -130,15 +130,24 @@
     if (ctx.key.slice(0, 2) === 'K|') return { tur: 'makale', id: ctx.key.slice(2), etiket: '🧩 ' + (ctx.kok.dataset.vb || 'Kavram makalesi') };
     const p = ctx.key.split('|'); return { tur: 'tefsir', alim: p[1], sure: +p[2], grup: p[3], etiket: '📖 ' + kaynakAdi(ctx) };
   }
-  function kavramaEkle(metin, kaynak) {
+  function kavramaEkle(metin, kaynak, ctx) {
     const KK = window.KutKavram;
     if (!KK || !KK.canli) { alert('Kavram Tefsiri henüz yüklenmedi.'); return; }
+    const p = ctx && ctx.key ? ctx.key.split('|') : [];
+    let alimAd = p[1] === 'Tefsir' ? 'İslamoğlu' : (p[1] || 'Tefsir'); let sureAd = p[2]; try { if (typeof SURELER !== 'undefined' && SURELER[sureAd - 1]) sureAd = SURELER[sureAd - 1].isim; } catch (e) {}
+    const gr = (p[3] || '').split(','); const yol = p.length > 3 ? (sureAd + ' ' + (gr.length > 1 ? gr[0] + '-' + gr[gr.length - 1] : gr[0])) : '';
     pencere((k, kapat) => {
       const q = document.createElement('q'); q.textContent = metin.length > 220 ? metin.slice(0, 220) + '…' : metin; k.appendChild(q);
+      const bt = document.createElement('div'); bt.textContent = '🏷 Başlık (isteğe bağlı)'; bt.style.fontWeight = '700'; k.appendChild(bt);
+      const bi = document.createElement('input'); bi.type = 'text'; bi.placeholder = 'Bu pasaj için kısa bir başlık yazın…'; bi.style.cssText = 'display:block;width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--border,#ccc);border-radius:10px;background:var(--paper,#fff);color:inherit;margin:6px 0 10px'; k.appendChild(bi);
       const t = document.createElement('div'); t.textContent = 'Hangi kavrama eklensin?'; t.style.fontWeight = '700'; k.appendChild(t);
       const ekle = (kv) => {
-        kv.metin = (kv.metin ? kv.metin.replace(/\s+$/, '') + '\n\n' : '') + '> ' + metin.replace(/\n+/g, ' ') + ' — *' + kaynak + '*\n';
-        KK.kaydet(kv); kapat(); alert('✓ “' + kv.ad + '” kavramının metnine alıntı olarak eklendi.');
+        kv.kitapRefs = kv.kitapRefs || [];
+        const ref = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), url: 'tefsir|' + alimAd, kad: 'Tefsir · ' + alimAd, pi: -1, yol, q: '', sel: metin.replace(/\n+/g, ' '), serbest: true, ts: Date.now() };
+        const bv = bi.value.trim(); if (bv) ref.baslik = bv;
+        if (kv.kitapRefs.some((x) => x.serbest && x.url === ref.url && x.sel === ref.sel)) { kapat(); alert('Bu alıntı “' + kv.ad + '” kavramında zaten var.'); return; }
+        kv.kitapRefs.push(ref);
+        KK.kaydet(kv); try { localStorage.setItem('kv_son_kavram', JSON.stringify(kv.id)); } catch (e) {} kapat(); alert('✓ “' + kv.ad + '” kavramının Kaynaklar › Kitap sekmesine eklendi.');
       };
       (KK.canli() || []).slice().sort((a, b) => (b.g || 0) - (a.g || 0)).forEach((kv) => { const b = document.createElement('button'); b.style.cssText = 'display:block;width:100%;text-align:left'; b.textContent = (kv.emoji || '🧩') + ' ' + kv.ad; b.onclick = () => ekle(kv); k.appendChild(b); });
       const y = document.createElement('button'); y.textContent = '＋ Yeni kavram oluştur'; y.onclick = () => { const a = prompt('Kavram adı:'); if (a && a.trim()) { const kv = KK.yeniKavram(a.trim()); ekle(kv); } }; k.appendChild(y);
@@ -216,7 +225,7 @@
       return;
     }
     if (b.dataset.a === 'kume') { const metin = mod.tur === 'yeni' ? mod.parcalar.map((p) => p.q).join(' ') : liste(k).filter((r) => r.g === mod.g && !r.d).map((r) => r.q).join(' '); gizle(); if (window.KumeyeEkle) window.KumeyeEkle.metinleAc(metin); else alert('Kümeye ekleme modülü yüklenmedi.'); return; }
-    if (b.dataset.a === 'kav') { const metin = mod.tur === 'yeni' ? mod.parcalar.map((p) => p.q).join(' … ') : liste(k).filter((r) => r.g === mod.g && !r.d).map((r) => r.q).join(' … '); const kay = kaynakAdi(ctx); gizle(); if (ctx.key.slice(0, 2) === 'K|' && window.KavramMakalePasaj) { const kok = ctx.kok; const kd = kok.dataset || {}; let kaynak = ''; try { const m0 = kok.parentElement && kok.parentElement.querySelector('.kk-meta'); kaynak = m0 ? ((/^(Kalkan|Kavramlar|Ansiklopedi|Yeni eklenenler)/.exec(m0.textContent) || [])[1] || '') : ''; } catch (e) {} window.KavramMakalePasaj.ekle({ metin, id: ctx.key.slice(2), baslik: kd.vb || '', kaynak: ({ 'Kalkan': 'kalkan', 'Kavramlar': 'kavramlar', 'Ansiklopedi': 'ansiklopedi', 'Yeni eklenenler': 'yeni' })[kaynak] || '' }); return; } kavramaEkle(metin, kay); return; }
+    if (b.dataset.a === 'kav') { const metin = mod.tur === 'yeni' ? mod.parcalar.map((p) => p.q).join(' … ') : liste(k).filter((r) => r.g === mod.g && !r.d).map((r) => r.q).join(' … '); const kay = kaynakAdi(ctx); let oner = ''; try { const sl = window.getSelection(); const nd = sl && sl.anchorNode; const sm = nd && (nd.nodeType === 1 ? nd : nd.parentElement).closest('details.kk-sec'); const sb = sm && sm.querySelector(':scope > summary'); if (sb) { const kl = sb.cloneNode(true); kl.querySelectorAll('button,.kk-sec-ok,.kk-toc-not,.kk-yukari').forEach((x) => x.remove()); oner = kl.textContent.replace(/^[\s▾▸]+|[\s↑↓]+$/g, '').replace(/\s+/g, ' ').trim(); } } catch (e) {} gizle(); if (ctx.key.slice(0, 2) === 'K|' && window.KavramMakalePasaj) { const kok = ctx.kok; const kd = kok.dataset || {}; let kaynak = ''; try { const m0 = kok.parentElement && kok.parentElement.querySelector('.kk-meta'); kaynak = m0 ? ((/^(Kalkan|Kavramlar|Ansiklopedi|Yeni eklenenler)/.exec(m0.textContent) || [])[1] || '') : ''; } catch (e) {} window.KavramMakalePasaj.ekle({ metin, oner, id: ctx.key.slice(2), baslik: kd.vb || '', kaynak: ({ 'Kalkan': 'kalkan', 'Kavramlar': 'kavramlar', 'Ansiklopedi': 'ansiklopedi', 'Yeni eklenenler': 'yeni' })[kaynak] || '' }); return; } kavramaEkle(metin, kay, ctx); return; }
     if (b.dataset.a === 'not') { const m0 = mod; gizle(); notSayfaAc(m0); return; }
     if (mod.tur === 'yeni') {
       const c = b.dataset.c || 'yok', m = b.dataset.m || '';

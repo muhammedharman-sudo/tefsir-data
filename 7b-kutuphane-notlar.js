@@ -242,6 +242,8 @@
     const sel = window.getSelection();
     if (!sel || !sel.rangeCount || sel.isCollapsed) { barGizle(); return; }
     const r = sel.getRangeAt(0), metin = $('kut-metin');
+    // Seçim okuma metninin dışından (üst çubuk, başlık bandı) başlıyorsa iptal et: yalnız metnin içinden seçilebilir
+    if (metin && !metin.contains(r.startContainer) && r.intersectsNode(metin)) { try { sel.removeAllRanges(); } catch (e) {} barGizle(); return; }
     if (!metin || !metin.contains(r.commonAncestorContainer)) { barGizle(); return; }
     const seg = segmentler(r);
     if (!seg.length) { barGizle(); return; }
@@ -364,6 +366,26 @@
     ic.sheetAc(n.yeni ? '📝 Yeni not' : '📝 Not', f);
   }
   function notAc(id) { const n = S.notlar[id]; if (n && !n.sil) notFormu(n); }
+  // Not metni / adı / etiketi / âyet bağı olan not "notlu" sayılır; yalnız vurgu-işaret-biçim değildir
+  function notluMu(id) { const n = S.notlar[id]; return !!(n && !n.sil && ((n.metin && n.metin.trim()) || n.baslik || (n.etiket && n.etiket.length) || (n.ayet && n.ayet.length))); }
+  let miniZ = null;
+  function miniKapat() { clearTimeout(miniZ); const m = $('kutn-mini'); if (m) m.remove(); }
+  function vurguMenu(mark, ev) {
+    const id = mark.dataset.nid; const n = S.notlar[id]; if (!n || n.sil) return;
+    miniKapat();
+    const m = el('div'); m.id = 'kutn-mini';
+    const kaldir = el('button', 'kutn-mini-b', '🗑 Kaldır');
+    kaldir.onclick = (e) => { e.stopPropagation(); n.sil = true; n.g = Date.now(); kopar(n.id); degisti(); listeleriTazele(); miniKapat(); };
+    const yaz = el('button', 'kutn-mini-b', '📝 Not yaz');
+    yaz.onclick = (e) => { e.stopPropagation(); miniKapat(); notAc(id); };
+    m.appendChild(kaldir); m.appendChild(yaz); document.body.appendChild(m);
+    const r = mark.getBoundingClientRect(); const w = m.offsetWidth || 200;
+    const x = Math.max(8, Math.min(window.innerWidth - w - 8, (ev && ev.clientX ? ev.clientX : r.left) - w / 2));
+    let y = r.top - m.offsetHeight - 8; if (y < 60) y = r.bottom + 8;
+    m.style.left = x + 'px'; m.style.top = y + 'px';
+    miniZ = setTimeout(miniKapat, 3500);
+    setTimeout(() => { document.addEventListener('pointerdown', function f(e2) { if (e2.target.closest && e2.target.closest('#kutn-mini')) return; miniKapat(); document.removeEventListener('pointerdown', f, true); }, true); }, 0);
+  }
 
   function notaGit(n) {
     const ic = IC(); const sg = n.seg[0];
@@ -707,5 +729,5 @@
     const n = { id: yeniId(), kitap: url, kad, seg: [{ pi, o: 0, q }], renk: 'yok', metin: String(metin || '').trim(), etiket: etiket || [], ayet: [], ts: Date.now(), g: Date.now() };
     S.notlar[n.id] = n; degisti(); if (ayr) { notuUygula(n, ayr); } listeleriTazele(); return n;
   }
-  window.KutNot = { baslikNotuAc, baslikNotSay: (pi) => baslikNotlari(pi).length, kitapGruplari, kitabinNotlariAc, etiketNotlari, konuSayfasi, kitapNotlari, yzNotuEkle, konularAc, tekrarAc, TURLER, okumaHazir, notAc, kitapNotlariAc, defterAc, ayetNotlari, notKarti, senkron, ara, _durum: () => ({ S, durum }) };
+  window.KutNot = { notluMu, vurguMenu, baslikNotuAc, baslikNotSay: (pi) => baslikNotlari(pi).length, kitapGruplari, kitabinNotlariAc, etiketNotlari, konuSayfasi, kitapNotlari, yzNotuEkle, konularAc, tekrarAc, TURLER, okumaHazir, notAc, kitapNotlariAc, defterAc, ayetNotlari, notKarti, senkron, ara, _durum: () => ({ S, durum }) };
 })();

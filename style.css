@@ -3236,3 +3236,24 @@ body.ana-acik .bottom-nav{display:none}
 .kut-ic-not.var,.kk-toc-not.var{color:var(--teal,#0d7a6e);font-weight:700;background:color-mix(in srgb,var(--teal,#0d7a6e) 10%,transparent)}
 .kk-toc-sat{display:flex;align-items:stretch;border-top:1px solid var(--border,#ddd)}
 .kk-toc-sat .kk-toc-b{flex:1;border-top:0;min-width:0}
+
+/* ── teslim28: okuyucuda seçim sınırı, vurgu mini menüsü, Kavram Kitap ızgarası ── */
+.kut-ust,.kut-ust *,.kut-bant{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.kut-metin{-webkit-user-select:text;user-select:text;}
+#kutn-mini{position:fixed;z-index:10060;display:flex;gap:4px;padding:5px;background:var(--paper,#fff);border:1px solid var(--border,#ccc);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.28);}
+.kutn-mini-b{border:0;background:var(--paper2,#f6f3ec);color:var(--ink,#222);border-radius:9px;padding:9px 12px;font:600 14px 'Source Serif 4',serif;cursor:pointer;white-space:nowrap;}
+.kb-pasaj-baslik{font-weight:700;font-size:15px;color:var(--ink);margin:4px 0 2px;line-height:1.4;}
+.kb-kirinti:empty{display:none;}
+.kb-ozet.kb-ozet-tam{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:pre-wrap;}
+.kv-bas-giris{display:block;width:100%;box-sizing:border-box;margin:0 0 6px;}
+.kv-bas-oner{margin:0 0 8px;}
+.kv-kg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px;}
+.kv-kg-kart{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:118px;padding:12px 12px 10px;border:1px solid var(--border);border-top:5px solid var(--kr,var(--gold));border-radius:14px;background:color-mix(in srgb,var(--kr,#b8862e) 9%,var(--paper));color:var(--ink);font-family:'Source Serif 4',serif;cursor:pointer;}
+.kv-kg-kart:active{transform:scale(.98);}
+.kv-kg-ik{font-size:26px;line-height:1;}
+.kv-kg-isim{font-weight:700;font-size:14.5px;line-height:1.3;word-break:break-word;}
+.kv-kg-say{font-size:12.5px;color:var(--muted);}
+.kv-kg-bas{font-size:12px;color:var(--ink);opacity:.8;line-height:1.3;}
+.kv-kg-ust{display:flex;align-items:center;gap:10px;margin:4px 0 10px;flex-wrap:wrap;}
+.kv-kg-ad{font-weight:700;font-size:15px;flex:1;min-width:0;}
+.kv-kg-liste{display:flex;flex-direction:column;gap:10px;}

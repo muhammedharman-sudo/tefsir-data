@@ -25,6 +25,7 @@
     '.mp-ust{display:flex;gap:8px;align-items:baseline;padding:10px 14px 0;font-size:12.5px;color:var(--muted,#777);line-height:1.4}.mp-ust b{color:var(--gold,#b8902f);font-weight:700;font-size:13.5px}' +
     '.mp-q{margin:8px 14px 4px;padding:2px 0 2px 12px;border-left:3px solid var(--gold,#b8902f);font-size:15px;line-height:1.65;white-space:pre-wrap}' +
     '.mp-alt{display:flex;gap:8px;align-items:center;padding:6px 10px 10px 14px}.mp-alt .kv-link{font-size:13px;font-weight:600}.mp-alt .mp-cik{margin-left:auto;font-size:13px;border:1px solid var(--border,#ccc);background:none;color:inherit;border-radius:14px;padding:5px 11px;cursor:pointer}' +
+    '.mp-bs{padding:8px 14px 0;font-weight:700;font-size:15px;color:var(--ink,#222)}' +
     'mark.mp-fl{background:rgba(255,216,77,.6);transition:background 2s}';
   document.head.appendChild(css);
 
@@ -41,6 +42,9 @@
     k.appendChild(el('h4', null, '🧩 Kavrama ekle'));
     k.appendChild(el('div', null, 'Makale: ' + (g.baslik || ''))).style.cssText = 'font-size:12.5px;color:var(--muted);margin-bottom:6px';
     k.appendChild(el('q', null, kisalt(metin, 320)));
+    k.appendChild(el('h4', null, '🏷 Başlık (isteğe bağlı)'));
+    const bi = el('input'); bi.type = 'text'; bi.placeholder = 'Bu alıntı için kısa bir başlık yazın…'; bi.style.cssText = 'display:block;width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--border,#ccc);border-radius:10px;background:var(--paper,#fff);color:inherit;margin:0 0 4px'; k.appendChild(bi);
+    if (g.oner) { const ob = el('button', null, '↑ Bölüm başlığını kullan: ' + kisalt(g.oner, 40)); ob.onclick = () => { bi.value = g.oner; }; k.appendChild(ob); }
     const alan = el('div'); k.appendChild(alan);
     let secili = null, eklenen = null; const son = sonId();
     const ciz = () => {
@@ -60,7 +64,7 @@
         const kv = kk.canli().find((x) => x.id === secili); if (!kv) return;
         kv.makaleRefs = kv.makaleRefs || [];
         if (kv.makaleRefs.some((x) => x.id === g.id && x.sel === metin)) { toast('Bu alıntı zaten ekli'); return; }
-        const r = { rid: yid(), id: g.id, b: g.baslik || '', k: g.kaynak || '', sel: metin, t: Date.now() };
+        const r = { rid: yid(), id: g.id, b: g.baslik || '', k: g.kaynak || '', sel: metin, t: Date.now() }; const bv = bi.value.trim(); if (bv) r.bs = bv;
         kv.makaleRefs.push(r); kk.kaydet(kv); lsS('kv_son_kavram', kv.id); eklenen = { k: kv, r }; ciz();
       };
       alan.appendChild(ok);
@@ -111,10 +115,12 @@
     l.forEach((r) => {
       const kart = el('div', 'mp-kart');
       const ust = el('div', 'mp-ust'); ust.appendChild(el('b', null, r.b || 'Makale')); if (r.k) ust.appendChild(el('span', null, '· ' + (KAYNAK_KISA[r.k] || r.k))); kart.appendChild(ust);
+      if (r.bs) kart.appendChild(el('div', 'mp-bs', '🏷 ' + r.bs));
       const q = el('div', 'mp-q', kisalt(r.sel, 420)); kart.appendChild(q);
       const alt = el('div', 'mp-alt');
       if (String(r.sel).length > 420) { const t = el('button', 'kv-link', 'Tamamını göster'); t.onclick = () => { q.textContent = r.sel; t.remove(); }; alt.appendChild(t); }
       const a = el('button', 'kv-link', '📰 Makalede aç ›'); a.onclick = () => makaleAc(r); alt.appendChild(a);
+      const bd = el('button', 'kv-link', '🏷 ' + (r.bs ? 'Başlığı değiştir' : 'Başlık ekle')); bd.onclick = () => { const bitti = (v) => { v = String(v || '').trim(); if (v) r.bs = v; else delete r.bs; KK().kaydet(k); ctx.yenile(); }; if (window.NotSayfa && window.NotSayfa.sor) window.NotSayfa.sor('Alıntı başlığı', r.bs || '', bitti); else { const v = prompt('Alıntı başlığı:', r.bs || ''); if (v !== null) bitti(v); } }; alt.appendChild(bd);
       const c = el('button', 'mp-cik', '✕ Çıkar'); c.onclick = () => { k.makaleRefs = (k.makaleRefs || []).filter((x) => x !== r); KK().kaydet(k); ctx.yenile(); }; alt.appendChild(c);
       kart.appendChild(alt); w.appendChild(kart);
     });
