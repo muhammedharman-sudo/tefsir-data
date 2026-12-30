@@ -95,7 +95,9 @@ Bunlar dışında isrâîliyyatla doğrudan veya dolayısıyla ilgili baş-herha
 
 Bu Çalışmada Ne Yaptım?
 
-ilk önce "Tefsirde İsrâîliyyat" olarak tesbît tiğim konunun sonradan, islâm dünyasında üzerinde en çok çalış­anın yapıldığı sahalardan biri de tefsir olduğu için hicrî 6. asrın ına kadar sınırlanması mecburiyyeti doğdu. Çalışma, bir "Giriş"
+ilk önce "Tefsirde İsrâîliyyat" olarak tesbît tiğim konunun sonradan, islâm dünyasında üzerinde en çok çalış­anın yapıldığı sahalardan biri de tefsir olduğu için hicrî 6. asrın
+
+ına kadar sınırlanması mecburiyyeti doğdu. Çalışma, bir "Giriş"
 
 dört ana bölümde toplandı:
 
@@ -2536,7 +2538,7 @@ bb — Eğer bu melek; tek bir canlı ve tek bir akıllı varlıksa, dille­rini
 cc — Bu rivayette dile getirilen melek insanlarca varlığı mec-hûl bir şeydir. Vücudu meçhul olan bir melek hakkında nasıl suâl sorulabilir?..."[65]. [66]
 
  
-H — GÜNEŞ, AY VE AYA VURULAN ŞAMAR HAKKINDA:
+#1 H — GÜNEŞ, AY VE AYA VURULAN ŞAMAR HAKKINDA:
  
 
 "Biz gece ile gündüzü (kudretimize delâlet eden) iki âyet kıldık da gece âyetini silip (giderip yerine eşyayı) gösterici gündüz âyeti­ni getirdik..."[67] âyetinde geçen "gece âyetini silmek" ifadesiyle ilgili bir takım isrâîliyyat kitaplarda yer almıştır. Şöyleki:
@@ -2564,7 +2566,7 @@ Bir de şuna dikkat etmek gerekir ki, bu gibi şeyler Allah ve Onun sevgili elç
 El-ÂIûsî, bu konuda, son derece faydalı açıklama yapmiştır[74]. [75]
 
  
-I — ALLAH AT'I NEDEN YARATTI?
+#2 I — ALLAH AT'I NEDEN YARATTI?
  
 
 "Hem onlara binmeniz için, hem zînet için de atları, katırları, merkebleri yarattı. Sizin bilmeyeceğiniz daha neler yaratıyor O!"[76] âyetinin tefsiri münasebetiyle bazı müfessirler "at"m yaratılması­na âit bilgiler de kaydetmişlerdir. Maalesef ki bunların gerçekle hiç­bir ilgileri yoktur, tamamiyle "isrâîliyyaf'tandır. Vehb îbn Müneb-bih'ten:
@@ -2574,7 +2576,7 @@ Allah at'ı cenûb   (güney)  rüzgârından yaratmıştır[77].
 Bu beyânın gerçekle ve Islâmî esaslarla hiçbir ilgisi yoktur ve tipik bir isrâîliyyat numûnesidir[78]. [79]
 
  
-I — MELEKLER HAKKINDA:
+#2 I — MELEKLER HAKKINDA:
  
 
 Müslüman olan kişi inanır ki C. Hakkın gücü herşeye yeter. Onun gücünün yetmediği bir şey düşünmek muhaldir. Meselâ; in­sanın tahayyül edemiyeceği büyüklükte meleklerin bulunması, buıı-
@@ -2605,7 +2607,7 @@ Bir kısım tefsirlere girmiş olan bu hadîsin isrâîliyyat olduğu meydandad�
 
  
 
-2 --- Beytü'l-Makdîsteki Melek:
+#2 2 --- Beytü'l-Makdîsteki Melek:
 
  
 
@@ -2622,14 +2624,14 @@ Acaba, "Bu melek veya ünleyici, niçin Beytü'l-Makdis'ten nida edecektir?" sor
 (3)— Ünleyici, Beytü'l-Makdisteki kayadan ünleyecektir. Bu­rası yer ile göğün birbirlerine en yakın oldukları noktadır. Aradaki mesafe 12 mildir[84]. [85]
 
  
-K — YILDIRIM VE GÖK GÜRLEMESİ HAKKINDA:
+#1 K — YILDIRIM VE GÖK GÜRLEMESİ HAKKINDA:
  
 
 "Gök gürültüsü O'nu (yani Allah'ı) hamd ile, melekler de O'ndan korkusuna tesbîh eder (ler). O yıldırımlar gönderip onunla kimi dilerse çarpar, öldürür..."[86].
 
 Bu âyette geçen gök gürlemesi bazı müfessirlerce meleklerin bağırmaları; yıldırım kalplerinin kükremesi; yağmur da ağlamaları olarak tefsir ve izah edilmiştir ki, bunun îslâmî esaslarla hiç bir ilgisi yoktur[87]. [88]
 
-L —   ENDÜLÜS ÖTESİNDEKİ ÎNSANLAR
+#2 L — ENDÜLÜS ÖTESİNDEKİ ÎNSANLAR
  
 
 "Hem onlara binmeniz için, hem zînet için de atları, katırları, merkepleri yarattı. Sizin bilmiyeceğiniz daha neler yaratıyor O!"[89] âyetinin tefsiri münâsebetiyle bir takım haberlere yer verilmiştir:
