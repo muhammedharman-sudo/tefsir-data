@@ -213,24 +213,50 @@
 
     // ── Âlim görüşleri ──
     function altBas(t, say) { const b = el('div', 'kd-alt-bas'); b.appendChild(el('span', 'kd-etk', t)); if (say !== undefined) b.appendChild(el('span', 'kd-sayi', String(say))); return b; }
+    const qEt = (q) => {
+      if (q.tur === 'kitap') return '📘 ' + (q.kad || 'Kitap') + (q.yol ? ' · ' + q.yol : '');
+      if (q.tur === 'makale') return '📰 ' + (q.kad || 'Makale') + (q.yol ? ' · ' + q.yol : '');
+      return (H().alimAd ? H().alimAd(q.alim) : q.alim) + ' · ' + H().ayetAd(q.s + ':' + q.a);
+    };
     function alintiKarti(q) {
-      const c = el('blockquote', 'kd-alinti');
-      c.appendChild(el('div', 'kd-alinti-et', (H().alimAd ? H().alimAd(q.alim) : q.alim) + ' · ' + H().ayetAd(q.s + ':' + q.a)));
+      const c = el('blockquote', 'kd-alinti' + (q.tur === 'makale' ? ' kd-makale' : q.tur === 'kitap' ? ' kd-kitap' : ''));
+      c.appendChild(el('div', 'kd-alinti-et', qEt(q)));
       c.appendChild(el('div', 'kd-alinti-t', '“' + q.sel + '”'));
       const x = el('button', 'kd-mini kd-sil', '✕ Çıkar'); x.onclick = () => onay('Bu alıntı çıkarılsın mı?', () => { D.alintilar = D.alintilar.filter((y) => y.id !== q.id); degis(); ciz(); }, 'Çıkar');
       c.appendChild(x); return c;
     }
-    function secimPaneli(blok, alim, s, a, kunye, metin) {
+    // bilgi: {tur:'tefsir'|'kitap'|'makale', et, alim?, s?, a?, kad?, yol?, url?, pi?, mid?}; uzun metinde parça parça + arama
+    function secimPaneli(blok, bilgi, metin, ilkAra) {
       const P = KA().sayfa('✂ Alıntı seç', true); P.ov.classList.add('kd-ov', 'kd-sec-ov');
-      P.govde.appendChild(el('div', 'kd-etk kd-etk-bakir', (H().alimAd ? H().alimAd(alim) : alim) + ' · ' + kunye));
-      const m = el('div', 'kd-sec-metin', metin); P.govde.appendChild(m);
+      P.govde.appendChild(el('div', 'kd-etk kd-etk-bakir', bilgi.et || ''));
+      const m = el('div', 'kd-sec-metin'); const UZUN = String(metin).length > 5000;
+      const parcalar = String(metin).split(/\n[ \t]*\n/).map((b) => b.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+      if (UZUN && parcalar.length > 1) {
+        const fold = (t) => { try { return KA().fold(t); } catch (e) { return String(t).toLocaleLowerCase('tr'); } };
+        const ara = el('input', 'kd-sec-ara'); ara.type = 'search'; ara.placeholder = 'Metinde ara (ör. Âd, Hûd)…'; ara.value = ilkAra || '';
+        P.govde.appendChild(ara);
+        const say = el('div', 'kd-ipucu'); P.govde.appendChild(say);
+        let limit = 40;
+        const doldur = () => {
+          m.innerHTML = ''; const q = fold(ara.value.trim());
+          const list = parcalar.filter((x) => !q || fold(x).includes(q));
+          list.slice(0, limit).forEach((x) => m.appendChild(el('p', 'kd-sec-p', x)));
+          say.textContent = list.length + ' / ' + parcalar.length + ' paragraf' + (list.length > limit ? ' (ilk ' + limit + ' gösteriliyor)' : '');
+          if (list.length > limit) { const d = el('button', 'kd-mini', '＋ daha fazla'); d.onclick = () => { limit += 40; doldur(); }; m.appendChild(d); }
+        };
+        ara.oninput = () => { limit = 40; doldur(); }; doldur();
+      } else { m.textContent = metin; }
+      P.govde.appendChild(m);
       P.govde.appendChild(el('div', 'kd-ipucu', 'Metinde istediğin yeri parmağınla seç, sonra alttaki düğmeye bas.'));
       const bar = el('div', 'kd-sec-bar');
       const ekle = (t) => { t = String(t || '').trim(); if (!t) { toast('Önce metinden bir yer seç.'); return false; }
-        D.alintilar.push({ id: yeniId('aq'), blok: blok.id, alim, s, a, sel: t, ts: Date.now() }); degis(); P.kapat(); toast('Alıntı eklendi.'); ciz(); return true; };
+        const q = { id: yeniId('aq'), blok: blok.id, sel: t, ts: Date.now() };
+        ['tur', 'alim', 's', 'a', 'kad', 'yol', 'url', 'pi', 'mid'].forEach((f) => { if (bilgi[f] !== undefined) q[f] = bilgi[f]; });
+        D.alintilar.push(q); degis(); P.kapat(); toast('Alıntı eklendi.'); ciz(); return true; };
       const b1 = el('button', 'kd-btn kd-btn-vurgu', '📌 Seçili yeri ekle'); b1.onclick = () => { let t = ''; try { const sl = window.getSelection(); if (sl && sl.rangeCount && m.contains(sl.anchorNode)) t = String(sl); } catch (e) {} ekle(t); };
-      const b2 = el('button', 'kd-btn', 'Tamamını ekle'); b2.onclick = () => ekle(metin);
-      bar.appendChild(b1); bar.appendChild(b2); P.ov.querySelector('.kb-panel').appendChild(bar);
+      bar.appendChild(b1);
+      if (!UZUN) { const b2 = el('button', 'kd-btn', 'Tamamını ekle'); b2.onclick = () => ekle(metin); bar.appendChild(b2); }
+      P.ov.querySelector('.kb-panel').appendChild(bar);
     }
     async function alimBolumu(kap, blok, ayetler) {
       await ctx.tefHazir(); kap.innerHTML = '';
@@ -243,17 +269,17 @@
           gg.ay.push(a);
         });
       });
-      const Q = D.alintilar.filter((q) => q.blok === blok.id);
+      const Q = D.alintilar.filter((q) => q.blok === blok.id && (!q.tur || q.tur === 'tefsir'));
       if (!M.size && !Q.length) { kap.appendChild(altBas('ÂLİM GÖRÜŞLERİ', 0)); kap.appendChild(el('div', 'kut-yardim', 'Bu âyetler için yüklü tefsirlerde yorum bulunamadı.')); return; }
       kap.appendChild(altBas('ÂLİM GÖRÜŞLERİ', M.size));
       if (Q.length) {
         kap.appendChild(el('div', 'kd-alt-et', 'Seçtiğin alıntılar'));
         Q.forEach((q) => kap.appendChild(alintiKarti(q)));
-        if (new Set(Q.map((q) => q.alim)).size > 1) { // karşılaştırma tablosu (seçilen alıntılardan)
+        if (new Set(Q.filter((q) => q.alim).map((q) => q.alim)).size > 1) { // karşılaştırma tablosu (seçilen alıntılardan)
           kap.appendChild(el('div', 'kd-alt-et', 'Görüş karşılaştırması'));
           const tw = el('div', 'kd-tablo-kap'); const tb = el('table', 'kd-tablo');
           const th = el('tr'); th.appendChild(el('th', '', 'Âlim')); th.appendChild(el('th', '', 'Seçilen görüş')); tb.appendChild(th);
-          const grup = new Map(); Q.forEach((q) => { if (!grup.has(q.alim)) grup.set(q.alim, []); grup.get(q.alim).push(q); });
+          const grup = new Map(); Q.filter((q) => q.alim).forEach((q) => { if (!grup.has(q.alim)) grup.set(q.alim, []); grup.get(q.alim).push(q); });
           grup.forEach((l, alim) => { const tr = el('tr'); tr.appendChild(el('td', 'kd-td-alim', H().alimAd ? H().alimAd(alim) : alim)); const td = el('td'); l.forEach((q) => td.appendChild(el('div', 'kd-td-metin', kisalt(q.sel, 220)))); tr.appendChild(td); tb.appendChild(tr); });
           tw.appendChild(tb); kap.appendChild(tw);
         }
@@ -287,7 +313,7 @@
           const KIS = 650; const t = el('div', 'kd-tef-metin', kisalt(gg.metin, KIS)); bl.appendChild(t);
           const is = el('div', 'kd-arac');
           if (gg.metin.length > KIS) { const dd = el('button', 'kd-mini', 'Tamamı'); dd.onclick = () => { t.textContent = gg.metin; dd.remove(); }; is.appendChild(dd); }
-          const sb = el('button', 'kd-mini kd-mini-vurgu', '✂ Alıntı seç'); sb.onclick = () => secimPaneli(blok, alim, gg.s, gg.a0, kun, gg.metin); is.appendChild(sb);
+          const sb = el('button', 'kd-mini kd-mini-vurgu', '✂ Alıntı seç'); sb.onclick = () => secimPaneli(blok, { tur: 'tefsir', alim, s: gg.s, a: gg.a0, et: (H().alimAd ? H().alimAd(alim) : alim) + ' · ' + kun }, gg.metin); is.appendChild(sb);
           bl.appendChild(is); ic.appendChild(bl);
         });
         r.appendChild(ic); liste.appendChild(r);
@@ -316,10 +342,12 @@
         kos(ayetler).forEach((r) => { KA().tersBul(r.s, r.a, r.b).forEach((h) => { const an = h.url + '#' + h.pi; const o = toplu.get(an); if (o) h.ayetler.forEach((z) => o.ayetler.add(z)); else toplu.set(an, { url: h.url, kad: h.kad, pi: h.pi, ayetler: new Set(h.ayetler), sure: r.s }); }); });
         otomatik = [...toplu.values()].filter((h) => !pinli.some((p) => p.url === h.url && p.pi === h.pi)).sort((x, y) => y.ayetler.size - x.ayetler.size || x.kad.localeCompare(y.kad, 'tr') || x.pi - y.pi);
       } catch (e) {}
-      kap.appendChild(altBas('KİTAPLARDAN', pinli.length + mak.length + otomatik.length));
-      pinli.forEach((r) => kap.appendChild(KA().refKarti(r, [{ t: '✕ Bloktan çıkar', f: () => { delete r.dbl; degis(); ciz(); } }])));
+      const KQ = D.alintilar.filter((q) => q.blok === blok.id && q.tur === 'kitap');
+      kap.appendChild(altBas('KİTAPLARDAN', pinli.length + mak.length + otomatik.length + KQ.length));
+      if (KQ.length) { kap.appendChild(el('div', 'kd-alt-et', 'Seçtiğin alıntılar')); KQ.forEach((q) => kap.appendChild(alintiKarti(q))); }
+      pinli.forEach((r) => { const isl = [{ t: '✕ Bloktan çıkar', f: () => { delete r.dbl; degis(); ciz(); } }]; if (!r.serbest && r.url && r.pi !== undefined) isl.unshift({ t: '✂ Alıntı seç', sinif: 'kb-mini-vurgu', f: () => kitapAlinti(blok, r) }); kap.appendChild(KA().refKarti(r, isl)); });
       mak.forEach((r) => kap.appendChild(makaleKarti(r, [{ t: '✕ Bloktan çıkar', f: () => { delete r.dbl; degis(); ciz(); } }])));
-      if (!pinli.length && !mak.length && !otomatik.length) { kap.appendChild(el('div', 'kut-yardim', 'Bu âyetlere atıf yapan kitap paragrafı bulunamadı. (Kitaplar Kütüphane’de açılıp dizinlenince burada görünür.)')); return; }
+      if (!pinli.length && !mak.length && !otomatik.length && !KQ.length) { kap.appendChild(el('div', 'kut-yardim', 'Bu âyetlere atıf yapan kitap paragrafı bulunamadı. (Kitaplar Kütüphane’de açılıp dizinlenince burada görünür.)')); return; }
       if (otomatik.length) {
         kap.appendChild(el('div', 'kd-alt-et', 'Öneriler · âyetlere atıf yapan paragraflar'));
         const kutu = el('div', 'kd-oneri'); kap.appendChild(kutu);
@@ -331,7 +359,7 @@
             const v = await KA().kitapYukle(h.url).catch(() => null); if (!v) continue;
             const p = v.ayr.paras[h.pi]; if (!p) continue;
             const ref = KA().refYap(h.url, h.kad, v.ayr, h.pi);
-            const c = KA().refKarti(ref, [{ t: '📌 Bloğa al', sinif: 'kb-mini-vurgu', f: (b) => { k.kitapRefs = k.kitapRefs || []; if (!k.kitapRefs.some((z) => z.url === ref.url && z.pi === ref.pi && !z.sel)) { ref.dbl = blok.id; k.kitapRefs.push(ref); degis(); } ciz(); } }], [...h.ayetler].sort((a, b) => a - b).map((a) => h.sure + ':' + a).slice(0, 4).join(', '));
+            const c = KA().refKarti(ref, [{ t: '✂ Alıntı seç', sinif: 'kb-mini-vurgu', f: () => kitapAlinti(blok, ref) }, { t: '📌 Bloğa al', f: (b) => { k.kitapRefs = k.kitapRefs || []; if (!k.kitapRefs.some((z) => z.url === ref.url && z.pi === ref.pi && !z.sel)) { ref.dbl = blok.id; k.kitapRefs.push(ref); degis(); } ciz(); } }], [...h.ayetler].sort((a, b) => a - b).map((a) => h.sure + ':' + a).slice(0, 4).join(', '));
             const oz = c.querySelector('.kb-ozet'); if (oz) oz.textContent = kisalt(p.t, 340); else { const d = el('div', 'kb-ozet', kisalt(p.t, 340)); c.querySelector('.kb-kart-ana').appendChild(d); }
             kutu.appendChild(c);
           }
@@ -341,6 +369,53 @@
         dahaB.onclick = () => yukle(5); kap.appendChild(dahaB);
         await yukle(4);
       }
+    }
+
+    async function kitapAlinti(blok, ref) {
+      const v = await KA().kitapYukle(ref.url).catch(() => null); if (!v) { toast('Kitap açılamadı.'); return; }
+      const P = v.ayr.paras; const par = [];
+      for (let i = Math.max(0, ref.pi - 2); i <= Math.min(P.length - 1, ref.pi + 2); i++) if (P[i].k === 'p') par.push(P[i].t);
+      secimPaneli(blok, { tur: 'kitap', kad: ref.kad, yol: ref.yol || '', url: ref.url, pi: ref.pi, et: '📘 ' + ref.kad + (ref.yol ? ' · ' + ref.yol : '') }, par.join('\n\n'));
+    }
+    // ── Kavram makaleleri (ayete bağlı maddeler + konu adıyla eşleşenler) ──
+    const kkFold = (t) => { try { return KA().fold(t); } catch (e) { return String(t).toLocaleLowerCase('tr'); } };
+    async function makaleIndex() { const KK = window.KavramKutuphanesi; if (!KK || !KK.indexYukle) return null; try { return await KK.indexYukle(); } catch (e) { return null; } }
+    const mKaynak = (idx, m) => { const z = (idx.kaynaklar || []).find((y) => y.id === m.k); return z ? z.ad : m.k; };
+    const mAyet = (m) => m.s ? sureAd(m.s) + ' ' + m.s + (m.a ? ':' + m.a + (m.z && m.z !== m.a ? '–' + m.z : '') : '') : '';
+    function makaleMaddeKarti(idx, blok, m) {
+      const c = el('div', 'kd-alinti kd-makale'); c.appendChild(el('div', 'kd-alinti-et', '📰 ' + mKaynak(idx, m) + (mAyet(m) ? ' · ' + mAyet(m) : '')));
+      c.appendChild(el('div', 'kd-mad-b', m.b));
+      const is = el('div', 'kd-arac');
+      const a = el('button', 'kd-mini', 'Makaleyi aç ›'); a.onclick = () => window.KavramKutuphanesi.oku(m); is.appendChild(a);
+      const b = el('button', 'kd-mini kd-mini-vurgu', '✂ Alıntı seç');
+      b.onclick = async () => { try { let t = await window.KavramKutuphanesi._ic.metinYukle(m); t = String(t).split('@@DIPNOTLAR@@')[0]; secimPaneli(blok, { tur: 'makale', kad: m.b, yol: mAyet(m), mid: m.i, et: '📰 ' + m.b + ' · ' + mKaynak(idx, m) }, t, (k.kelimeler && k.kelimeler[0]) || ''); } catch (e) { toast('Makale metni yüklenemedi.'); } };
+      is.appendChild(b); c.appendChild(is); return c;
+    }
+    function maddeListe(kap, idx, blok, liste) {
+      const kutu = el('div', 'kd-oneri'); kap.appendChild(kutu); let n = 0;
+      const daha = el('button', 'kd-mini', '');
+      const goster = (k2) => { liste.slice(n, n + k2).forEach((m) => kutu.appendChild(makaleMaddeKarti(idx, blok, m))); n = Math.min(liste.length, n + k2); daha.textContent = '＋ daha fazla (' + (liste.length - n) + ' kaldı)'; daha.style.display = n < liste.length ? '' : 'none'; };
+      daha.onclick = () => goster(8); kap.appendChild(daha); goster(6);
+    }
+    async function makaleBolumu(kap, blok, ayetler) {
+      kap.innerHTML = ''; const idx = await makaleIndex(); if (!idx) return;
+      const set = ayetler.map((x) => H().parca(x));
+      const es = idx.maddeler.filter((m) => m.s && set.some(([s, a]) => s === m.s && a >= (m.a || 1) && a <= (m.z || m.a || 9999)));
+      const MQ = D.alintilar.filter((q) => q.blok === blok.id && q.tur === 'makale');
+      if (!es.length && !MQ.length) return;
+      kap.appendChild(altBas('KAVRAM MAKALELERİNDEN', es.length + MQ.length));
+      if (MQ.length) { kap.appendChild(el('div', 'kd-alt-et', 'Seçtiğin alıntılar')); MQ.forEach((q) => kap.appendChild(alintiKarti(q))); }
+      if (es.length) { kap.appendChild(el('div', 'kd-alt-et', 'Bu âyetlere bağlı makaleler')); maddeListe(kap, idx, blok, es); }
+    }
+    async function konuMakale(kap) {
+      kap.innerHTML = ''; const idx = await makaleIndex(); if (!idx) return;
+      const kw = [...new Set([...(k.kelimeler || []), String(D.baslik || '').replace(/\*/g, ''), k.ad].map((x) => kkFold(String(x || '').trim())).filter((x) => x.length >= 3))];
+      const es = idx.maddeler.filter((m) => { const f = ' ' + (m._f || kkFold(m.b)).replace(/[^a-z0-9]+/g, ' ') + ' '; return kw.some((w) => f.includes(' ' + w.replace(/[^a-z0-9]+/g, ' ').trim() + ' ')); });
+      if (!es.length) return;
+      const blok = D.bolumler.find((b) => b.tip === 'blok'); if (!blok) return;
+      kap.appendChild(altBas('KONU ADIYLA EŞLEŞEN MAKALELER', es.length));
+      kap.appendChild(el('div', 'kd-ipucu', 'Alıntıyı ilk bloğa ekler; sonra ✏️ Düzenle ile taşıyabilirsin.'));
+      maddeListe(kap, idx, blok, es);
     }
 
     // ── Düzenleme işlemleri ──
@@ -392,6 +467,7 @@
       if (ayetler.length) {
         const a1 = el('div', 'kd-bolum'); sec.appendChild(a1); tembel(a1, (kap) => alimBolumu(kap, blok, ayetler));
         const a2 = el('div', 'kd-bolum'); sec.appendChild(a2); tembel(a2, (kap) => kitapBolumu(kap, blok, ayetler));
+        const a3 = el('div', 'kd-bolum'); sec.appendChild(a3); tembel(a3, (kap) => makaleBolumu(kap, blok, ayetler));
       }
       w.appendChild(sec);
     }
@@ -429,6 +505,7 @@
         const ek = el('div', 'kd-ekle-satir');
         const b1 = el('button', 'kd-btn', '＋ Blok ekle'); b1.onclick = blokEkle; const b2 = el('button', 'kd-btn', '＋ Kutu ekle'); b2.onclick = kutuEkle; ek.appendChild(b1); ek.appendChild(b2); w.appendChild(ek);
       }
+      if (D.bolumler.some((b) => b.tip === 'blok')) { const gk = el('section', 'kd-bolum kd-genel'); w.appendChild(gk); tembel(gk, (kap) => konuMakale(kap)); }
       atanmamis(w);
       w.appendChild(el('div', 'kd-son', '— ' + (D.baslik ? String(D.baslik).replace(/\*/g, '') : k.ad) + ' —'));
       g.scrollTop = sk;

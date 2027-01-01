@@ -3364,3 +3364,8 @@ body.ana-acik .bottom-nav{display:none}
 .kd-sec-ov .kb-panel{display:flex}
 .kd-sec-metin{white-space:pre-wrap;font-size:calc(17px*var(--kd-fs));line-height:1.8;margin:10px 0;-webkit-user-select:text;user-select:text;background:var(--kd-kart);border:1px solid var(--kd-kenar);border-radius:14px;padding:14px}
 .kd-sec-bar{display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 10px);border-top:1px solid var(--kd-kenar);background:var(--kd-bg)}
+.kd-kitap{background:#e8ecf5;border-left-color:#5b6fb0}.kd-kitap .kd-alinti-t{color:#33437a}
+.kd-mad-b{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:calc(17px*var(--kd-fs));margin:2px 0 4px;color:var(--kd-ink)}
+.kd-sec-ara{width:100%;box-sizing:border-box;margin:10px 0 2px;padding:10px 14px;border:1px solid var(--kd-kenar);border-radius:999px;background:var(--kd-kart);color:var(--kd-ink);font-family:inherit;font-size:15px}
+.kd-sec-p{margin:0 0 12px;line-height:1.75}
+.kd-genel{margin:6px 0 24px;padding-top:6px;border-top:1px dashed var(--kd-kenar)}
