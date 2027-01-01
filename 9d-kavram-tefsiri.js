@@ -113,7 +113,7 @@
     const bas = el('div'); bas.appendChild(el('div', 'kv-hub-baslik', '🧩 Kavram Tefsiri')); bas.appendChild(el('div', 'kv-hub-alt', 'Bir konuyu âyet, hadis, tefsir ve kitap pasajlarıyla topla; kendi tefsirini yaz.'));
     ust.appendChild(bas); const yeni = el('button', 'kv-btn kv-btn-vurgu', '＋ Yeni'); yeni.onclick = () => yeniKavramFormu(); ust.appendChild(yeni); wrap.appendChild(ust);
     const mk = el('button', 'kv-btn', '📚 Kavram makaleleri'); mk.onclick = () => window.KavramKutuphanesi && window.KavramKutuphanesi.ac(); wrap.appendChild(mk);
-    if (window.KonuDosya) { const hd = el('button', 'kv-btn kv-btn-vurgu', '📑 Hûd Kavmi — Konu Dosyası (pilot)'); hd.onclick = () => window.KonuDosya.hudAc(); wrap.appendChild(hd); }
+    if (window.KonuDosya) { const hd = el('button', 'kv-btn kv-btn-vurgu', '📑 Konu Dosyaları'); hd.onclick = () => window.KonuDosya.hub(); wrap.appendChild(hd); }
     const ara = el('input', 'kb-input'); ara.placeholder = '🔍 Kavramlarda ara…'; ara.value = hubArama; wrap.appendChild(ara);
     const kutu = el('div', 'kv-grid'); wrap.appendChild(kutu);
     const durum = el('div', 'kv-senkron', durumYazisi); durum.id = 'kv-senkron'; wrap.appendChild(durum);

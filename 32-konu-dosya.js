@@ -456,5 +456,29 @@
     ac(k.id);
   }
 
-  window.KonuDosya = { ac, hudAc, _dosyaKur: dosyaKur };
+  // ── Yeni konu dosyası / liste ───────────────────────────────
+  function yeni() {
+    if (!KV() || !H().ayetCoz) { toast('Kavram modülü yüklenmedi.'); return; }
+    soru('Konu dosyası adı (ör. Sâlih Kavmi, Yûsuf Kıssası):', '', (ad) => {
+      ad = String(ad || '').trim(); if (!ad) return;
+      soru('Âyetler (ör. 7:73-79, 11:61-68, 26:141-159). Boş bırakıp sonra ✏️ Düzenle ile de ekleyebilirsin:', '', (v) => {
+        const l = String(v || '').trim() ? H().ayetCoz(v) : [];
+        if (String(v || '').trim() && !l.length) { toast('Geçerli âyet bulunamadı.'); return; }
+        const k = KV().yeniKavram(ad, '📑'); k.kelimeler = [ad];
+        const genel = k.basliklar.find((b) => b.id === 'genel') || k.basliklar[0]; if (genel) genel.ayetler = l.slice();
+        dosyaKur(k); KV().kaydet(k); ac(k.id);
+        if (!l.length) toast('Boş dosya açıldı: ✏️ Düzenle → ＋ Blok ekle');
+      });
+    });
+  }
+  function hub() {
+    if (!KV() || !H().menuAc) { toast('Kavram modülü yüklenmedi.'); return; }
+    const liste = KV().canli().filter((k) => k.dosya && k.dosya.v === 1);
+    const ogeler = liste.map((k) => ({ t: '📑 ' + kisalt(String(k.dosya.baslik || k.ad).replace(/\*/g, ''), 34), f: () => ac(k.id) }));
+    if (!liste.some((k) => k.id === 'kv-hud-kavmi')) ogeler.push({ t: '🏜️ Hûd Kavmi (pilot)', f: hudAc });
+    ogeler.push({ t: '＋ Yeni konu dosyası', f: yeni });
+    H().menuAc('📑 Konu Dosyaları', ogeler);
+  }
+
+  window.KonuDosya = { ac, hudAc, yeni, hub, _dosyaKur: dosyaKur };
 })();
