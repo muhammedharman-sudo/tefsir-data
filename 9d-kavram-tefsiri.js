@@ -113,6 +113,7 @@
     const bas = el('div'); bas.appendChild(el('div', 'kv-hub-baslik', '🧩 Kavram Tefsiri')); bas.appendChild(el('div', 'kv-hub-alt', 'Bir konuyu âyet, hadis, tefsir ve kitap pasajlarıyla topla; kendi tefsirini yaz.'));
     ust.appendChild(bas); const yeni = el('button', 'kv-btn kv-btn-vurgu', '＋ Yeni'); yeni.onclick = () => yeniKavramFormu(); ust.appendChild(yeni); wrap.appendChild(ust);
     const mk = el('button', 'kv-btn', '📚 Kavram makaleleri'); mk.onclick = () => window.KavramKutuphanesi && window.KavramKutuphanesi.ac(); wrap.appendChild(mk);
+    if (window.KonuDosya) { const hd = el('button', 'kv-btn kv-btn-vurgu', '📑 Hûd Kavmi — Konu Dosyası (pilot)'); hd.onclick = () => window.KonuDosya.hudAc(); wrap.appendChild(hd); }
     const ara = el('input', 'kb-input'); ara.placeholder = '🔍 Kavramlarda ara…'; ara.value = hubArama; wrap.appendChild(ara);
     const kutu = el('div', 'kv-grid'); wrap.appendChild(kutu);
     const durum = el('div', 'kv-senkron', durumYazisi); durum.id = 'kv-senkron'; wrap.appendChild(durum);
@@ -245,6 +246,7 @@
     const gec = (x) => { if (ESKI_SEKME[x]) { alt[ESKI_SEKME[x]] = x; sek = ESKI_SEKME[x]; } else sek = x; };
     gec(sekme || 'ozet');
     const okuB = el('button', 'kb-mini', '📕 Kitap gibi oku'); okuB.onclick = () => okuAc(k); S.ek.appendChild(okuB);
+    const kdB = el('button', 'kb-mini', '📑 Konu Dosyası'); kdB.onclick = () => { if (window.KonuDosya) window.KonuDosya.ac(k.id); else toast('Konu Dosyası yüklenmedi.'); }; S.ek.appendChild(kdB);
     const kapak = el('div', 'kv-kapak'); g.appendChild(kapak);
     const tabs = el('div', 'kv-sekmeler'); g.appendChild(tabs); const govde = el('div', 'kv-govde'); g.appendChild(govde);
     const fab = el('button', 'kv-fab', '＋'); fab.style.display = 'none'; S.ov.appendChild(fab);
@@ -1018,6 +1020,6 @@
 
   // ── Bağlantılar ─────────────────────────────────────────────
   window.temalarEkraniRender = function () { hub(); senkron(true); };
-  window.KutKavram = { secimEkle, hub, kavramAc, kokTara, kokAra, kokIndeksi, canli, yeniKavram, kaydet, senkron, tumAyetler, belgeUret, _durum: () => D };
+  window.KutKavram = { _h: { tefsirMetinleri, tefsirHazirla, kaynaklarBekle, ayetMetni, alimAd, ayetAd, ayetCoz, ayetAc, parca, key2, sirala, nuzulSirala, mealYaz, dnGizli, menuAc, soru, arSade, sureAd }, secimEkle, hub, kavramAc, kokTara, kokAra, kokIndeksi, canli, yeniKavram, kaydet, senkron, tumAyetler, belgeUret, _durum: () => D };
   gocEt();
 })();
