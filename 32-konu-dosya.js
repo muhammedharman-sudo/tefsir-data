@@ -82,7 +82,7 @@
     if (gecici) { if (opts.baslik) D.baslik = opts.baslik; if (opts.alt) D.alt = opts.alt; if (opts.blokBaslik && D.bolumler[0]) D.bolumler[0].baslik = opts.blokBaslik; }
     const S = KA().sayfa('📑 Konu Dosyası', true); S.ov.classList.add('kd-ov');
     const g = S.govde; g.classList.add('kd-root');
-    const ctx = { k, D, duzen: false, io: null, TC: {}, hazir: null, acikAlim: new Set(), fs: Math.min(1.5, Math.max(0.85, +lsOku('kd_fs', 1) || 1)) };
+    const ctx = { k, D, duzen: false, io: null, TC: {}, hazir: null, acikAlim: new Set(), bolAcik: new Set(), secAlim: {}, fs: Math.min(1.5, Math.max(0.85, +lsOku('kd_fs', 1) || 1)) };
     const degis = () => { if (!gecici) KV().kaydet(k); };
     const kapaliTum = lsOku('kd_kapali', {}); const kapali = new Set(kapaliTum[k.id] || []);
     const kapaliYaz = () => { kapaliTum[k.id] = [...kapali]; lsYaz('kd_kapali', kapaliTum); };
@@ -112,9 +112,22 @@
     const yukari = el('button', 'kd-yz-b kd-yz-yukari', '↑'); yukari.onclick = () => g.scrollTo({ top: 0, behavior: 'smooth' });
     yuzen.appendChild(kucult); yuzen.appendChild(buyut); yuzen.appendChild(yukari); S.ov.appendChild(yuzen); fsUyg();
 
+    // Bölüm başlığı (ÂLİM GÖRÜŞLERİ / KİTAPLARDAN / MAKALELER) açılır-kapanır olur; KAPALI başlar.
+    // Kullanıcının seçtiği alıntılar (.kd-qgrup) kapalıyken de görünür kalır.
+    function sarmala(kap, key) {
+      const bas = kap.querySelector(':scope > .kd-alt-bas'); if (!bas) return;
+      const qg = kap.querySelector(':scope > .kd-qgrup');
+      const ic = el('div', 'kd-bol-ic'); [...kap.children].forEach((c) => { if (c !== bas && c !== qg && c !== ic) ic.appendChild(c); });
+      if (!ic.children.length) return;
+      kap.appendChild(ic);
+      const ok = el('span', 'kd-bol-ok'); bas.appendChild(ok); bas.classList.add('kd-alt-tik');
+      const goster = () => { const a = ctx.bolAcik.has(key); ic.hidden = !a; ok.textContent = a ? '▾ kapat' : '▸ aç'; };
+      bas.onclick = () => { if (ctx.bolAcik.has(key)) ctx.bolAcik.delete(key); else ctx.bolAcik.add(key); goster(); };
+      goster();
+    }
     function tembel(kap, yap) {
       const ph = el('div', 'kd-yukleniyor', '…'); kap.appendChild(ph);
-      kap._yap = () => { kap._yap = null; ph.remove(); Promise.resolve().then(() => yap(kap)).catch((e) => { kap.appendChild(el('div', 'kut-yardim', 'Yüklenemedi: ' + (e && e.message ? e.message : e))); }); };
+      kap._yap = () => { kap._yap = null; ph.remove(); Promise.resolve().then(() => yap(kap)).then(() => { if (kap._sar) sarmala(kap, kap._sar); }).catch((e) => { kap.appendChild(el('div', 'kut-yardim', 'Yüklenemedi: ' + (e && e.message ? e.message : e))); }); };
       if (ctx.io) ctx.io.observe(kap); else kap._yap();
     }
 
@@ -226,14 +239,27 @@
       const c = el('blockquote', 'kd-alinti' + (q.tur === 'makale' ? ' kd-makale' : q.tur === 'kitap' ? ' kd-kitap' : ''));
       c.appendChild(el('div', 'kd-alinti-et', qEt(q)));
       c.appendChild(el('div', 'kd-alinti-t', '“' + q.sel + '”'));
+      const is = el('div', 'kd-arac');
+      const du = el('button', 'kd-mini', '✎ Düzenle'); du.onclick = () => alintiDuzenle(q); is.appendChild(du);
       const x = el('button', 'kd-mini kd-sil', '✕ Çıkar'); x.onclick = () => onay('Bu alıntı çıkarılsın mı?', () => { D.alintilar = D.alintilar.filter((y) => y.id !== q.id); degis(); ciz(); }, 'Çıkar');
-      c.appendChild(x); return c;
+      is.appendChild(x); c.appendChild(is); return c;
+    }
+    // Kendi alıntını düzenle (kaynak kitaptaki metne dokunulmaz; yalnız senin seçtiğin alıntı değişir, ilk hali q.orj'de saklanır)
+    function alintiDuzenle(q) {
+      const P = KA().sayfa('✎ Alıntıyı düzenle', true); P.ov.classList.add('kd-ov', 'kd-sec-ov');
+      P.govde.appendChild(el('div', 'kd-etk kd-etk-bakir', qEt(q)));
+      const ta = document.createElement('textarea'); ta.className = 'ks-girdi ks-alan'; ta.rows = 14; ta.value = q.sel; P.govde.appendChild(ta);
+      P.govde.appendChild(el('div', 'kd-ipucu', 'Alıntının fazlasını/eksiğini düzeltebilirsin. İlk hâli saklanır; kaynak metin değişmez.'));
+      const bar = el('div', 'kd-sec-bar'); const kb = el('button', 'kd-btn kd-btn-vurgu', '💾 Kaydet');
+      kb.onclick = () => { const t = ta.value.trim(); if (!t) { toast('Alıntı boş olamaz.'); return; } if (t !== q.sel) { if (q.orj === undefined) q.orj = q.sel; q.sel = t; q.dz = Date.now(); degis(); } P.kapat(); ciz(); };
+      bar.appendChild(kb); if (q.orj !== undefined && q.orj !== q.sel) { const gb = el('button', 'kd-btn', '↩ İlk hâline dön'); gb.onclick = () => { ta.value = q.orj; }; bar.appendChild(gb); }
+      P.ov.querySelector('.kb-panel').appendChild(bar);
     }
     function alintiEkleyici(blok, bilgi, P) {
       return (t) => { t = String(t || '').trim(); if (!t) { toast('Önce metinden bir yer seç.'); return false; }
         const q = { id: yeniId('aq'), blok: blok.id, sel: t, ts: Date.now() };
         ['tur', 'alim', 's', 'a', 'kad', 'yol', 'url', 'pi', 'mid'].forEach((f) => { if (bilgi[f] !== undefined) q[f] = bilgi[f]; });
-        D.alintilar.push(q); degis(); P.kapat(); toast('Alıntı eklendi.'); ciz(); return true; };
+        D.alintilar.push(q); ctx.bolAcik.add(blok.id + '|' + (q.tur === 'kitap' ? 'kitap' : q.tur === 'makale' ? 'makale' : 'alim')); degis(); P.kapat(); toast('Alıntı eklendi.'); ciz(); return true; };
     }
     // Kitap için: âyetin geçtiği KONU (başlık bölümü) açılır; üst konulara ve kitabın tamamına genişletilebilir.
     function kapsamlar(ayr, pi) {
@@ -329,52 +355,56 @@
       if (!M.size && !Q.length) { kap.appendChild(altBas('ÂLİM GÖRÜŞLERİ', 0)); kap.appendChild(el('div', 'kut-yardim', 'Bu âyetler için yüklü tefsirlerde yorum bulunamadı.')); return; }
       kap.appendChild(altBas('ÂLİM GÖRÜŞLERİ', M.size));
       if (Q.length) {
-        kap.appendChild(el('div', 'kd-alt-et', 'Seçtiğin alıntılar'));
-        Q.forEach((q) => kap.appendChild(alintiKarti(q)));
+        const qg = el('div', 'kd-qgrup'); kap.appendChild(qg);
+        qg.appendChild(el('div', 'kd-alt-et', 'Seçtiğin alıntılar'));
+        Q.forEach((q) => qg.appendChild(alintiKarti(q)));
         if (new Set(Q.filter((q) => q.alim).map((q) => q.alim)).size > 1) { // karşılaştırma tablosu (seçilen alıntılardan)
-          kap.appendChild(el('div', 'kd-alt-et', 'Görüş karşılaştırması'));
+          qg.appendChild(el('div', 'kd-alt-et', 'Görüş karşılaştırması'));
           const tw = el('div', 'kd-tablo-kap'); const tb = el('table', 'kd-tablo');
           const th = el('tr'); th.appendChild(el('th', '', 'Âlim')); th.appendChild(el('th', '', 'Seçilen görüş')); tb.appendChild(th);
           const grup = new Map(); Q.filter((q) => q.alim).forEach((q) => { if (!grup.has(q.alim)) grup.set(q.alim, []); grup.get(q.alim).push(q); });
           grup.forEach((l, alim) => { const tr = el('tr'); tr.appendChild(el('td', 'kd-td-alim', H().alimAd ? H().alimAd(alim) : alim)); const td = el('td'); l.forEach((q) => td.appendChild(el('div', 'kd-td-metin', kisalt(q.sel, 220)))); tr.appendChild(td); tb.appendChild(tr); });
-          tw.appendChild(tb); kap.appendChild(tw);
+          tw.appendChild(tb); qg.appendChild(tw);
         }
       }
       if (!M.size) return;
-      const satirlar = new Map();
-      if (ayetler.length > 1) { // âlim × âyet tablosu
-        kap.appendChild(el('div', 'kd-alt-et', 'Hangi âlim hangi âyeti yorumlamış?'));
-        const tw = el('div', 'kd-tablo-kap'); const tb = el('table', 'kd-tablo kd-tablo-ay'); const th = el('tr'); th.appendChild(el('th', '', ''));
-        const coklu = new Set(ayetler.map((x) => H().parca(x)[0])).size > 1;
-        ayetler.forEach((x) => { const [s, a] = H().parca(x); th.appendChild(el('th', '', coklu ? s + ':' + a : String(a))); }); tb.appendChild(th);
-        M.forEach((o, alim) => {
-          const tr = el('tr'); const td0 = el('td', 'kd-td-alim', H().alimAd ? H().alimAd(alim) : alim); tr.appendChild(td0);
-          ayetler.forEach((x) => { const [s, a] = H().parca(x); const var_ = [...o.og.values()].some((y) => y.s === s && y.ay.includes(a)); const td = el('td', 'kd-td-nokta' + (var_ ? ' var' : ''), var_ ? '●' : '·'); tr.appendChild(td); });
-          tr.onclick = () => { const r = satirlar.get(alim); if (r) { r.classList.add('acik'); ctx.acikAlim.add(blok.id + '|' + alim); r.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
-          tb.appendChild(tr);
-        });
-        tw.appendChild(tb); kap.appendChild(tw);
-      }
-      kap.appendChild(el('div', 'kd-alt-et', 'Tefsirlerden'));
-      const liste = el('div', 'kd-alimlar');
-      M.forEach((o, alim) => {
-        const r = el('div', 'kd-alim'); satirlar.set(alim, r); const ak = blok.id + '|' + alim; if (ctx.acikAlim.has(ak)) r.classList.add('acik');
-        const ust = el('button', 'kd-alim-ust'); try { if (window.AlimProfil) ust.appendChild(window.AlimProfil.avatar(alim, 24)); } catch (e) {}
-        ust.appendChild(el('span', 'kd-alim-ad', H().alimAd ? H().alimAd(alim) : alim)); ust.appendChild(el('span', 'kd-alim-say', o.og.size + ' bölüm')); ust.appendChild(el('span', 'kd-ok', '▾'));
-        ust.onclick = () => { const v = r.classList.toggle('acik'); if (v) ctx.acikAlim.add(ak); else ctx.acikAlim.delete(ak); }; r.appendChild(ust);
+      // âlim × âyet tablosu: noktaya dokun → o âlimin o âyetteki yorumu altta açılır; başka noktaya dokunursan o gelir
+      kap.appendChild(el('div', 'kd-alt-et', 'Hangi âlim hangi âyeti yorumlamış? Noktaya dokun.'));
+      const tw = el('div', 'kd-tablo-kap'); const tb = el('table', 'kd-tablo kd-tablo-ay'); const th = el('tr'); th.appendChild(el('th', '', ''));
+      const coklu = new Set(ayetler.map((x) => H().parca(x)[0])).size > 1;
+      ayetler.forEach((x) => { const [s2, a2] = H().parca(x); th.appendChild(el('th', '', coklu ? s2 + ':' + a2 : String(a2))); }); tb.appendChild(th);
+      const hucre = new Map(); const det = el('div', 'kd-alim-det');
+      const gorus = (o, s2, a2) => [...o.og.values()].filter((y) => y.s === s2 && y.ay.includes(a2));
+      function goster() {
+        hucre.forEach((td, kk) => td.classList.toggle('sec', ctx.secAlim[blok.id] === kk));
+        det.innerHTML = ''; const sc = ctx.secAlim[blok.id]; if (!sc) return;
+        const [alim, x] = sc.split('§'); const o = M.get(alim); if (!o) return; const [s2, a2] = H().parca(x);
+        const kart = el('div', 'kd-alim acik kd-alim-sec'); const ust = el('div', 'kd-alim-ust');
+        try { if (window.AlimProfil) ust.appendChild(window.AlimProfil.avatar(alim, 24)); } catch (e) {}
+        ust.appendChild(el('span', 'kd-alim-ad', (H().alimAd ? H().alimAd(alim) : alim) + ' · ' + sureAd(s2) + ' ' + s2 + ':' + a2));
+        const kp = el('button', 'kd-mini', '✕'); kp.onclick = () => { delete ctx.secAlim[blok.id]; goster(); }; ust.appendChild(kp); kart.appendChild(ust);
         const ic = el('div', 'kd-alim-ic');
-        o.og.forEach((gg) => {
+        gorus(o, s2, a2).forEach((gg) => {
           const kun = gg.ay.length > 1 ? sureAd(gg.s) + ' ' + gg.s + ':' + Math.min(...gg.ay) + '–' + Math.max(...gg.ay) : sureAd(gg.s) + ' ' + gg.s + ':' + gg.ay[0];
           const bl = el('div', 'kd-tef'); bl.appendChild(el('div', 'kd-tef-kun', kun));
-          const KIS = 650; const t = el('div', 'kd-tef-metin', kisalt(gg.metin, KIS)); bl.appendChild(t);
+          const KIS = 900; const t = el('div', 'kd-tef-metin', kisalt(gg.metin, KIS)); bl.appendChild(t);
           const is = el('div', 'kd-arac');
           if (gg.metin.length > KIS) { const dd = el('button', 'kd-mini', 'Tamamı'); dd.onclick = () => { t.textContent = gg.metin; dd.remove(); }; is.appendChild(dd); }
           const sb = el('button', 'kd-mini kd-mini-vurgu', '✂ Alıntı seç'); sb.onclick = () => secimPaneli(blok, { tur: 'tefsir', alim, s: gg.s, a: gg.a0, et: (H().alimAd ? H().alimAd(alim) : alim) + ' · ' + kun }, gg.metin); is.appendChild(sb);
           bl.appendChild(is); ic.appendChild(bl);
         });
-        r.appendChild(ic); liste.appendChild(r);
+        kart.appendChild(ic); det.appendChild(kart);
+      }
+      M.forEach((o, alim) => {
+        const tr = el('tr'); const td0 = el('td', 'kd-td-alim', H().alimAd ? H().alimAd(alim) : alim); tr.appendChild(td0);
+        const ilk = ayetler.find((x) => { const [s2, a2] = H().parca(x); return gorus(o, s2, a2).length; });
+        td0.onclick = () => { if (ilk) { ctx.secAlim[blok.id] = alim + '§' + ilk; goster(); det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } };
+        ayetler.forEach((x) => { const [s2, a2] = H().parca(x); const var_ = gorus(o, s2, a2).length > 0; const td = el('td', 'kd-td-nokta' + (var_ ? ' var' : ''), var_ ? '●' : '·');
+          if (var_) { const kk = alim + '§' + x; hucre.set(kk, td); td.onclick = () => { if (ctx.secAlim[blok.id] === kk) delete ctx.secAlim[blok.id]; else ctx.secAlim[blok.id] = kk; goster(); if (ctx.secAlim[blok.id]) det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }; }
+          tr.appendChild(td); });
+        tb.appendChild(tr);
       });
-      kap.appendChild(liste);
+      tw.appendChild(tb); kap.appendChild(tw); kap.appendChild(det); goster();
     }
 
     // ── Kitap / makale pasajları ──
@@ -400,7 +430,7 @@
       } catch (e) {}
       const KQ = D.alintilar.filter((q) => q.blok === blok.id && q.tur === 'kitap');
       kap.appendChild(altBas('KİTAPLARDAN', pinli.length + mak.length + otomatik.length + KQ.length));
-      if (KQ.length) { kap.appendChild(el('div', 'kd-alt-et', 'Seçtiğin alıntılar')); KQ.forEach((q) => kap.appendChild(alintiKarti(q))); }
+      if (KQ.length) { const qg = el('div', 'kd-qgrup'); kap.appendChild(qg); qg.appendChild(el('div', 'kd-alt-et', 'Seçtiğin alıntılar')); KQ.forEach((q) => qg.appendChild(alintiKarti(q))); }
       pinli.forEach((r) => { const isl = [{ t: '✕ Bloktan çıkar', f: () => { delete r.dbl; degis(); ciz(); } }]; if (!r.serbest && r.url && r.pi !== undefined) isl.unshift({ t: '✂ Alıntı seç', sinif: 'kb-mini-vurgu', f: () => kitapAlinti(blok, r) }); kap.appendChild(KA().refKarti(r, isl)); });
       mak.forEach((r) => kap.appendChild(makaleKarti(r, [{ t: '✕ Bloktan çıkar', f: () => { delete r.dbl; degis(); ciz(); } }])));
       if (!pinli.length && !mak.length && !otomatik.length && !KQ.length) { kap.appendChild(el('div', 'kut-yardim', 'Bu âyetlere atıf yapan kitap paragrafı bulunamadı. (Kitaplar Kütüphane’de açılıp dizinlenince burada görünür.)')); return; }
@@ -458,7 +488,7 @@
       const MQ = D.alintilar.filter((q) => q.blok === blok.id && q.tur === 'makale');
       if (!es.length && !MQ.length) return;
       kap.appendChild(altBas('KAVRAM MAKALELERİNDEN', es.length + MQ.length));
-      if (MQ.length) { kap.appendChild(el('div', 'kd-alt-et', 'Seçtiğin alıntılar')); MQ.forEach((q) => kap.appendChild(alintiKarti(q))); }
+      if (MQ.length) { const qg = el('div', 'kd-qgrup'); kap.appendChild(qg); qg.appendChild(el('div', 'kd-alt-et', 'Seçtiğin alıntılar')); MQ.forEach((q) => qg.appendChild(alintiKarti(q))); }
       if (es.length) { kap.appendChild(el('div', 'kd-alt-et', 'Bu âyetlere bağlı makaleler')); maddeListe(kap, idx, blok, es); }
     }
     async function konuMakale(kap) {
@@ -519,9 +549,9 @@
       const kartlar = D.kartlar.filter((z) => z.blok === blok.id);
       if (kartlar.length) { const kk = el('div', 'kd-kk-kap'); kk.appendChild(altBas('ANAHTAR KELİMELER', kartlar.length)); kartlar.forEach((z) => kk.appendChild(kelimeKarti(z))); sec.appendChild(kk); }
       if (ayetler.length) {
-        const a1 = el('div', 'kd-bolum'); sec.appendChild(a1); tembel(a1, (kap) => alimBolumu(kap, blok, ayetler));
-        const a2 = el('div', 'kd-bolum'); sec.appendChild(a2); tembel(a2, (kap) => kitapBolumu(kap, blok, ayetler));
-        const a3 = el('div', 'kd-bolum'); sec.appendChild(a3); tembel(a3, (kap) => makaleBolumu(kap, blok, ayetler));
+        const a1 = el('div', 'kd-bolum'); a1._sar = blok.id + '|alim'; sec.appendChild(a1); tembel(a1, (kap) => alimBolumu(kap, blok, ayetler));
+        const a2 = el('div', 'kd-bolum'); a2._sar = blok.id + '|kitap'; sec.appendChild(a2); tembel(a2, (kap) => kitapBolumu(kap, blok, ayetler));
+        const a3 = el('div', 'kd-bolum'); a3._sar = blok.id + '|makale'; sec.appendChild(a3); tembel(a3, (kap) => makaleBolumu(kap, blok, ayetler));
       }
       w.appendChild(sec);
     }
@@ -558,8 +588,9 @@
       if (ctx.duzen) {
         const ek = el('div', 'kd-ekle-satir');
         const b1 = el('button', 'kd-btn', '＋ Blok ekle'); b1.onclick = blokEkle; const b2 = el('button', 'kd-btn', '＋ Kutu ekle'); b2.onclick = kutuEkle; ek.appendChild(b1); ek.appendChild(b2); w.appendChild(ek);
+        if (!gecici) { const sb = el('button', 'kd-btn kd-sil', '🗑 Bu konu dosyasını sil'); sb.style.marginTop = '10px'; sb.onclick = () => dosyaSil(k, S); w.appendChild(sb); }
       }
-      if (D.bolumler.some((b) => b.tip === 'blok')) { const gk = el('section', 'kd-bolum kd-genel'); w.appendChild(gk); tembel(gk, (kap) => konuMakale(kap)); }
+      if (D.bolumler.some((b) => b.tip === 'blok')) { const gk = el('section', 'kd-bolum kd-genel'); gk._sar = 'genel|makale'; w.appendChild(gk); tembel(gk, (kap) => konuMakale(kap)); }
       atanmamis(w);
       w.appendChild(el('div', 'kd-son', '— ' + (D.baslik ? String(D.baslik).replace(/\*/g, '') : k.ad) + ' —'));
       g.scrollTop = sk;
@@ -602,12 +633,21 @@
       });
     });
   }
+  // Konu dosyası silme: (1) yalnız dosya katmanı (kavram, âyetler ve notlar kalır) (2) kavramla birlikte. İkisi de onaylıdır; kaynak kitap/tefsir metnine dokunulmaz.
+  function dosyaSil(kv, S) {
+    const ad = String((kv.dosya && kv.dosya.baslik) || kv.ad).replace(/\*/g, '');
+    H().menuAc('“' + kisalt(ad, 30) + '” nasıl silinsin?', [
+      { t: '🗑 Yalnız konu dosyasını sil (kavram kalır)', sil: true, f: () => onay('“' + ad + '” konu dosyası silinsin mi? Kavram ve âyetleri kalır; alıntılar, kırmızı kelimeler ve düzen gider.', () => { delete kv.dosya; KV().kaydet(kv); if (S && S.kapat) S.kapat(); toast('Konu dosyası silindi.'); }, 'Sil') },
+      { t: '🗑 Kavramla birlikte sil', sil: true, f: () => onay('“' + ad + '” kavramı ve konu dosyası silinsin mi? (Kaynak kitap ve notlara dokunulmaz.)', () => { kv.sil = true; KV().kaydet(kv); if (S && S.kapat) S.kapat(); toast('Silindi.'); }, 'Sil') },
+    ]);
+  }
   function hub() {
     if (!KV() || !H().menuAc) { toast('Kavram modülü yüklenmedi.'); return; }
     const liste = KV().canli().filter((k) => k.dosya && k.dosya.v === 1);
     const ogeler = liste.map((k) => ({ t: '📑 ' + kisalt(String(k.dosya.baslik || k.ad).replace(/\*/g, ''), 34), f: () => ac(k.id) }));
     if (!liste.some((k) => k.id === 'kv-hud-kavmi')) ogeler.push({ t: '🏜️ Hûd Kavmi (pilot)', f: hudAc });
     ogeler.push({ t: '＋ Yeni konu dosyası', f: yeni });
+    if (liste.length) ogeler.push({ t: '🗑 Konu dosyası sil…', sil: true, f: () => H().menuAc('Hangisi silinsin?', liste.map((k) => ({ t: '🗑 ' + kisalt(String(k.dosya.baslik || k.ad).replace(/\*/g, ''), 34), sil: true, f: () => dosyaSil(k, null) }))) });
     H().menuAc('📑 Konu Dosyaları', ogeler);
   }
 

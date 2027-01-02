@@ -16,8 +16,8 @@
     ['🧭', 'Âyet Atlası', 'Âyetin her şeyi', () => (window.Atlas ? Atlas.ac('ayet') : null)],
     ['🗂️', 'Konu Fihristi', 'Bölümlere göre', () => (window.Atlas ? Atlas.ac('fihrist') : null)],
     ['🪪', 'Sûre Kimliği', 'Mekkî · nüzûl · tema', () => (window.Atlas ? Atlas.ac('sure') : null)],
-    ['📜', 'Kıssa Atlası', 'Sûre sûre tüm kıssalar', () => (window.Atlas ? Atlas.ac('kissa') : null)],
-    ['📑', 'Konu Dosyaları', 'Hûd, Sâlih, kendi konuların', () => (window.KonuDosya ? KonuDosya.hub() : null)],
+    ['📜', 'Kıssa Atlası', 'Sûre sûre', () => (window.Atlas ? Atlas.ac('kissa') : null)],
+    ['📑', 'Konu Dosyaları', 'Kendi dosyaların', () => (window.KonuDosya ? KonuDosya.hub() : null)],
     ['⋯', 'Menü', 'Ayarlar · yedek', () => dahaFazlaAc()]
   ];
   function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
