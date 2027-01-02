@@ -73,15 +73,17 @@
   // ════════════════════════════════════════════════════════════
   //  SAYFA
   // ════════════════════════════════════════════════════════════
-  function ac(id) {
-    const k = KV() && KV().canli().find((x) => x.id === id);
+  function ac(id, opts) {
+    const gecici = !!(opts && opts.k);
+    const k = gecici ? opts.k : (KV() && KV().canli().find((x) => x.id === id));
     if (!k) { toast('Kavram bulunamadı.'); return; }
     if (!KA() || !H().parca) { toast('Gerekli modüller yüklenmedi.'); return; }
     const kur = dosyaKur(k); const D = kur.D;
+    if (gecici) { if (opts.baslik) D.baslik = opts.baslik; if (opts.alt) D.alt = opts.alt; if (opts.blokBaslik && D.bolumler[0]) D.bolumler[0].baslik = opts.blokBaslik; }
     const S = KA().sayfa('📑 Konu Dosyası', true); S.ov.classList.add('kd-ov');
     const g = S.govde; g.classList.add('kd-root');
     const ctx = { k, D, duzen: false, io: null, TC: {}, hazir: null, acikAlim: new Set(), fs: Math.min(1.5, Math.max(0.85, +lsOku('kd_fs', 1) || 1)) };
-    const degis = () => { KV().kaydet(k); };
+    const degis = () => { if (!gecici) KV().kaydet(k); };
     const kapaliTum = lsOku('kd_kapali', {}); const kapali = new Set(kapaliTum[k.id] || []);
     const kapaliYaz = () => { kapaliTum[k.id] = [...kapali]; lsYaz('kd_kapali', kapaliTum); };
 
@@ -98,7 +100,8 @@
 
     // Üst çubuk düğmeleri
     const duzB = el('button', 'kb-mini', '✏️ Düzenle'); duzB.onclick = () => { ctx.duzen = !ctx.duzen; duzB.textContent = ctx.duzen ? '✓ Bitti' : '✏️ Düzenle'; duzB.classList.toggle('kb-mini-vurgu', ctx.duzen); ciz(); };
-    S.ek.appendChild(duzB);
+    if (!gecici) S.ek.appendChild(duzB);
+    if (gecici && opts.dugmeler) opts.dugmeler.forEach((d) => { const b = el('button', 'kb-mini', d.t); b.onclick = () => d.f(S); S.ek.appendChild(b); });
     S.baslikEl.textContent = '📑 ' + kisalt(k.ad, 28);
 
     // Yüzen A− A+ ↑
@@ -146,7 +149,8 @@
         bloklar.forEach((b, i) => { const c = el('button', 'kd-ic-cip'); c.appendChild(el('b', '', roman(i + 1))); c.appendChild(document.createTextNode(' ' + kisalt(String(b.baslik).replace(/\*/g, ''), 26))); c.onclick = () => { const e = g.querySelector('[data-bl="' + b.id + '"]'); if (e) g.scrollTo({ top: e.offsetTop - 8, behavior: 'smooth' }); }; sat.appendChild(c); });
         ic.appendChild(sat); kap.appendChild(ic);
       }
-      kap.appendChild(el('div', 'kd-ipucu', 'İpucu: Arapça kelimeye dokununca kırmızı olur; 🔑 ile kelime kartına dönüşür. ✂ ile tefsirden istediğin yeri alıntılarsın.'));
+      if (opts && opts.ekKapak) { try { opts.ekKapak(kap, ctx); } catch (e) {} }
+      kap.appendChild(el('div', 'kd-ipucu', gecici ? 'Geçici görünüm: kırmızı kelime ve alıntılar kaydedilmez. Kalıcı olsun dersen 📑 Konu dosyası yap.' : 'İpucu: Arapça kelimeye dokununca kırmızı olur; 🔑 ile kelime kartına dönüşür. ✂ ile tefsirden istediğin yeri alıntılarsın.'));
       w.appendChild(kap);
     }
 
@@ -510,7 +514,7 @@
       w.appendChild(el('div', 'kd-son', '— ' + (D.baslik ? String(D.baslik).replace(/\*/g, '') : k.ad) + ' —'));
       g.scrollTop = sk;
     }
-    if (kur.degisti) { try { KV().kaydet(k); } catch (e) {} }
+    if (kur.degisti && !gecici) { try { KV().kaydet(k); } catch (e) {} }
     ciz();
     return ctx;
   }
@@ -557,5 +561,16 @@
     H().menuAc('📑 Konu Dosyaları', ogeler);
   }
 
-  window.KonuDosya = { ac, hudAc, yeni, hub, _dosyaKur: dosyaKur };
+  // Âyet Atlası: tek âyet için geçici (kaydedilmeyen) konu dosyası
+  function acAyet(s, a, opts) {
+    opts = opts || {}; const key = s + ':' + a;
+    const sr = (typeof SURELER !== 'undefined' && SURELER[s - 1]) || {};
+    const k = { id: 'gecici-ayet', ad: H().ayetAd(key), emoji: '📖', kelimeler: [], kitapRefs: [], makaleRefs: [], basliklar: [{ id: 'genel', ad: 'Genel', ayetler: [key] }] };
+    const alt = [sr.tip, sr.ayet ? sr.ayet + ' âyet' : '', sr.inis ? 'nüzûl sırası ' + sr.inis : '', sr.cuz ? 'cüz ' + sr.cuz : ''].filter(Boolean).join(' · ');
+    const dug = (opts.dugmeler || []).slice();
+    dug.push({ t: '📑 Konu dosyası yap', f: (S) => soru('Konu dosyası adı:', H().ayetAd(key), (ad) => { ad = String(ad || '').trim(); if (!ad) return; const kv = KV().yeniKavram(ad, '📑'); kv.kelimeler = [ad]; const g = kv.basliklar.find((b) => b.id === 'genel') || kv.basliklar[0]; g.ayetler = [key]; dosyaKur(kv); KV().kaydet(kv); if (S && S.kapat) S.kapat(); setTimeout(() => ac(kv.id), 160); }) });
+    return ac('gecici-ayet', { k, gecici: true, baslik: sr.isim ? sr.isim + ' *' + a + '. âyet*' : H().ayetAd(key), alt, blokBaslik: 'Âyet *ve görüşler*', dugmeler: dug, ekKapak: opts.ekKapak });
+  }
+
+  window.KonuDosya = { ac, hudAc, yeni, hub, acAyet, _dosyaKur: dosyaKur };
 })();

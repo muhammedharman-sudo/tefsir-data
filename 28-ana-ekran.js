@@ -13,6 +13,9 @@
     ['📝', 'Notlarım', 'Not ve vurgular', () => (window.Notlarim ? Notlarim.ac() : tabGec('notlar'))],
     ['✅', 'Okunanlar', 'İlerleme', () => tabGec('okunanlar')],
     ['🔍', 'Ara', 'Âyet ve kelime', () => tabGec('arama')],
+    ['🧭', 'Âyet Atlası', 'Âyetin her şeyi', () => (window.Atlas ? Atlas.ac('ayet') : null)],
+    ['🗂️', 'Konu Fihristi', 'Bölümlere göre', () => (window.Atlas ? Atlas.ac('fihrist') : null)],
+    ['🪪', 'Sûre Kimliği', 'Mekkî · nüzûl · tema', () => (window.Atlas ? Atlas.ac('sure') : null)],
     ['⋯', 'Menü', 'Ayarlar · yedek', () => dahaFazlaAc()]
   ];
   function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
