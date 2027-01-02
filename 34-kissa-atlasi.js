@@ -210,5 +210,5 @@
   }
 
   window.Atlas.sekmeEkle('kissa', '📜 Kıssa', (g) => sekme(g));
-  window.Kissa = { liste, sureIcin, tespit, ac: acTek, aralikMetni, ayetSay };
+  window.Kissa = { liste, sureIcin, tespit, ac: acTek, aralikMetni, ayetSay, _kel: () => FIG.reduce((a, F) => a.concat(F[4]), []) };
 })();

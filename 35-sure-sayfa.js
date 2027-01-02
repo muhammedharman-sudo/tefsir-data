@@ -72,6 +72,7 @@
         const ar = el('div', 'kd-arac ks-araclar');
         const ekle = (on, son) => { const t = inp; const b = t.selectionStart || 0, e = t.selectionEnd || 0; const sec = t.value.slice(b, e); t.value = t.value.slice(0, b) + on + sec + (son || '') + t.value.slice(e); t.focus(); t.selectionStart = b + on.length; t.selectionEnd = b + on.length + sec.length; v[a.k] = t.value; };
         [['## Başlık', () => ekle('\n## ')], ['• Madde', () => ekle('\n- ')], ['1. No', () => ekle('\n1. ')], ['> Alıntı', () => ekle('\n> ')], ['B', () => ekle('**', '**')], ['İ', () => ekle('*', '*')], ['▰ Vurgu', () => ekle('==', '==')], ['▦ Tablo', () => ekle('\nsütun 1 | sütun 2\nA | B\n')]].forEach(([t, f]) => { const b = el('button', 'kd-mini', t); b.onclick = f; ar.appendChild(b); });
+        if (window.MetinBicim) { let onceki = null; const ob = el('button', 'kd-mini kd-mini-vurgu', '✨ Otomatik biçimle'); ob.onclick = () => { if (onceki === null) { const x = window.MetinBicim.markup(inp.value); if (x === inp.value) { toast('Biçimlenecek bir şey bulunamadı.'); return; } onceki = inp.value; inp.value = x; v[a.k] = x; ob.textContent = '↩ Önceki hâl'; toast('Biçim işaretleri eklendi; metnin kelimeleri aynı.'); } else { inp.value = onceki; v[a.k] = onceki; onceki = null; ob.textContent = '✨ Otomatik biçimle'; } }; ar.appendChild(ob); }
         if (navigator.clipboard && navigator.clipboard.readText) { const pb = el('button', 'kd-mini kd-mini-vurgu', '📋 Panodan yapıştır'); pb.onclick = () => navigator.clipboard.readText().then((x) => { if (!x) return; const t = inp; const b = t.selectionStart || t.value.length; t.value = t.value.slice(0, b) + x + t.value.slice(t.selectionEnd || b); v[a.k] = t.value; toast('Yapıştırıldı.'); }).catch(() => toast('Pano okunamadı; kutuya uzun basıp yapıştır.')); ar.appendChild(pb); }
         P.govde.appendChild(ar);
       }
@@ -86,7 +87,8 @@
   const TONLAR = [['bilgi', '💡 Bilgi'], ['onemli', '⭐ Önemli'], ['dikkat', '⚠️ Dikkat'], ['hatirlat', '🔖 Hatırla']];
   const TIPLER = [['baslik', '🔤 Başlık'], ['metin', '📝 Metin (yapıştır)'], ['kutu', '🟧 Kutu'], ['alinti', '❝ Alıntı'], ['liste', '☰ Liste'], ['tablo', '▦ Tablo'], ['ayet', '📖 Âyet kartı']];
 
-  function blokDuzenle(s, b, tip, idx, yenile) {
+  // Genel blok formu (Sûre Sayfası ve Konu Dosyası ortak kullanır): cb(blok, yeni) → true ise kapanır
+  function blokFormu(b, tip, cb) {
     const yeni = !b; b = b || { id: yeniId('sb'), tip };
     const F = {
       baslik: [{ k: 'baslik', et: 'Başlık', tur: 'input', yer: 'ör. Sûrenin iniş ortamı' }, { k: 'sev', et: 'Boyut', tur: 'secim', secenek: [['b', 'Büyük'], ['o', 'Orta'], ['k', 'Küçük etiket']] }],
@@ -103,8 +105,12 @@
       if (t === 'baslik' && !String(v.baslik || '').trim()) { toast('Başlık boş olamaz.'); return false; }
       if (t === 'ayet') { const k = H().ayetCoz ? H().ayetCoz(v.aralik) : []; if (!k.length) { toast('Âyet aralığı anlaşılamadı (ör. 11:50-52).'); return false; } v.aralik = String(v.aralik).trim(); }
       if (['metin', 'alinti', 'liste', 'tablo'].includes(t) && !String(v.metin || '').trim()) { toast('Metin boş olamaz.'); return false; }
-      Object.assign(b, v, { tip: t }); const r = rec(s);
-      if (yeni) { if (idx === undefined || idx < 0 || idx >= r.bl.length) r.bl.push(b); else r.bl.splice(idx + 1, 0, b); }
+      Object.assign(b, v, { tip: t }); return cb(b, yeni);
+    });
+  }
+  function blokDuzenle(s, b, tip, idx, yenile) {
+    blokFormu(b, tip, (bb, yeni) => { const r = rec(s);
+      if (yeni) { if (idx === undefined || idx < 0 || idx >= r.bl.length) r.bl.push(bb); else r.bl.splice(idx + 1, 0, bb); }
       kaydet(s); yenile(); return true;
     });
   }
@@ -222,4 +228,6 @@
   }
 
   window.SureSayfa = { ac, _zengin: zengin };
+  // Konu Dosyası da aynı blok tiplerini kullanır
+  window.BilgiBlok = { TIPLER, ciz: blokCiz, formu: blokFormu };
 })();
