@@ -229,6 +229,61 @@
       const x = el('button', 'kd-mini kd-sil', '✕ Çıkar'); x.onclick = () => onay('Bu alıntı çıkarılsın mı?', () => { D.alintilar = D.alintilar.filter((y) => y.id !== q.id); degis(); ciz(); }, 'Çıkar');
       c.appendChild(x); return c;
     }
+    function alintiEkleyici(blok, bilgi, P) {
+      return (t) => { t = String(t || '').trim(); if (!t) { toast('Önce metinden bir yer seç.'); return false; }
+        const q = { id: yeniId('aq'), blok: blok.id, sel: t, ts: Date.now() };
+        ['tur', 'alim', 's', 'a', 'kad', 'yol', 'url', 'pi', 'mid'].forEach((f) => { if (bilgi[f] !== undefined) q[f] = bilgi[f]; });
+        D.alintilar.push(q); degis(); P.kapat(); toast('Alıntı eklendi.'); ciz(); return true; };
+    }
+    // Kitap için: âyetin geçtiği KONU (başlık bölümü) açılır; üst konulara ve kitabın tamamına genişletilebilir.
+    function kapsamlar(ayr, pi) {
+      const hs = ayr.heads || [], n = ayr.paras.length, liste = [];
+      let h = null; for (let i = 0; i < hs.length; i++) { if (hs[i].pi <= pi) h = hs[i]; else break; }
+      let lv = h ? h.lv : 0, cur = h;
+      while (cur) {
+        let bit = n - 1; for (const x of hs) { if (x.pi > cur.pi && x.lv <= cur.lv) { bit = x.pi - 1; break; } }
+        liste.push({ ad: cur.t, bas: cur.pi, bit });
+        let ust = null; for (let j = hs.indexOf(cur) - 1; j >= 0; j--) { if (hs[j].lv < cur.lv) { ust = hs[j]; break; } }
+        cur = ust;
+      }
+      liste.push({ ad: 'Kitabın tamamı', bas: 0, bit: n - 1, tam: true });
+      return liste;
+    }
+    function kitapSecimPaneli(blok, ref, ayr) {
+      const P = KA().sayfa('✂ Alıntı seç', true); P.ov.classList.add('kd-ov', 'kd-sec-ov');
+      const bilgi = { tur: 'kitap', kad: ref.kad, yol: ref.yol || '', url: ref.url, pi: ref.pi, et: '📘 ' + ref.kad + (ref.yol ? ' · ' + ref.yol : '') };
+      P.govde.appendChild(el('div', 'kd-etk kd-etk-bakir', bilgi.et));
+      const KP = kapsamlar(ayr, ref.pi); let ks = 0, lo = 0, hi = 0, q = '';
+      const kapBar = el('div', 'kd-sec-kap'); P.govde.appendChild(kapBar);
+      const ara = el('input', 'kd-sec-ara'); ara.type = 'search'; ara.placeholder = 'Bu kapsamda ara…'; P.govde.appendChild(ara);
+      const say = el('div', 'kd-ipucu'); P.govde.appendChild(say);
+      const m = el('div', 'kd-sec-metin'); P.govde.appendChild(m);
+      P.govde.appendChild(el('div', 'kd-ipucu', 'Metinde istediğin yeri parmağınla seç, sonra alttaki düğmeye bas. Sarı çizgili paragraf, âyete atıf yapılan yerdir.'));
+      const P_ = ayr.paras, PEN = 60;
+      function kapsamKur(i) { ks = i; const k = KP[i]; const ilk = Math.max(k.bas, ref.pi - 30), bit = Math.min(k.bit, ref.pi + 90); // çok uzun kapsamlarda âyetin çevresinden başla
+        if (k.bit - k.bas <= 400) { lo = k.bas; hi = k.bit; } else { lo = ilk; hi = bit; } ciz(true); }
+      function ciz(kay) {
+        kapBar.innerHTML = '';
+        KP.forEach((k, i) => { const b = el('button', 'kd-mini' + (i === ks ? ' kd-mini-vurgu' : ''), (i === 0 && !k.tam ? '📍 Bu konu: ' : k.tam ? '📖 ' : '▲ ') + (k.ad.length > 34 ? k.ad.slice(0, 33) + '…' : k.ad)); b.onclick = () => kapsamKur(i); kapBar.appendChild(b); });
+        m.innerHTML = ''; const k = KP[ks]; let hedefEl = null;
+        if (q) {
+          let say_ = 0; for (let i = k.bas; i <= k.bit && say_ < 150; i++) { const p = P_[i]; if (p.k === 'p' && kkFold(p.t).includes(q)) { m.appendChild(el('p', 'kd-sec-p' + (i === ref.pi ? ' kd-sec-hedef' : ''), p.t)); say_++; } }
+          say.textContent = say_ + ' paragraf bulundu' + (say_ >= 150 ? ' (ilk 150)' : '');
+        } else {
+          if (lo > k.bas) { const u = el('button', 'kd-mini', '▲ öncesini göster'); u.onclick = () => { lo = Math.max(k.bas, lo - PEN); ciz(); }; m.appendChild(u); }
+          for (let i = lo; i <= hi; i++) { const p = P_[i]; if (!p) continue;
+            const e = el(p.k === 'h' ? 'h4' : 'p', p.k === 'h' ? 'kd-sec-h' : 'kd-sec-p' + (i === ref.pi ? ' kd-sec-hedef' : ''), p.t); if (i === ref.pi) hedefEl = e; m.appendChild(e); }
+          if (hi < k.bit) { const d = el('button', 'kd-mini', '▼ devamını göster'); d.onclick = () => { hi = Math.min(k.bit, hi + PEN); ciz(); }; m.appendChild(d); }
+          say.textContent = (k.bit - k.bas + 1) + ' paragraf · ' + (k.tam ? 'kitabın tamamı' : 'konu: ' + k.ad);
+        }
+        if (kay && hedefEl) setTimeout(() => { try { hedefEl.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
+      }
+      ara.oninput = () => { q = kkFold(ara.value.trim()); ciz(); };
+      kapsamKur(0);
+      const bar = el('div', 'kd-sec-bar'); const ekle = alintiEkleyici(blok, bilgi, P);
+      const b1 = el('button', 'kd-btn kd-btn-vurgu', '📌 Seçili yeri ekle'); b1.onclick = () => { let t = ''; try { const sl = window.getSelection(); if (sl && sl.rangeCount && m.contains(sl.anchorNode)) t = String(sl); } catch (e) {} ekle(t); };
+      bar.appendChild(b1); P.ov.querySelector('.kb-panel').appendChild(bar);
+    }
     // bilgi: {tur:'tefsir'|'kitap'|'makale', et, alim?, s?, a?, kad?, yol?, url?, pi?, mid?}; uzun metinde parça parça + arama
     function secimPaneli(blok, bilgi, metin, ilkAra) {
       const P = KA().sayfa('✂ Alıntı seç', true); P.ov.classList.add('kd-ov', 'kd-sec-ov');
@@ -253,10 +308,7 @@
       P.govde.appendChild(m);
       P.govde.appendChild(el('div', 'kd-ipucu', 'Metinde istediğin yeri parmağınla seç, sonra alttaki düğmeye bas.'));
       const bar = el('div', 'kd-sec-bar');
-      const ekle = (t) => { t = String(t || '').trim(); if (!t) { toast('Önce metinden bir yer seç.'); return false; }
-        const q = { id: yeniId('aq'), blok: blok.id, sel: t, ts: Date.now() };
-        ['tur', 'alim', 's', 'a', 'kad', 'yol', 'url', 'pi', 'mid'].forEach((f) => { if (bilgi[f] !== undefined) q[f] = bilgi[f]; });
-        D.alintilar.push(q); degis(); P.kapat(); toast('Alıntı eklendi.'); ciz(); return true; };
+      const ekle = alintiEkleyici(blok, bilgi, P);
       const b1 = el('button', 'kd-btn kd-btn-vurgu', '📌 Seçili yeri ekle'); b1.onclick = () => { let t = ''; try { const sl = window.getSelection(); if (sl && sl.rangeCount && m.contains(sl.anchorNode)) t = String(sl); } catch (e) {} ekle(t); };
       bar.appendChild(b1);
       if (!UZUN) { const b2 = el('button', 'kd-btn', 'Tamamını ekle'); b2.onclick = () => ekle(metin); bar.appendChild(b2); }
@@ -377,9 +429,7 @@
 
     async function kitapAlinti(blok, ref) {
       const v = await KA().kitapYukle(ref.url).catch(() => null); if (!v) { toast('Kitap açılamadı.'); return; }
-      const P = v.ayr.paras; const par = [];
-      for (let i = Math.max(0, ref.pi - 2); i <= Math.min(P.length - 1, ref.pi + 2); i++) if (P[i].k === 'p') par.push(P[i].t);
-      secimPaneli(blok, { tur: 'kitap', kad: ref.kad, yol: ref.yol || '', url: ref.url, pi: ref.pi, et: '📘 ' + ref.kad + (ref.yol ? ' · ' + ref.yol : '') }, par.join('\n\n'));
+      kitapSecimPaneli(blok, ref, v.ayr);
     }
     // ── Kavram makaleleri (ayete bağlı maddeler + konu adıyla eşleşenler) ──
     const kkFold = (t) => { try { return KA().fold(t); } catch (e) { return String(t).toLocaleLowerCase('tr'); } };
@@ -572,5 +622,16 @@
     return ac('gecici-ayet', { k, gecici: true, baslik: sr.isim ? sr.isim + ' *' + a + '. âyet*' : H().ayetAd(key), alt, blokBaslik: 'Âyet *ve görüşler*', dugmeler: dug, ekKapak: opts.ekKapak });
   }
 
-  window.KonuDosya = { ac, hudAc, yeni, hub, acAyet, _dosyaKur: dosyaKur };
+  // Geçici (kaydolmayan) konu dosyası: opts = {ad, emoji, kelimeler, basliklar:[{id,ad,ayetler}], baslik, alt, blokBaslik, kissaId, dugmeler, ekKapak}
+  // Aynı kissaId ile kalıcı konu dosyası varsa (kullanıcının düzenlemeleri) onu açar.
+  function acGecici(opts) {
+    opts = opts || {};
+    if (opts.kissaId) { const var_ = (KV().canli() || []).find((x) => x.kissaId === opts.kissaId); if (var_) return ac(var_.id); }
+    const k = { id: 'gecici-konu', ad: opts.ad || 'Konu', emoji: opts.emoji || '📑', kelimeler: (opts.kelimeler || []).slice(), kitapRefs: [], makaleRefs: [], basliklar: JSON.parse(JSON.stringify(opts.basliklar || [])) };
+    const dug = (opts.dugmeler || []).slice();
+    dug.push({ t: '📑 Konu dosyası yap', f: (S) => soru('Konu dosyası adı:', k.ad, (ad) => { ad = String(ad || '').trim(); if (!ad) return; const kv = KV().yeniKavram(ad, k.emoji); kv.kelimeler = k.kelimeler.length ? k.kelimeler.slice() : [ad]; kv.basliklar = JSON.parse(JSON.stringify(k.basliklar)); if (opts.kissaId) kv.kissaId = opts.kissaId; dosyaKur(kv); KV().kaydet(kv); if (S && S.kapat) S.kapat(); setTimeout(() => ac(kv.id), 160); }) });
+    return ac('gecici-konu', { k, gecici: true, baslik: opts.baslik || k.ad, alt: opts.alt || '', blokBaslik: opts.blokBaslik, dugmeler: dug, ekKapak: opts.ekKapak });
+  }
+
+  window.KonuDosya = { ac, hudAc, yeni, hub, acAyet, acGecici, _dosyaKur: dosyaKur };
 })();

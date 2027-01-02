@@ -53,6 +53,7 @@
   const ayetSayisi = (k) => { try { return KV().tumAyetler(k).length; } catch (e) { return 0; } };
 
   // ── Kabuk ───────────────────────────────────────────────────
+  const EK_SEK = []; // dışarıdan eklenen sekmeler: {k, t, f(govde, o, ciz)}
   let S = null, SEK = 'ayet';
   function ac(sek, ops) {
     if (!KA() || !KV()) { toast('Modüller yüklenmedi.'); return; }
@@ -60,11 +61,11 @@
     S = KA().sayfa('🧭 Atlas', true); S.ov.classList.add('kd-ov'); S.govde.classList.add('kd-root', 'at-root');
     S.baslikEl.textContent = '🧭 ATLAS';
     const seklr = el('div', 'at-sek'); const govde = el('div', 'at-icerik');
-    const liste = [['ayet', '📖 Âyet'], ['fihrist', '🗂 Fihrist'], ['sure', '🪪 Sûre']];
+    const liste = [['ayet', '📖 Âyet'], ['fihrist', '🗂 Fihrist'], ['sure', '🪪 Sûre']].concat(EK_SEK.map((e) => [e.k, e.t]));
     const dugme = {};
     liste.forEach(([k, t]) => { const b = el('button', 'at-sek-b', t); b.onclick = () => ciz(k); seklr.appendChild(b); dugme[k] = b; });
     S.govde.appendChild(seklr); S.govde.appendChild(govde);
-    function ciz(k, o) { SEK = k; Object.keys(dugme).forEach((x) => dugme[x].classList.toggle('on', x === k)); govde.innerHTML = ''; S.govde.scrollTop = 0; ({ ayet: ayetSek, fihrist: fihristSek, sure: sureSek })[k](govde, o || {}, ciz); }
+    function ciz(k, o) { SEK = k; Object.keys(dugme).forEach((x) => dugme[x].classList.toggle('on', x === k)); govde.innerHTML = ''; S.govde.scrollTop = 0; const F = { ayet: ayetSek, fihrist: fihristSek, sure: sureSek }; EK_SEK.forEach((e) => { F[e.k] = e.f; }); (F[k] || ayetSek)(govde, o || {}, ciz); }
     ciz(sek || SEK, ops);
   }
 
@@ -202,8 +203,8 @@
       const i = s - 1; const kt = el('article', 'at-sure'); kt.style.setProperty('--ps', PASTEL[i % PASTEL.length]);
       const ust = el('button', 'at-sure-ust'); ust.appendChild(el('span', 'at-no', String(s)));
       const m = el('span', 'at-sure-m'); m.appendChild(el('span', 'kd-h at-sure-ad', x.isim));
-      m.appendChild(el('span', 'at-sure-alt', x.tip + ' · ' + x.ayet + ' âyet · nüzûl ' + x.inis + '. · cüz ' + x.cuz)); ust.appendChild(m); ust.appendChild(el('span', 'kd-ok', acik.has(s) ? '▾' : '▸'));
-      ust.onclick = () => { if (acik.has(s)) acik.delete(s); else acik.add(s); ciz(); }; kt.appendChild(ust);
+      m.appendChild(el('span', 'at-sure-alt', x.tip + ' · ' + x.ayet + ' âyet · nüzûl ' + x.inis + '. · cüz ' + x.cuz)); ust.appendChild(m); ust.appendChild(el('span', 'kd-ok', window.SureSayfa ? '›' : (acik.has(s) ? '▾' : '▸')));
+      ust.onclick = () => { if (window.SureSayfa) window.SureSayfa.ac(s); else { if (acik.has(s)) acik.delete(s); else acik.add(s); ciz(); } }; kt.appendChild(ust);
       const tema = (SK.get()[s] || {}).tema; if (tema && !acik.has(s)) { const tp = el('div', 'at-tema'); tp.textContent = tema; kt.appendChild(tp); }
       if (acik.has(s)) {
         const ic = el('div', 'at-sure-ic');
@@ -232,5 +233,5 @@
     ara.oninput = ciz; cipler(); ciz();
   }
 
-  window.Atlas = { ac, ayet: ayetAcGit, _depo: { FH, SK, AY } };
+  window.Atlas = { ac, ayet: ayetAcGit, sekmeEkle: (k, t, f) => { if (!EK_SEK.some((e) => e.k === k)) EK_SEK.push({ k, t, f }); }, _depoYap: depo, _depo: { FH, SK, AY } };
 })();
